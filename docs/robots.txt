@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /en/404/
+Disallow: /en/quote-builder/
+
+Sitemap: https://www.web-u.com/sitemap.xml
