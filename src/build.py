@@ -136,6 +136,29 @@ def post_art(p, i):
     ]
     return f'<svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="{E(p["title"])} illustration"><rect width="600" height="400" fill="{c1}"/>{shapes[i % len(shapes)]}</svg>'
 
+PHOTOS = {
+ "svc": {"website-design-development": "svc-web", "ecommerce-development": "svc-shop", "custom-web-development": "svc-custom", "branding-visual-identity": "svc-brand",
+         "seo-google-visibility": "svc-seo", "ai-automation": "svc-ai", "website-redesign": "svc-redesign", "maintenance-support": "svc-support"},
+ "ind": {"small-business": "ind-small", "startups": "ind-startup", "ecommerce": "ind-ecom", "restaurants-hospitality": "ind-resto", "real-estate": "ind-realty",
+         "professional-services": "ind-pro", "retail": "ind-retail", "corporate-enterprise": "ind-corp"},
+ "work": {"northfield-partners": "pj-corp", "peak-supply-co": "pj-shop", "maison-lumiere": "pj-lux", "casa-verde-trattoria": "pj-resto", "harbor-key-realty": "pj-realty",
+          "clarity-law": "pj-law", "atelier-nord": "pj-studio", "bookflow": "pj-booking"},
+ "blog": {"how-much-does-a-professional-website-cost": "bl-cost", "why-your-business-needs-a-website": "bl-why", "shopify-vs-woocommerce": "bl-shopify",
+          "how-to-start-selling-online": "bl-sell", "how-to-improve-your-google-visibility": "bl-seo", "website-redesign-when-is-it-time": "bl-redesign",
+          "how-ai-can-transform-your-business": "bl-ai", "how-to-convert-website-visitors-into-customers": "bl-convert"},
+}
+REVIEWS = "Recommended by 100% of reviewers · 26 Facebook reviews"
+
+def photo(cur, key, alt, eager=False, cls=""):
+    return (f'<img class="ph {cls}" src="{url(cur, "assets/img/photos/" + key + ".webp")}" alt="{E(alt)}" width="1000" height="750"'
+            + (' fetchpriority="high"' if eager else ' loading="lazy"') + ' decoding="async">')
+
+def stars():
+    return '<span class="okb" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-8" fill="none" stroke="#202020" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
+
+def logo_html(cur):
+    return f'<a class="logo" href="{url(cur, "en/")}" aria-label="WEB-U, agence web, home"><span class="lw">WEB-<span class="u">U</span></span><span class="ls">AGENCE WEB</span></a>'
+
 def jsonld(obj):
     return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False).replace("</", "<\\/") + "</script>"
 
@@ -157,7 +180,7 @@ def header(cur, active):
         lang = '<details class="lang"><summary aria-label="Language">EN ▾</summary><ul>' + "".join(f'<li><a href="#" hreflang="{l}">{l.upper()}</a></li>' for l in LANGS) + "</ul></details>"
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="hdr"><div class="wrap">
-<a class="logo" href="{url(cur, "en/")}" aria-label="WEB-U home">WEB-<span class="u">U</span></a>
+{logo_html(cur)}
 <nav class="nav" id="menu" aria-label="Main">{links}<a class="btn btn-y" href="{url(cur, "en/start-a-project/")}">Start a project {AR}</a></nav>
 {lang}
 <a class="btn btn-d btn-sm" href="{url(cur, "en/start-a-project/")}">Start a project {AR}</a>
@@ -169,7 +192,7 @@ def footer(cur):
     soc = "".join(f'<a data-cfg="social.{k}" href="#" target="_blank" rel="noopener" aria-label="{k.title()}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{v}</svg></a>' for k, v in SOC.items())
     return f'''<footer class="ftr"><div class="wrap">
 <div class="top">
-<div class="about"><a class="logo" href="{url(cur, "en/")}">WEB-<span class="u">U</span></a>
+<div class="about">{logo_html(cur)}
 <p>WEB-U creates websites, online stores, brands and automations that help businesses of every size grow online.</p>
 <ul>
 <li><a data-cfg="email" href="#"><span data-cfg-text></span></a></li>
@@ -183,7 +206,7 @@ def footer(cur):
 {col("Legal", [("Legal notice", "en/legal-notice/"), ("Privacy policy", "en/privacy-policy/"), ("Contact", "en/contact/")])}
 </div>
 <div class="giant" aria-hidden="true">WEB-<span class="u">U</span></div>
-<div class="bottom"><span>© <span data-year>{TODAY[:4]}</span> WEB-U. All rights reserved.</span><span>Your business. Our digital world.</span></div>
+<div class="bottom"><span>© <span data-year>{TODAY[:4]}</span> WEB-U, agence web. All rights reserved.</span><span>Since 2009 · Your business. Our digital world.</span></div>
 </div></footer>
 <a class="wa" data-cfg="whatsapp" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg></a>'''
 
@@ -218,7 +241,7 @@ def render(pg):
 <link rel="icon" href="{url(cur, "assets/img/favicon.svg")}" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Montserrat:wght@900&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{url(cur, "assets/css/site.css")}">
 {schemas}
 </head>
@@ -241,17 +264,17 @@ def cta_band(title="Ready to grow online?", text="Tell us about your project. Yo
 <div class="cta-row"><a class="btn btn-d" href="{{page:estimator}}">Start your project {AR}</a><a class="btn btn-o" href="{{page:contact}}">Contact us</a></div>
 </div></div></section>'''
 
-def proj_card(p, i=0):
+def proj_card(p, i=0, cur="en/"):
     return f'''<a class="proj rv d{i % 3}" href="{{work:{p["slug"]}}}" data-cat="{p["cat"]}">
-<div class="shot" style="background:{p["pal"]["shot"]}"><span class="demo">DEMO PROJECT</span>{mock(p["pal"], E(p["name"]))}</div>
+<div class="shot"><span class="demo">DEMO PROJECT</span>{photo(cur, PHOTOS["work"][p["slug"]], p["summary"])}</div>
 <div class="meta"><h3>{E(p["name"])}</h3><span class="cat">{E(p["catname"])}</span></div></a>'''
 
 def svc_card(s, i):
     return f'''<a class="scard rv d{i % 4}" href="{{svc:{s["slug"]}}}"><span class="num">{i + 1:02d}</span><span class="ico">{icon(s["icon"], 26)}</span>
 <h3>{E(s["name"])}</h3><p>{E(s["short"])}</p><span class="more">Learn more {AR}</span></a>'''
 
-def post_card(p, i):
-    return f'''<a class="post rv d{i % 3}" href="{{blog:{p["slug"]}}}"><div class="art">{post_art(p, POSTS.index(p))}</div>
+def post_card(p, i, cur="en/"):
+    return f'''<a class="post rv d{i % 3}" href="{{blog:{p["slug"]}}}"><div class="art">{photo(cur, PHOTOS["blog"][p["slug"]], p["title"])}</div>
 <span class="cat">{E(p["cat"])}</span><h3>{E(p["title"])}</h3><p>{E(p["excerpt"])}</p></a>'''
 
 def faq_html(faqs):
@@ -272,6 +295,7 @@ def process_html(steps=PROCESS):
 
 ORG = {"@context": "https://schema.org", "@type": "Organization", "name": "WEB-U", "url": SITE_URL + "/",
        "logo": SITE_URL + "/assets/img/logo.svg", "slogan": "Your business. Our digital world.",
+       "foundingDate": "2009", "telephone": "+1-514-998-9328", "email": "info@web-u.com", "sameAs": ["https://www.facebook.com/share/1E9vu5dj6c/"],
        "description": "WEB-U is a digital agency creating websites, e-commerce stores, custom web platforms, branding, SEO and AI automation for businesses of every size."}
 
 # ---------------------------------------------------------------- HOME
@@ -279,63 +303,32 @@ def build_home():
     cur = "en/"
     hero = f'''<section class="hero"><div class="wrap">
 <div>
-<p class="eyebrow">International digital agency</p>
-<h1><span class="l2">Your business.</span><span class="l2">Our digital world.</span></h1>
+<p class="eyebrow">Web agency since 2009</p>
+<h1>Your business. <span class="l2">Our digital world.</span></h1>
 <p class="lead">From your first website to a complete digital transformation, we create the digital tools that move your business forward.</p>
 <div class="cta-row"><a class="btn btn-y" href="{{page:estimator}}">Start your project {AR}</a><a class="btn btn-o" href="{url(cur, "en/services/")}">Explore our services</a></div>
-<div class="trust"><span class="chip"><b></b>Websites</span><span class="chip"><b style="background:var(--coral)"></b>E-commerce</span><span class="chip"><b style="background:var(--sky)"></b>SEO</span><span class="chip"><b style="background:var(--lilac)"></b>AI & automation</span></div>
+<p class="proof">{stars()} {REVIEWS}</p>
 </div>
-<div class="stage" aria-label="Illustration: a website, an online store on a phone, sales, search and chatbot cards" role="img">
-<div class="ring"></div><div class="disc"></div><div class="bigu">U</div>
-<div class="win w-main float"><div class="bar"><i></i><i></i><i></i><s></s></div>
-<div class="pg"><div><div class="ln k" style="width:90%"></div><div class="ln k" style="width:65%"></div><div class="ln" style="width:95%"></div><div class="ln" style="width:80%"></div><span class="pill"></span></div><div class="pic"></div></div>
-<div class="tiles"><div></div><div></div><div></div></div></div>
-<div class="phone float d2"><div class="scr"><div class="ln k" style="width:55%;height:8px;margin:2px 0 4px"></div><div class="prod"></div><div class="ln k" style="width:80%;height:8px"></div><div class="ln" style="width:50%;height:7px"></div><div class="buy">Add to cart</div></div></div>
-<div class="card-f f-sales float d3"><span class="ic">{icon("cart", 20)}</span><span>New order<small>Online store</small></span><svg class="spark" viewBox="0 0 84 30" aria-hidden="true"><path d="M2 26l14-8 12 4 16-14 14 6 24-12" fill="none" stroke="#3dd6a0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-<div class="card-f f-seo float"><span class="ic">{icon("search", 20)}</span><span>Found on Google<small>Local search</small></span></div>
-<div class="card-f f-chat float d2"><span class="ic">{icon("ai", 20)}</span><span>“Hi! How can I help you today?”<small>AI assistant</small></span></div>
-</div>
+<div class="hero-ph">{photo(cur, "hero", "A clean, bright workspace with a laptop", eager=True)}
+<div class="hcard"><b>Since 2009</b><span>Websites, e-commerce, SEO and AI: one team for your whole digital presence</span></div></div>
 </div></section>'''
-    words = ["Websites", "E-commerce", "Custom platforms", "Branding", "SEO", "AI & automation", "Redesign", "Support"]
-    mq = '<div class="mq" aria-hidden="true"><div class="tr">' + ("<span>" + "</span><span>".join(words) + "</span>") * 2 + "</div></div>"
-    pillars = [("web", "Build your presence", "A professional website and brand that make the right first impression."),
-               ("target", "Attract customers", "Google visibility and clear messages that bring in qualified visitors."),
-               ("cart", "Sell products", "Online stores with simple checkout, payments and shipping."),
-               ("gear", "Automate operations", "AI assistants and workflows that save time every week.")]
-    intro = f'''<section class="sec warm"><div class="wrap intro">
-<div class="rv"><p class="eyebrow">Why WEB-U</p><h2>We make digital work <span class="hl">for you.</span></h2>
-<p class="lead" style="margin-top:24px">WEB-U helps businesses build their online presence, attract customers, sell products and automate operations. We are not a one-off supplier: we are a long-term digital partner who grows with your business, from the first website to complete digital solutions.</p>
-<a class="link" href="{url(cur, "en/about/")}">About our approach {AR}</a></div>
-<div class="pillars">''' + "".join(f'<div class="pillar rv d{i}"><span class="n">{icon(ic, 22)}</span><h3>{t}</h3><p>{d}</p></div>' for i, (ic, t, d) in enumerate(pillars)) + '</div></div></section>'
     services = f'''<section class="sec" id="services"><div class="wrap">
-<div class="shead"><div class="rv"><p class="eyebrow">Services</p><h2>Complete digital solutions.</h2></div><p class="lead rv d1">Everything your business needs online, designed and delivered by one team. Start with one service, add the next when you are ready.</p></div>
+<div class="shead"><div><p class="eyebrow">Services</p><h2>Complete digital solutions.</h2></div><p class="lead">We make digital work for you: build your presence, attract customers, sell online and automate your operations.</p></div>
 <div class="sgrid">{"".join(svc_card(s, i) for i, s in enumerate(SERVICES))}</div></div></section>'''
-    tabs = "".join(f'<button class="tab" role="tab" id="tab-{d["slug"]}" aria-controls="pn-{d["slug"]}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}">{E(d["name"])}<span>{i + 1:02d}</span></button>' for i, d in enumerate(INDUSTRIES))
-    panels = "".join(f'''<div class="panel" role="tabpanel" id="pn-{d["slug"]}" aria-labelledby="tab-{d["slug"]}"{"" if i == 0 else " hidden"}>
-<span class="chip">{icon(d["icon"], 16)} {E(d["name"])}</span><h3 style="margin-top:18px">{E(d["h1"])}</h3><p style="color:var(--mute)">{E(d["short"])}</p>
-<div class="cols"><div class="bad"><h4>Common challenges</h4><ul>{"".join(f"<li>{E(c)}</li>" for c in d["challenges"][:3])}</ul></div>
-<div><h4>How we help</h4><ul>{"".join(f"<li>{E(c)}</li>" for c in d["solutions"][:3])}</ul></div></div>
-<a class="btn btn-d btn-sm" href="{{ind:{d["slug"]}}}">Solutions for {E(d["name"].lower() if d["slug"] != "ecommerce" else "e-commerce")} {AR}</a></div>''' for i, d in enumerate(INDUSTRIES))
-    industries = f'''<section class="sec yel" id="industries"><div class="wrap">
-<div class="shead"><div class="rv"><p class="eyebrow">Industries</p><h2>Solutions for your industry.</h2></div><p class="lead rv d1" style="color:#3d3410">Every sector has its own challenges. Choose yours to see how we help.</p></div>
-<div class="ind" data-tabs><div class="tabs" role="tablist" aria-label="Industries">{tabs}</div><div>{panels}</div></div></div></section>'''
+    inds = "".join(f'<a class="itile rv d{i % 4}" href="{{ind:{d["slug"]}}}">{photo(cur, PHOTOS["ind"][d["slug"]], d["name"])}<span>{E(d["name"])} {AR}</span></a>' for i, d in enumerate(INDUSTRIES))
+    industries = f'''<section class="sec warm"><div class="wrap">
+<div class="shead"><div><p class="eyebrow">Industries</p><h2>Solutions for your industry.</h2></div><p class="lead">From the café next door to international groups.</p></div>
+<div class="itiles">{inds}</div></div></section>'''
     work = f'''<section class="sec"><div class="wrap">
-<div class="shead"><div class="rv"><p class="eyebrow">Our work</p><h2>What WEB-U can build.</h2></div><p class="lead rv d1">Demo projects that show the range of what we design and develop, from corporate sites to booking platforms. Each one is a concept, clearly labelled.</p></div>
-<div class="pgrid">{"".join(proj_card(p, i) for i, p in enumerate(PROJECTS[:4]))}</div>
-<div style="margin-top:40px"><a class="btn btn-o" href="{url(cur, "en/work/")}">See all demo projects {AR}</a></div></div></section>'''
-    process = f'''<section class="sec warm"><div class="wrap">
-<div class="shead"><div class="rv"><p class="eyebrow">How we work</p><h2>A clear process, from idea to launch.</h2></div><p class="lead rv d1">No jargon and no surprises. You always know what is happening and what comes next.</p></div>
-{process_html()}</div></section>'''
-    pk = "".join(f'<a href="{url(cur, "en/pricing/")}" class="pillar rv d{i % 3}" style="text-decoration:none;{"background:var(--ink);color:#fff;border-color:var(--ink)" if p.get("pop") else ""}"><h3 style="{"color:#fff" if p.get("pop") else ""}">{p["name"]}</h3><p style="font:800 24px var(--head);color:{"var(--y)" if p.get("pop") else "var(--ink)"};margin:10px 0 4px">{"From " + p["price"] if p["price"] else "Custom quote"}</p><p style="{"color:#d7d7d0" if p.get("pop") else ""}">{E(p["forw"])}</p></a>' for i, p in enumerate(PACKAGES))
-    packages = f'''<section class="sec"><div class="wrap">
-<div class="shead"><div class="rv"><p class="eyebrow">Packages</p><h2>A package for every stage.</h2></div><div class="rv d1"><p class="lead">Transparent starting prices, from entrepreneurs to enterprise. Your final price is confirmed after we review your project.</p><a class="link" href="{url(cur, "en/pricing/")}" style="margin-top:14px">Compare packages {AR}</a></div></div>
-<div class="sgrid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">{pk}</div></div></section>'''
-    blog = f'''<section class="sec soft"><div class="wrap">
-<div class="shead"><div class="rv"><p class="eyebrow">Insights</p><h2>Ideas to grow online.</h2></div><div class="rv d1"><p class="lead">Practical guides on websites, e-commerce, Google visibility and AI.</p><a class="link" href="{url(cur, "en/blog/")}" style="margin-top:14px">Read the blog {AR}</a></div></div>
-<div class="bposts">{"".join(post_card(p, i) for i, p in enumerate([POSTS[0], POSTS[2], POSTS[6]]))}</div></div></section>'''
-    body = hero + mq + intro + services + industries + work + process + packages + blog + cta_band()
+<div class="shead"><div><p class="eyebrow">Our work</p><h2>What WEB-U can build.</h2></div><div><p class="lead">Demo concepts showing the range of what we design and develop.</p><a class="link" href="{url(cur, "en/work/")}" style="margin-top:12px">See all demo projects {AR}</a></div></div>
+<div class="pgrid three">{"".join(proj_card(p, i, cur) for i, p in enumerate([PROJECTS[0], PROJECTS[3], PROJECTS[4]]))}</div></div></section>'''
+    prices = "".join(f'<a class="pchip{" pop" if p.get("pop") else ""}" href="{url(cur, "en/pricing/")}"><span>{p["name"]}</span><b>{"From " + p["price"] if p["price"] else "Custom quote"}</b></a>' for p in PACKAGES)
+    packages = f'''<section class="sec soft"><div class="wrap">
+<div class="shead"><div><p class="eyebrow">Pricing</p><h2>Transparent starting prices.</h2></div><p class="lead">Your final price is confirmed in a personalized proposal after we review your project.</p></div>
+<div class="pchips">{prices}</div></div></section>'''
+    body = hero + services + industries + work + packages + cta_band()
     page(cur, "WEB-U | Your business. Our digital world.",
-         "WEB-U is an international digital agency creating websites, e-commerce stores, custom platforms, branding, SEO and AI automation for businesses of every size.",
+         "WEB-U is a web agency creating websites, e-commerce stores, custom platforms, branding, SEO and AI automation for businesses of every size. Websites from $799.",
          body, "en/", [ORG, {"@context": "https://schema.org", "@type": "WebSite", "name": "WEB-U", "url": SITE_URL + "/", "inLanguage": "en"}])
 
 # ---------------------------------------------------------------- SERVICES
@@ -344,36 +337,25 @@ def build_services():
     cr, cs = crumbs_html(cur, [("Home", "en/"), ("Services", None)])
     body = f'''<section class="phero"><div class="wrap">{cr}
 <p class="eyebrow">Services</p><h1>Complete digital solutions, <span class="hl">one team.</span></h1>
-<p class="lead">WEB-U sells complete digital solutions, not just websites. Pick what you need today; we will be there for what comes next.</p></div></section>
-<section class="sec" style="padding-top:0"><div class="wrap"><div class="sgrid">{"".join(svc_card(s, i) for i, s in enumerate(SERVICES))}</div></div></section>
-<section class="sec warm"><div class="wrap"><div class="shead"><div><p class="eyebrow">Process</p><h2>How every project runs.</h2></div></div>{process_html()}</div></section>''' + cta_band()
+<p class="lead">Pick what you need today; we will be there for what comes next.</p></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="sgrid">{"".join(svc_card(s, i) for i, s in enumerate(SERVICES))}</div></div></section>''' + cta_band()
     page(cur, "Digital Services: Websites, E-commerce, SEO & AI",
          "Website design, e-commerce, custom web development, branding, SEO, AI automation, redesign and maintenance: explore WEB-U's complete digital services.",
          body, "en/services/", [cs])
     for i, s in enumerate(SERVICES):
         cur = f'en/services/{s["slug"]}/'
         cr, cs = crumbs_html(cur, [("Home", "en/"), ("Services", "en/services/"), (s["name"], None)])
-        pal = SVC_PAL[s["mock"]]
-        examples = [p for p in PROJECTS if s["slug"] in p["services"]][:2] or PROJECTS[:2]
-        others = [x for x in SERVICES if x["slug"] != s["slug"]][:3]
+        others = [x for x in SERVICES if x["slug"] != s["slug"]][:4]
         body = f'''<section class="phero"><div class="wrap">{cr}<div class="grid">
-<div><p class="eyebrow">{icon(s["icon"], 18)} {E(s["name"])}</p><h1>{E(s["h1"])}</h1><p class="lead">{E(s["lead"])}</p>
-<div class="cta-row"><a class="btn btn-y" href="{{page:estimator}}">Start your project {AR}</a><a class="btn btn-o" href="#faq">Read the FAQ</a></div></div>
-<div class="vis rv">{mock(pal, E(s["name"].split(" &")[0]))}<span class="tag">{icon(s["icon"], 16)} {E(s["name"])}</span></div>
+<div><p class="eyebrow">{E(s["name"])}</p><h1>{E(s["h1"])}</h1><p class="lead">{E(s["lead"])}</p>
+<div class="cta-row"><a class="btn btn-y" href="{{page:estimator}}">Start your project {AR}</a><a class="btn btn-o" href="{{page:pricing}}">See pricing</a></div></div>
+<div class="pframe">{photo(cur, PHOTOS["svc"][s["slug"]], s["name"], eager=True)}</div>
 </div></div></section>
 <section class="sec warm"><div class="wrap split">
-<div class="rv"><p class="eyebrow">The service</p><h2>What we do.</h2></div>
-<div class="prose rv d1"><p class="lead" style="color:var(--ink)">{E(s["intro"])}</p>
-<p><strong>Ideal for:</strong> {E(", ".join(s["for_whom"]))}.</p></div></div></section>
-<section class="sec"><div class="wrap"><div class="shead"><div class="rv"><p class="eyebrow">Benefits</p><h2>What you get.</h2></div></div>
-<div class="bgrid">{"".join(f'<div class="bcard rv d{j}"><span class="n">{j + 1}</span><h3>{E(t)}</h3><p>{E(d)}</p></div>' for j, (t, d) in enumerate(s["benefits"]))}</div>
-<h3 style="margin:56px 0 20px">Included and available</h3><ul class="feat">{"".join(f"<li>{E(f)}</li>" for f in s["features"])}</ul></div></section>
-<section class="sec soft"><div class="wrap"><div class="shead"><div class="rv"><p class="eyebrow">Visual examples</p><h2>Examples of what we build.</h2></div><p class="lead rv d1">Demo projects showing this service in action. They are concepts, not client work.</p></div>
-<div class="pgrid">{"".join(proj_card(p, j) for j, p in enumerate(examples))}</div></div></section>
-<section class="sec"><div class="wrap"><div class="shead"><div class="rv"><p class="eyebrow">Process</p><h2>How it works.</h2></div></div>{process_html()}</div></section>
-<section class="sec warm" id="faq"><div class="wrap split"><div class="rv"><p class="eyebrow">FAQ</p><h2>Questions, answered.</h2><p class="lead" style="margin-top:18px">Something else? <a href="{{page:contact}}">Ask us directly</a>.</p></div>{faq_html(s["faqs"])}</div></section>
-<section class="sec" style="padding-bottom:0"><div class="wrap"><div class="shead"><div><p class="eyebrow">Related services</p><h2>Often combined with.</h2></div></div>
-<div class="sgrid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">{"".join(svc_card(o, SERVICES.index(o)) for o in others)}</div></div></section>''' + cta_band(f"Let's talk about your {s['name'].split(' &')[0].lower()} project.")
+<div><h2>What you get.</h2><p class="lead" style="margin-top:18px">{E(s["intro"])}</p><p style="color:var(--mute)"><strong style="color:var(--ink)">Ideal for:</strong> {E(", ".join(s["for_whom"]))}.</p></div>
+<ul class="feat" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));align-content:start">{"".join(f"<li>{E(f)}</li>" for f in s["features"])}</ul></div></section>
+<section class="sec" id="faq"><div class="wrap split"><div><p class="eyebrow">FAQ</p><h2>Questions, answered.</h2><p class="lead" style="margin-top:18px">Something else? <a href="{{page:contact}}">Ask us directly</a>.</p></div>{faq_html(s["faqs"])}</div></section>
+<section class="sec soft" style="padding-block:40px"><div class="wrap"><p class="eyebrow">Related services</p><div class="chips">{"".join(f'<a class="chip2" href="{{svc:{o["slug"]}}}">{E(o["name"])} {AR}</a>' for o in others)}</div></div></section>''' + cta_band(f"Let\'s talk about your project.")
         page(cur, s["name"], f'{s["short"]} {s["lead"]}'[:158].rsplit(" ", 1)[0] + ".", body, "en/services/",
              [cs, {"@context": "https://schema.org", "@type": "Service", "name": s["name"], "description": s["lead"], "serviceType": s["name"], "provider": {"@type": "Organization", "name": "WEB-U", "url": SITE_URL + "/"}, "url": abs_url(cur)}, faq_schema(s["faqs"])])
 
@@ -381,26 +363,24 @@ def build_services():
 def build_industries():
     cur = "en/industries/"
     cr, cs = crumbs_html(cur, [("Home", "en/"), ("Industries", None)])
-    cards = "".join(f'<a class="icard rv d{i % 4}" href="{{ind:{d["slug"]}}}"><span class="ico">{icon(d["icon"], 24)}</span><h3>{E(d["name"])}</h3><p>{E(d["short"])}</p></a>' for i, d in enumerate(INDUSTRIES))
+    inds = "".join(f'<a class="itile rv d{i % 4}" href="{{ind:{d["slug"]}}}">{photo(cur, PHOTOS["ind"][d["slug"]], d["name"])}<span>{E(d["name"])} {AR}</span></a>' for i, d in enumerate(INDUSTRIES))
     body = f'''<section class="phero"><div class="wrap">{cr}<p class="eyebrow">Industries</p><h1>Solutions for <span class="hl">your industry.</span></h1>
-<p class="lead">From a neighbourhood café to an international group, every business has different customers and challenges. Here is how we help in each sector.</p></div></section>
-<section class="sec" style="padding-top:0"><div class="wrap"><div class="igrid">{cards}</div></div></section>''' + cta_band()
+<p class="lead">Every business has different customers and challenges. Choose yours.</p></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="itiles">{inds}</div></div></section>''' + cta_band()
     page(cur, "Digital Solutions by Industry", "Websites, e-commerce, SEO and automation tailored to small businesses, startups, restaurants, hotels, real estate, retail, professional services and enterprise.", body, "en/industries/", [cs])
     for d in INDUSTRIES:
         cur = f'en/industries/{d["slug"]}/'
         cr, cs = crumbs_html(cur, [("Home", "en/"), ("Industries", "en/industries/"), (d["name"], None)])
         svcs = [SVC[x] for x in d["services"]]
         body = f'''<section class="phero"><div class="wrap">{cr}<div class="grid">
-<div><p class="eyebrow">{icon(d["icon"], 18)} {E(d["name"])}</p><h1>{E(d["h1"])}</h1><p class="lead">{E(d["lead"])}</p>
-<div class="cta-row"><a class="btn btn-y" href="{{page:estimator}}">Start your project {AR}</a><a class="btn btn-o" href="#solutions">See our solutions</a></div></div>
-<div class="vis rv" style="display:grid;place-items:center;padding:0"><span style="width:46%;aspect-ratio:1;border-radius:32px;background:#fff;display:grid;place-items:center;box-shadow:var(--sh)">{icon(d["icon"], 96, 1.4)}</span><span class="tag">{E(d["name"])}</span></div>
+<div><p class="eyebrow">{E(d["name"])}</p><h1>{E(d["h1"])}</h1><p class="lead">{E(d["lead"])}</p>
+<div class="cta-row"><a class="btn btn-y" href="{{page:estimator}}">Start your project {AR}</a></div></div>
+<div class="pframe">{photo(cur, PHOTOS["ind"][d["slug"]], d["name"], eager=True)}</div>
 </div></div></section>
-<section class="sec warm"><div class="wrap split"><div class="rv"><p class="eyebrow">The challenges</p><h2>What gets in the way.</h2></div>
-<ul class="feat rv d1" style="grid-template-columns:minmax(0,1fr)">{"".join(f'<li style="padding-left:18px">{E(c)}</li>' for c in d["challenges"])}</ul></div></section>
-<section class="sec" id="solutions"><div class="wrap split"><div class="rv"><p class="eyebrow">Our solutions</p><h2>How WEB-U helps.</h2></div>
-<ul class="feat rv d1" style="grid-template-columns:minmax(0,1fr)">{"".join(f"<li>{E(c)}</li>" for c in d["solutions"])}</ul></div></section>
-<section class="sec soft"><div class="wrap"><div class="shead"><div><p class="eyebrow">Recommended services</p><h2>The right tools for {E(d["name"].lower())}.</h2></div></div>
-<div class="sgrid">{"".join(svc_card(s, SERVICES.index(s)) for s in svcs)}</div></div></section>''' + cta_band(f"Let's build your {d['name'].lower()} presence.")
+<section class="sec warm"><div class="wrap"><div class="cmp">
+<div class="bcard bad"><h3>The challenges</h3><ul>{"".join(f"<li>{E(c)}</li>" for c in d["challenges"])}</ul></div>
+<div class="bcard good"><h3>How WEB-U helps</h3><ul>{"".join(f"<li>{E(c)}</li>" for c in d["solutions"])}</ul></div></div>
+<p class="eyebrow" style="margin-top:40px">Recommended services</p><div class="chips">{"".join(f'<a class="chip2" href="{{svc:{s["slug"]}}}">{E(s["name"])} {AR}</a>' for s in svcs)}</div></div></section>''' + cta_band(f"Let\'s build your online presence.")
         page(cur, f'{d["name"]}: Websites & Digital Solutions', (d["lead"])[:158].rsplit(" ", 1)[0] + ".", body, "en/industries/", [cs])
 
 # ---------------------------------------------------------------- WORK
@@ -409,31 +389,26 @@ def build_work():
     cr, cs = crumbs_html(cur, [("Home", "en/"), ("Our Work", None)])
     filt = "".join(f'<button type="button" data-cat="{k}" aria-pressed="{"true" if k == "all" else "false"}">{E(n)}</button>' for k, n in CATS)
     body = f'''<section class="phero"><div class="wrap">{cr}<p class="eyebrow">Our work</p><h1>What WEB-U <span class="hl">can build.</span></h1>
-<p class="lead">A collection of demo projects that show the range of our design and development work across industries.</p>
-<p class="disclaimer"><b>DEMO</b><span>These are concept projects created to demonstrate WEB-U's capabilities. The brands are fictional and are not WEB-U clients.</span></p></div></section>
+<p class="disclaimer"><b>DEMO</b><span>These are concept projects created to demonstrate WEB-U\'s capabilities. The brands are fictional and are not WEB-U clients.</span></p></div></section>
 <section class="sec" style="padding-top:0"><div class="wrap"><div class="filters" data-filters="pg" role="group" aria-label="Filter projects by category">{filt}</div>
-<div class="pgrid three" id="pg">{"".join(proj_card(p, i) for i, p in enumerate(PROJECTS))}</div></div></section>''' + cta_band("Your project could be next.")
+<div class="pgrid three" id="pg">{"".join(proj_card(p, i, cur) for i, p in enumerate(PROJECTS))}</div></div></section>''' + cta_band("Your project could be next.")
     page(cur, "Our Work: Demo Projects", "Explore WEB-U demo projects: corporate websites, e-commerce stores, luxury brands, restaurants, real estate, professional services and custom platforms.", body, "en/work/", [cs])
     for i, p in enumerate(PROJECTS):
         cur = f'en/work/{p["slug"]}/'
         cr, cs = crumbs_html(cur, [("Home", "en/"), ("Our Work", "en/work/"), (p["name"], None)])
         nxt = PROJECTS[(i + 1) % len(PROJECTS)]
         svcs = [SVC[x] for x in p["services"]]
-        pal2 = dict(p["pal"]); pal2["cols"] = 4
-        body = f'''<section class="phero"><div class="wrap">{cr}
-<p class="eyebrow">{E(p["catname"])} · Demo project</p><h1>{E(p["name"])}</h1><p class="lead">{E(p["summary"])}</p>
-<p class="disclaimer"><b>DEMO</b><span>{E(p["name"])} is a fictional brand. This concept demonstrates the kind of project WEB-U designs and develops; it is not client work.</span></p></div></section>
-<section style="padding:0 0 clamp(56px,7vw,100px)"><div class="wrap"><div class="pd-shot rv" style="background:{p["pal"]["shot"]}">{mock(p["pal"], E(p["name"]))}</div></div></section>
+        body = f'''<section class="phero"><div class="wrap">{cr}<div class="grid">
+<div><p class="eyebrow">{E(p["catname"])} · Demo project</p><h1>{E(p["name"])}</h1><p class="lead">{E(p["summary"])}</p>
+<p class="disclaimer"><b>DEMO</b><span>{E(p["name"])} is a fictional brand. This concept shows the kind of project WEB-U designs and develops; it is not client work.</span></p></div>
+<div class="pframe">{photo(cur, PHOTOS["work"][p["slug"]], p["summary"], eager=True)}</div></div></div></section>
 <section class="sec warm"><div class="wrap"><div class="pd-grid">
-<div class="bcard rv"><span class="n">{icon("target", 18)}</span><h3>The brief</h3><p>{E(p["goal"])}</p></div>
-<div class="bcard rv d1"><span class="n">{icon("web", 18)}</span><h3>What we would build</h3><ul style="padding-left:18px;color:var(--mute);margin:8px 0 0">{"".join(f"<li>{E(b)}</li>" for b in p["build"])}</ul></div>
-<div class="bcard rv d2"><span class="n">{icon("spark", 18)}</span><h3>Services involved</h3><ul style="padding-left:18px;margin:8px 0 0">{"".join(f'<li><a href="{{svc:{s["slug"]}}}">{E(s["name"])}</a></li>' for s in svcs)}</ul></div>
-</div></div></section>
-<section class="sec"><div class="wrap"><div class="shead"><div><p class="eyebrow">Responsive design</p><h2>Designed for every screen.</h2></div><p class="lead">Every WEB-U project is designed mobile-first, then refined for tablets and large screens.</p></div>
-<div class="pgrid"><div class="shot" style="background:{p["pal"]["shot"]};border-radius:var(--r);aspect-ratio:16/11;padding:7% 7% 0">{mock(pal2)}</div>
-<div class="shot" style="background:{p["pal"]["shot"]};border-radius:var(--r);aspect-ratio:16/11;display:grid;place-items:end center;padding-top:7%"><div style="width:42%;height:100%">{mock(dict(p["pal"], cols=2, center=True))}</div></div></div></div></section>
-<section class="sec soft"><div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center">
-<div><p class="eyebrow">Next demo project</p><h2>{E(nxt["name"])}</h2></div><a class="btn btn-d" href="{{work:{nxt["slug"]}}}">View project {AR}</a></div></section>''' + cta_band("Want something like this?")
+<div class="bcard"><h3>The brief</h3><p>{E(p["goal"])}</p></div>
+<div class="bcard"><h3>What we would build</h3><ul>{"".join(f"<li>{E(b)}</li>" for b in p["build"])}</ul></div>
+<div class="bcard"><h3>Services involved</h3><ul>{"".join(f'<li><a href="{{svc:{s["slug"]}}}">{E(s["name"])}</a></li>' for s in svcs)}</ul></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center;margin-top:40px"><span style="color:var(--mute)">Next demo project: <b style="color:var(--ink)">{E(nxt["name"])}</b></span><a class="btn btn-d btn-sm" href="{{work:{nxt["slug"]}}}">View project {AR}</a></div>
+</div></section>''' + cta_band("Want something like this?")
         page(cur, f'{p["name"]}: Demo Project', f'{p["summary"]} A WEB-U demo project ({p["catname"].lower()}).', body, "en/work/",
              [cs, {"@context": "https://schema.org", "@type": "CreativeWork", "name": f'{p["name"]} (demo project)', "description": p["summary"], "creator": {"@type": "Organization", "name": "WEB-U"}}])
 
@@ -580,14 +555,15 @@ def build_about():
             ("Every business deserves a strong presence.", "A neighbourhood restaurant and an international group both deserve to be found, understood and chosen online."),
             ("Design and technology must create value.", "Beautiful is not enough. Every page, feature and automation should help you win customers or save time."),
             ("Every project needs a clear purpose.", "We start with your goals and measure what matters, so you always know why something is built.")]
-    body = f'''<section class="phero"><div class="wrap">{cr}<p class="eyebrow">About WEB-U</p><h1>Built around <span class="hl">your ambition.</span></h1>
-<p class="lead">WEB-U is a digital agency that creates websites, online stores, brands and automations for businesses of every size: accessible enough for a first project, sophisticated enough for major companies.</p></div></section>
+    body = f'''<section class="phero"><div class="wrap">{cr}<div class="grid"><div><p class="eyebrow">About WEB-U · Since 2009</p><h1>Built around <span class="hl">your ambition.</span></h1>
+<p class="lead">Since 2009, WEB-U has been creating websites, online stores, brands and automations for businesses of every size: accessible enough for a first project, sophisticated enough for major companies.</p><p class="proof">{stars()} {REVIEWS}</p></div>
+<div class="pframe">{photo(cur, "about", "A team working together around a table", eager=True)}</div></div></div></section>
 <section class="sec warm"><div class="wrap"><div class="shead"><div><p class="eyebrow">Our philosophy</p><h2>What we believe.</h2></div></div>
 <div class="values">{"".join(f'<div class="val rv d{i % 2}"><h3>{E(t)}</h3><p>{E(d)}</p></div>' for i, (t, d) in enumerate(vals))}</div></div></section>
 <section class="sec"><div class="wrap split"><div class="rv"><p class="eyebrow">Our approach</p><p class="big-quote">A long-term partner, not a one-off supplier.</p></div>
 <div class="prose rv d1"><p class="lead" style="color:var(--ink)">We take the time to understand your business before proposing anything. Then we design, build and launch with you, and stay by your side to improve and grow.</p>
 <ul class="feat" style="grid-template-columns:minmax(0,1fr);margin-top:24px"><li>Clear communication, no technical jargon</li><li>Transparent quotes and timelines</li><li>Designs you approve before development</li><li>Websites you can update yourself</li><li>Support after launch</li></ul></div></div></section>
-<section class="sec soft"><div class="wrap"><div class="shead"><div><p class="eyebrow">Development process</p><h2>From first call to launch.</h2></div></div>{process_html()}</div></section>''' + cta_band("Let's build something together.")
+''' + cta_band("Let's build something together.")
     page(cur, "About WEB-U: Built Around Your Ambition", "WEB-U is a digital agency creating accessible, high-quality websites, e-commerce, branding, SEO and automation. Discover our philosophy and approach.", body, "en/about/", [cs, ORG])
 
 # ---------------------------------------------------------------- CONTACT
@@ -595,12 +571,13 @@ def build_contact():
     cur = "en/contact/"
     cr, cs = crumbs_html(cur, [("Home", "en/"), ("Contact", None)])
     body = f'''<section class="phero" style="padding-bottom:40px"><div class="wrap">{cr}<p class="eyebrow">Contact</p><h1>Let's talk about <span class="hl">your project.</span></h1>
-<p class="lead">Request a free consultation, ask a question or tell us about your idea. We reply to every message.</p></div></section>
+<p class="lead">Request a free consultation, ask a question or tell us about your idea. We reply to every message.</p><p class="proof">{stars()} {REVIEWS}</p></div></section>
 <section class="sec" style="padding-top:0"><div class="wrap cgrid">
 <div class="cways">
 <a class="cway" href="{url(cur, "en/start-a-project/")}"><span class="ic">{icon("spark", 22)}</span><span><small>Fastest way to a quote</small><b>Use the project estimator</b></span></a>
 <a class="cway" data-cfg="email" href="#"><span class="ic">{icon("mail", 22)}</span><span><small>Email</small><b data-cfg-text></b></span></a>
 <a class="cway" data-cfg="phone" href="#"><span class="ic">{icon("phone", 22)}</span><span><small>Phone</small><b data-cfg-text></b></span></a>
+<a class="cway" data-cfg="social.facebook" href="#" target="_blank" rel="noopener"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{SOC["facebook"]}</svg></span><span><small>Facebook & Messenger</small><b>WEB-U on Facebook</b></span></a>
 <a class="cway" data-cfg="whatsapp" href="#" target="_blank" rel="noopener"><span class="ic">{icon("chat", 22)}</span><span><small>WhatsApp</small><b>Chat with us</b></span></a>
 <a class="cway" data-cfg="bookingUrl" href="#" target="_blank" rel="noopener"><span class="ic">{icon("cal", 22)}</span><span><small>Appointment</small><b>Book a free consultation call</b></span></a>
 </div>
@@ -627,7 +604,7 @@ def build_blog():
     cr, cs = crumbs_html(cur, [("Home", "en/"), ("Blog", None)])
     body = f'''<section class="phero"><div class="wrap">{cr}<p class="eyebrow">Blog</p><h1>Ideas to <span class="hl">grow online.</span></h1>
 <p class="lead">Practical, jargon-free guides on websites, e-commerce, Google visibility, conversion and AI.</p></div></section>
-<section class="sec" style="padding-top:0"><div class="wrap"><div class="bposts">{"".join(post_card(p, i) for i, p in enumerate(POSTS))}</div></div></section>''' + cta_band()
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="bposts">{"".join(post_card(p, i, cur) for i, p in enumerate(POSTS))}</div></div></section>''' + cta_band()
     page(cur, "Blog: Websites, E-commerce, SEO & AI Guides", "Practical guides from WEB-U on website costs, e-commerce platforms, Google visibility, website redesign, AI and conversion.", body, "en/blog/", [cs])
     for i, p in enumerate(POSTS):
         cur = f'en/blog/{p["slug"]}/'
@@ -636,10 +613,10 @@ def build_blog():
         rel = [POSTS[(i + 1) % len(POSTS)], POSTS[(i + 2) % len(POSTS)], POSTS[(i + 3) % len(POSTS)]]
         body = f'''<section class="phero" style="padding-bottom:32px"><div class="wrap"><div class="article">{cr}<p class="eyebrow">{E(p["cat"])}</p><h1 style="font-size:clamp(36px,4.8vw,64px)">{E(p["title"])}</h1>
 <p class="lead" style="margin:20px 0 0">{E(p["excerpt"])}</p><div class="ameta"><span>WEB-U team</span><span>{max(2, round(words / 220))} min read</span></div></div></div></section>
-<section style="padding-bottom:clamp(56px,7vw,100px)"><div class="wrap"><article class="article"><div class="art">{post_art(p, i)}</div>{p["body"]}
+<section style="padding-bottom:clamp(56px,7vw,100px)"><div class="wrap"><article class="article"><div class="art">{photo(cur, PHOTOS["blog"][p["slug"]], p["title"], eager=True)}</div>{p["body"]}
 <div class="ctab" style="margin-top:56px;grid-template-columns:minmax(0,1fr)"><div><h2 style="font-size:clamp(26px,3vw,38px)">Have a project in mind?</h2><p>Describe it in a few minutes and get a tailored proposal from WEB-U.</p></div><div class="cta-row" style="justify-content:flex-start"><a class="btn btn-d" href="{{page:estimator}}">Start your project {AR}</a></div></div>
 </article></div></section>
-<section class="sec soft"><div class="wrap"><div class="shead"><div><p class="eyebrow">Keep reading</p><h2>Related articles.</h2></div></div><div class="bposts">{"".join(post_card(r, j) for j, r in enumerate(rel))}</div></div></section>'''
+<section class="sec soft"><div class="wrap"><div class="shead"><div><p class="eyebrow">Keep reading</p><h2>Related articles.</h2></div></div><div class="bposts">{"".join(post_card(r, j, cur) for j, r in enumerate(rel))}</div></div></section>'''
         page(cur, p["title"], p["desc"], body, "en/blog/",
              [cs, {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["desc"], "inLanguage": "en", "datePublished": TODAY, "dateModified": TODAY,
                    "author": {"@type": "Organization", "name": "WEB-U"}, "publisher": {"@type": "Organization", "name": "WEB-U", "logo": {"@type": "ImageObject", "url": SITE_URL + "/assets/img/logo.svg"}}, "mainEntityOfPage": abs_url(cur)}], og_type="article")

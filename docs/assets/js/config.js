@@ -5,8 +5,8 @@
 */
 window.WEBU_CONFIG = {
   // Contact details
-  email: "",            // e.g. "hello@your-domain.com"
-  phone: "",            // e.g. "+1 555 000 0000"
+  email: "info@web-u.com",
+  phone: "+1 514-998-9328",
   whatsapp: "",         // international format, digits only, e.g. "15550000000"
   bookingUrl: "",       // Calendly, Cal.com, Google appointment link, etc.
 
@@ -15,7 +15,7 @@ window.WEBU_CONFIG = {
   formEndpoint: "",
 
   // Social profiles (full URLs)
-  social: { instagram: "", facebook: "", linkedin: "", tiktok: "", youtube: "" },
+  social: { instagram: "", facebook: "https://www.facebook.com/share/1E9vu5dj6c/", linkedin: "", tiktok: "", youtube: "" },
 
   // Package prices shown on the pricing page. Leave empty to show "Custom quote".
   // Example: starter: "From $X"
