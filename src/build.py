@@ -156,8 +156,8 @@ def photo(cur, key, alt, eager=False, cls=""):
 def stars():
     return '<span class="okb" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-8" fill="none" stroke="#202020" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
 
-def logo_html(cur):
-    return f'<a class="logo" href="{url(cur, "en/")}" aria-label="WEB-U, agence web, home"><span class="lw">WEB-<span class="u">U</span></span><span class="ls">AGENCE WEB</span></a>'
+def logo_html(cur, lang="en"):
+    return f'<a class="logo" href="{url(cur, lang + "/")}" aria-label="WEB-U, agence web, home"><span class="lw">WEB-<span class="u">U</span></span><span class="ls">AGENCE WEB</span></a>'
 
 def jsonld(obj):
     return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False).replace("</", "<\\/") + "</script>"
@@ -172,56 +172,68 @@ def crumbs_html(cur, items):
     return f'<ol class="crumbs">{lis}</ol>', schema
 
 NAV = [("Home", "en/"), ("Services", "en/services/"), ("Industries", "en/industries/"), ("Our Work", "en/work/"), ("About", "en/about/"), ("Contact", "en/contact/")]
+NAV_T = {"en": ["Home", "Services", "Industries", "Our Work", "About", "Contact"],
+         "fr": ["Accueil", "Services", "Secteurs", "Réalisations", "À propos", "Contact"],
+         "es": ["Inicio", "Servicios", "Industrias", "Proyectos", "Nosotros", "Contacto"]}
+START_T = {"en": "Start a project", "fr": "Démarrer un projet", "es": "Iniciar un proyecto"}
+HOME_LANGS = ["en", "fr", "es"]
 
-def header(cur, active):
-    links = "".join(f'<a href="{url(cur, p)}"' + (' aria-current="page"' if active == p else "") + f'>{n}</a>' for n, p in NAV)
-    lang = ""
-    if len(LANGS) > 1:
-        lang = '<details class="lang"><summary aria-label="Language">EN ▾</summary><ul>' + "".join(f'<li><a href="#" hreflang="{l}">{l.upper()}</a></li>' for l in LANGS) + "</ul></details>"
+def header(cur, active, lang="en"):
+    home = f"{lang}/"
+    links = "".join(f'<a href="{url(cur, home if p == "en/" else p)}"' + (' aria-current="page"' if active == p else "") + f'>{n}</a>' for n, (_, p) in zip(NAV_T[lang], NAV))
+    sw = '<div class="lsw" aria-label="Language">' + "".join(
+        f'<a href="{url(cur, l + "/")}" hreflang="{l}"' + (' aria-current="true"' if l == lang else "") + f'>{l.upper()}</a>' for l in HOME_LANGS) + "</div>"
+    st = START_T[lang]
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="hdr"><div class="wrap">
-{logo_html(cur)}
-<nav class="nav" id="menu" aria-label="Main">{links}<a class="btn btn-y" href="{url(cur, "en/start-a-project/")}">Start a project {AR}</a></nav>
-{lang}
-<a class="btn btn-d btn-sm" href="{url(cur, "en/start-a-project/")}">Start a project {AR}</a>
+{logo_html(cur, lang)}
+<nav class="nav" id="menu" aria-label="Main">{links}<a class="btn btn-y" href="{url(cur, "en/start-a-project/")}">{st} {AR}</a></nav>
+{sw}
+<a class="btn btn-d btn-sm" href="{url(cur, "en/start-a-project/")}">{st} {AR}</a>
 <button class="burger" aria-label="Menu" aria-controls="menu" aria-expanded="false"><i></i></button>
 </div></header>'''
 
-def footer(cur):
+FT = {"en": ("WEB-U creates websites, online stores, brands and automations that help businesses of every size grow online.", "Contact the team", "Services", "Industries", "Agency", "Legal", "All rights reserved.", "Since 2009 · Your business. Our digital world."),
+      "fr": ("WEB-U crée des sites web, des boutiques en ligne, des marques et des automatisations qui aident les entreprises de toutes tailles à grandir en ligne.", "Écrire à l'équipe", "Services", "Secteurs", "Agence", "Légal", "Tous droits réservés.", "Depuis 2009 · Votre entreprise. Notre univers numérique."),
+      "es": ("WEB-U crea sitios web, tiendas en línea, marcas y automatizaciones que ayudan a empresas de todos los tamaños a crecer en internet.", "Contactar al equipo", "Servicios", "Industrias", "Agencia", "Legal", "Todos los derechos reservados.", "Desde 2009 · Tu negocio. Nuestro mundo digital.")}
+
+def footer(cur, lang="en"):
+    ft = FT[lang]
     col = lambda title, items: f'<div><h4>{title}</h4><ul>' + "".join(f'<li><a href="{url(cur, p)}">{E(n)}</a></li>' for n, p in items) + "</ul></div>"
     soc = "".join(f'<a data-cfg="social.{k}" href="#" target="_blank" rel="noopener" aria-label="{k.title()}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{v}</svg></a>' for k, v in SOC.items())
     return f'''<footer class="ftr"><div class="wrap">
 <div class="top">
 <div class="about">{logo_html(cur)}
-<p>WEB-U creates websites, online stores, brands and automations that help businesses of every size grow online.</p>
+<p>{ft[0]}</p>
 <ul>
 <li><a data-cfg="email" href="#"><span data-cfg-text></span></a></li>
 <li><a data-cfg="phone" href="#"><span data-cfg-text></span></a></li>
-<li><a href="{url(cur, "en/contact/")}">Contact the team</a></li>
+<li><a href="{url(cur, "en/contact/")}">{ft[1]}</a></li>
 </ul>
 <div class="soc" style="margin-top:14px">{soc}</div></div>
-{col("Services", [(s["name"], f'en/services/{s["slug"]}/') for s in SERVICES[:6]] + [("All services", "en/services/")])}
-{col("Industries", [(i["name"], f'en/industries/{i["slug"]}/') for i in INDUSTRIES[:6]] + [("All industries", "en/industries/")])}
-{col("Agency", [("Our Work", "en/work/"), ("About", "en/about/"), ("Pricing", "en/pricing/"), ("Blog", "en/blog/"), ("Start a project", "en/start-a-project/")])}
-{col("Legal", [("Legal notice", "en/legal-notice/"), ("Privacy policy", "en/privacy-policy/"), ("Contact", "en/contact/")])}
+{col(ft[2], [(s["name"], f'en/services/{s["slug"]}/') for s in SERVICES[:6]] + [("All services", "en/services/")])}
+{col(ft[3], [(i["name"], f'en/industries/{i["slug"]}/') for i in INDUSTRIES[:6]] + [("All industries", "en/industries/")])}
+{col(ft[4], [("Our Work", "en/work/"), ("About", "en/about/"), ("Pricing", "en/pricing/"), ("Blog", "en/blog/"), ("Start a project", "en/start-a-project/")])}
+{col(ft[5], [("Legal notice", "en/legal-notice/"), ("Privacy policy", "en/privacy-policy/"), ("Contact", "en/contact/")])}
 </div>
 <div class="giant" aria-hidden="true">WEB-<span class="u">U</span></div>
-<div class="bottom"><span>© <span data-year>{TODAY[:4]}</span> WEB-U, agence web. All rights reserved.</span><span>Since 2009 · Your business. Our digital world.</span></div>
+<div class="bottom"><span>© <span data-year>{TODAY[:4]}</span> WEB-U, agence web. {ft[6]}</span><span>{ft[7]}</span></div>
 </div></footer>
 <a class="wa" data-cfg="whatsapp" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg></a>'''
 
-def page(path, title, desc, body, active=None, schema=None, og_type="website", noindex=False):
-    PAGES.append(dict(path=path, title=title, desc=desc, body=body, active=active, schema=schema or [], og_type=og_type, noindex=noindex))
+def page(path, title, desc, body, active=None, schema=None, og_type="website", noindex=False, lang="en", alts=None):
+    PAGES.append(dict(path=path, title=title, desc=desc, body=body, active=active, schema=schema or [], og_type=og_type, noindex=noindex, lang=lang,
+                      alts=alts or [("en", path)]))
 
 def render(pg):
     cur = pg["path"]
     full_title = pg["title"] if "WEB-U" in pg["title"] else f'{pg["title"]} | WEB-U'
-    alt = "".join(f'<link rel="alternate" hreflang="{l}" href="{abs_url(cur.replace("en/", l + "/", 1))}">' for l in LANGS)
-    alt += f'<link rel="alternate" hreflang="x-default" href="{abs_url(cur)}">'
+    alt = "".join(f'<link rel="alternate" hreflang="{l}" href="{abs_url(ap)}">' for l, ap in pg["alts"])
+    alt += f'<link rel="alternate" hreflang="x-default" href="{abs_url(pg["alts"][0][1])}">'
     schemas = "".join(jsonld(s) for s in pg["schema"])
     body = resolve(cur, pg["body"])
     return f'''<!DOCTYPE html>
-<html lang="{LANG}">
+<html lang="{ {"en": "en", "fr": "fr-CA", "es": "es-MX"}[pg["lang"]] }">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -241,16 +253,16 @@ def render(pg):
 <link rel="icon" href="{url(cur, "assets/img/favicon.svg")}" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{url(cur, "assets/css/site.css")}">
 {schemas}
 </head>
 <body>
-{header(cur, pg["active"])}
+{header(cur, pg["active"], pg["lang"])}
 <main id="main">
 {body}
 </main>
-{footer(cur)}
+{footer(cur, pg["lang"])}
 <script type="application/json" id="i18n">{json.dumps(I18N, ensure_ascii=False)}</script>
 <script src="{url(cur, "assets/js/config.js")}"></script>
 <script src="{url(cur, "assets/js/site.js")}" defer></script>
@@ -299,37 +311,134 @@ ORG = {"@context": "https://schema.org", "@type": "Organization", "name": "WEB-U
        "description": "WEB-U is a digital agency creating websites, e-commerce stores, custom web platforms, branding, SEO and AI automation for businesses of every size."}
 
 # ---------------------------------------------------------------- HOME
+# Tools strip (Ruby asked for the logos, unmodified). To remove: drop `tools` from the home body.
+# TOOL_LOGOS = True shows the product logos (files in assets/img/tools); False shows the names in text.
+TOOL_LOGOS = False
+TOOLS = [("google-icon", "Google Business Profile"), ("google-ads", "Google Ads"),
+         ("google-workspace", "Google Workspace"), ("google-search-console", "Google Search Console")]
+
+def bimg(cur, key, alt, w, h, eager=False, cls=""):
+    return (f'<img class="{cls}" src="{url(cur, "assets/img/brand/" + key + ".webp")}" alt="{E(alt)}" width="{w}" height="{h}"'
+            + (' fetchpriority="high"' if eager else ' loading="lazy"') + ' decoding="async">')
+
+IMGS = {"elephant": {"en": "An elephant squeezed into a yellow phone booth", "fr": "Un éléphant coincé dans une cabine téléphonique jaune", "es": "Un elefante apretado en una cabina telefónica amarilla"},
+        "whale": {"en": "A humpback whale squeezed into a small yellow bathtub", "fr": "Une baleine à bosse coincée dans une petite baignoire jaune", "es": "Una ballena jorobada apretada en una pequeña tina amarilla"},
+        "giraffe": {"en": "A giraffe trying to hide behind a small yellow screen", "fr": "Une girafe qui essaie de se cacher derrière un petit paravent jaune", "es": "Una jirafa que intenta esconderse detrás de un pequeño biombo amarillo"},
+        "octopus": {"en": "An octopus answering many yellow phones at once", "fr": "Une pieuvre qui répond à plusieurs téléphones jaunes à la fois", "es": "Un pulpo que contesta varios teléfonos amarillos a la vez"},
+        "ostrich": {"en": "An ostrich with its head in a yellow bucket", "fr": "Une autruche la tête dans un seau jaune", "es": "Un avestruz con la cabeza metida en una cubeta amarilla"},
+        "cat": {"en": "A cat wearing a yellow lion mane", "fr": "Un chat qui porte une crinière de lion jaune", "es": "Un gato con una melena de león amarilla"},
+        "door": {"en": "A yellow door standing open in the middle of a desert road at sunset", "fr": "Une porte jaune ouverte au milieu d'une route du désert au coucher du soleil", "es": "Una puerta amarilla abierta en medio de una carretera del desierto al atardecer"}}
+
+SVC_T = {"fr": ["Conception de sites web", "Boutiques en ligne", "Développement sur mesure", "Image de marque", "SEO et visibilité Google", "IA et automatisation", "Refonte de site web", "Entretien et soutien"],
+         "es": ["Diseño de sitios web", "Tiendas en línea", "Desarrollo a la medida", "Identidad de marca", "SEO y visibilidad en Google", "IA y automatización", "Rediseño de sitio web", "Mantenimiento y soporte"]}
+PKG_T = {"fr": ["Page d'atterrissage", "Site Démarrage", "Site Affaires", "Site Premium", "Boutique en ligne", "Entreprise"],
+         "es": ["Landing page", "Sitio Inicial", "Sitio Negocio", "Sitio Premium", "Tienda en línea", "Empresarial"]}
+
+HT = {
+"en": dict(
+  title="WEB-U | Your business. Our digital world.",
+  desc="WEB-U is a web agency, since 2009, creating websites, e-commerce stores, branding, Google visibility and AI automation. Websites from $499.",
+  kick="Web agency since 2009", h1='Your business.<br><span class="u">Our</span> digital world.',
+  lead="Your site squeezed onto a phone? We build websites that fit every screen, get found on Google and turn visitors into customers.",
+  cta="Get my free quote", cta2="See prices", rev1="100% recommend", rev2="26 Facebook reviews", tools="The tools we work with",
+  pk="What we fix", ph="Sound familiar?", allsvc="All services",
+  probs=[("whale", "Your business grew.", "Your website didn't.", "A site that looks dated costs you trust before anyone calls. We redesign it around the business you are today.", "website-redesign", "Redesign my website"),
+         ("giraffe", "Big business.", "Impossible to find.", "If Google doesn't show you, customers pick the competitor it does show. We set up your Google Business Profile and SEO.", "seo-google-visibility", "Get found on Google"),
+         ("octopus", "What if your website", "answered for you?", "Forms, bookings and AI assistants that reply day and night, so no lead waits until Monday.", "ai-automation", "Automate my replies"),
+         ("ostrich", "Your customers are online.", "Are you?", "No website, no first impression. We build a professional site that works on every screen and brings in requests.", "website-design-development", "Build my website")],
+  stat="of U.S. consumers say a local business needs a website to be credible. And 39% have skipped a business because it had no website.",
+  src="Source: DreamHost survey of 1,201 U.S. adults aged 18 to 64, November 2025.", scta="Look bigger online",
+  prk="Pricing", prh="Clear starting prices.", prl="No surprises: your final price is confirmed in a written proposal after we review your project.",
+  from_="starting price", quote="Quote", custom="custom project", money=lambda v: v,
+  dh="Your customers are looking for you.", dp="Tell us about your project. You get a clear plan and a tailored quote, with no obligation.", dcta="Start my project"),
+"fr": dict(
+  title="WEB-U | Votre entreprise. Notre univers numérique.",
+  desc="WEB-U, agence web depuis 2009 : sites web, boutiques en ligne, image de marque, visibilité Google et automatisation par l'IA. Sites à partir de 499 $.",
+  kick="Agence web depuis 2009", h1='Votre entreprise.<br><span class="u">Notre</span> univers numérique.',
+  lead="Votre site est à l'étroit sur un cellulaire? On crée des sites qui s'adaptent à tous les écrans, qui sortent sur Google et qui transforment les visiteurs en clients.",
+  cta="Ma soumission gratuite", cta2="Voir les prix", rev1="Recommandé à 100 %", rev2="26 avis Facebook", tools="Les outils avec lesquels on travaille",
+  pk="Ce qu'on règle", ph="Ça vous dit quelque chose?", allsvc="Tous nos services",
+  probs=[("whale", "Votre entreprise a grandi.", "Votre site, non.", "Un site qui a l'air dépassé vous fait perdre la confiance des clients avant même qu'ils appellent. On le refait à l'image de votre entreprise d'aujourd'hui.", "website-redesign", "Refaire mon site"),
+         ("giraffe", "Grande entreprise.", "Introuvable en ligne.", "Si Google ne vous montre pas, vos clients choisissent le concurrent qu'il affiche. On s'occupe de votre fiche Google et de votre référencement.", "seo-google-visibility", "Sortir sur Google"),
+         ("octopus", "Et si votre site", "répondait à votre place?", "Formulaires, prise de rendez-vous et assistants IA qui répondent jour et nuit : plus aucune demande n'attend au lundi.", "ai-automation", "Automatiser mes réponses"),
+         ("ostrich", "Vos clients sont en ligne.", "Et vous?", "Pas de site, pas de première impression. On crée un site professionnel qui fonctionne sur tous les écrans et qui vous amène des demandes.", "website-design-development", "Créer mon site")],
+  stat="des consommateurs américains disent qu'une entreprise locale a besoin d'un site web pour être crédible. Et 39 % ont déjà laissé tomber une entreprise parce qu'elle n'avait pas de site.",
+  src="Source : sondage DreamHost auprès de 1 201 adultes américains de 18 à 64 ans, novembre 2025.", scta="Avoir l'air plus gros en ligne",
+  prk="Prix", prh="Des prix de départ clairs.", prl="Pas de surprise : votre prix final est confirmé dans une soumission écrite, après l'analyse de votre projet.",
+  from_="prix de départ", quote="Sur mesure", custom="soumission personnalisée", money=lambda v: v.replace("$", "").replace(",", " ") + " $",
+  dh="Vos clients vous cherchent.", dp="Parlez-nous de votre projet. Vous recevez un plan clair et une soumission sur mesure, sans engagement.", dcta="Démarrer mon projet"),
+"es": dict(
+  title="WEB-U | Tu negocio. Nuestro mundo digital.",
+  desc="WEB-U, agencia web desde 2009: sitios web, tiendas en línea, identidad de marca, visibilidad en Google y automatización con IA. Sitios desde $499 USD.",
+  kick="Agencia web desde 2009", h1='Tu negocio.<br><span class="u">Nuestro</span> mundo digital.',
+  lead="¿Tu sitio no cabe en el celular? Creamos sitios que se ven bien en cualquier pantalla, aparecen en Google y convierten visitas en clientes.",
+  cta="Quiero mi cotización gratis", cta2="Ver precios", rev1="100 % lo recomienda", rev2="26 reseñas en Facebook", tools="Las herramientas con las que trabajamos",
+  pk="Lo que resolvemos", ph="¿Te suena?", allsvc="Todos los servicios",
+  probs=[("whale", "Tu negocio creció.", "Tu sitio web, no.", "Un sitio anticuado te hace perder la confianza del cliente antes de que llame. Lo rediseñamos a la medida del negocio que eres hoy.", "website-redesign", "Rediseñar mi sitio"),
+         ("giraffe", "Un gran negocio.", "Imposible de encontrar.", "Si Google no te muestra, tus clientes eligen a la competencia que sí aparece. Configuramos tu perfil de Google y tu SEO.", "seo-google-visibility", "Aparecer en Google"),
+         ("octopus", "¿Y si tu sitio web", "contestara por ti?", "Formularios, reservaciones y asistentes con IA que responden de día y de noche, para que ningún cliente espere hasta el lunes.", "ai-automation", "Automatizar mis respuestas"),
+         ("ostrich", "Tus clientes están en internet.", "¿Y tú?", "Sin sitio web no hay primera impresión. Creamos un sitio profesional que funciona en cualquier pantalla y te trae solicitudes.", "website-design-development", "Crear mi sitio")],
+  stat="de los consumidores en EE. UU. dicen que un negocio local necesita un sitio web para ser creíble. Y el 39 % ha descartado un negocio por no tener sitio web.",
+  src="Fuente: encuesta de DreamHost a 1,201 adultos de EE. UU. de 18 a 64 años, noviembre de 2025.", scta="Verme más grande en internet",
+  prk="Precios", prh="Precios de inicio claros.", prl="Sin sorpresas: tu precio final se confirma en una cotización por escrito, después de revisar tu proyecto.",
+  from_="precio desde (USD)", quote="A medida", custom="cotización personalizada", money=lambda v: v,
+  dh="Tus clientes te están buscando.", dp="Cuéntanos de tu proyecto. Recibes un plan claro y una cotización a la medida, sin compromiso.", dcta="Iniciar mi proyecto"),
+}
+
 def build_home():
-    cur = "en/"
-    hero = f'''<section class="hero"><div class="wrap">
-<div>
-<p class="eyebrow">Web agency since 2009</p>
-<h1>Your business. <span class="l2">Our digital world.</span></h1>
-<p class="lead">From your first website to a complete digital transformation, we create the digital tools that move your business forward.</p>
-<div class="cta-row"><a class="btn btn-y" href="{{page:estimator}}">Start your project {AR}</a><a class="btn btn-o" href="{url(cur, "en/services/")}">Explore our services</a></div>
-<p class="proof">{stars()} {REVIEWS}</p>
+    for lang in HOME_LANGS:
+        build_home_lang(lang)
+
+def build_home_lang(lang):
+    cur = f"{lang}/"
+    T = HT[lang]
+    alt = lambda k: IMGS[k][lang]
+    svc_names = [s["name"] for s in SERVICES] if lang == "en" else SVC_T[lang]
+    pkg_names = [p["name"] for p in PACKAGES] if lang == "en" else PKG_T[lang]
+    hero = f"""<section class="bhero"><div class="wrap">
+<div class="bh-txt">
+<p class="bkick">{T["kick"]}</p>
+<h1>{T["h1"]}</h1>
+<p class="lead">{E(T["lead"])}</p>
+<div class="cta-row"><a class="btn btn-y" href="{{page:estimator}}">{E(T["cta"])} {AR}</a><a class="btn btn-o" href="{url(cur, "en/pricing/")}">{E(T["cta2"])}</a></div>
 </div>
-<div class="hero-ph">{photo(cur, "hero", "A clean, bright workspace with a laptop", eager=True)}
-<div class="hcard"><b>Since 2009</b><span>Websites, e-commerce, SEO and AI: one team for your whole digital presence</span></div></div>
-</div></section>'''
-    services = f'''<section class="sec" id="services"><div class="wrap">
-<div class="shead"><div><p class="eyebrow">Services</p><h2>Complete digital solutions.</h2></div><p class="lead">We make digital work for you: build your presence, attract customers, sell online and automate your operations.</p></div>
-<div class="sgrid">{"".join(svc_card(s, i) for i, s in enumerate(SERVICES))}</div></div></section>'''
-    inds = "".join(f'<a class="itile rv d{i % 4}" href="{{ind:{d["slug"]}}}">{photo(cur, PHOTOS["ind"][d["slug"]], d["name"])}<span>{E(d["name"])} {AR}</span></a>' for i, d in enumerate(INDUSTRIES))
-    industries = f'''<section class="sec warm"><div class="wrap">
-<div class="shead"><div><p class="eyebrow">Industries</p><h2>Solutions for your industry.</h2></div><p class="lead">From the café next door to international groups.</p></div>
-<div class="itiles">{inds}</div></div></section>'''
-    work = f'''<section class="sec"><div class="wrap">
-<div class="shead"><div><p class="eyebrow">Our work</p><h2>What WEB-U can build.</h2></div><div><p class="lead">Demo concepts showing the range of what we design and develop.</p><a class="link" href="{url(cur, "en/work/")}" style="margin-top:12px">See all demo projects {AR}</a></div></div>
-<div class="pgrid three">{"".join(proj_card(p, i, cur) for i, p in enumerate([PROJECTS[0], PROJECTS[3], PROJECTS[4]]))}</div></div></section>'''
-    prices = "".join(f'<a class="pchip{" pop" if p.get("pop") else ""}" href="{url(cur, "en/pricing/")}"><span>{p["name"]}</span><b>{"From " + p["price"] if p["price"] else "Custom quote"}</b></a>' for p in PACKAGES)
-    packages = f'''<section class="sec soft"><div class="wrap">
-<div class="shead"><div><p class="eyebrow">Pricing</p><h2>Transparent starting prices.</h2></div><p class="lead">Your final price is confirmed in a personalized proposal after we review your project.</p></div>
-<div class="pchips">{prices}</div></div></section>'''
-    body = hero + services + industries + work + packages + cta_band()
-    page(cur, "WEB-U | Your business. Our digital world.",
-         "WEB-U is a web agency creating websites, e-commerce stores, custom platforms, branding, SEO and AI automation for businesses of every size. Websites from $799.",
-         body, "en/", [ORG, {"@context": "https://schema.org", "@type": "WebSite", "name": "WEB-U", "url": SITE_URL + "/", "inLanguage": "en"}])
+<figure class="bh-img">{bimg(cur, "elephant", alt("elephant"), 1000, 1250, eager=True)}</figure>
+</div></section>"""
+    if TOOL_LOGOS:
+        tl = "".join(f'<li class="lg"><img src="{url(cur, "assets/img/tools/" + f + ".svg")}" alt="" loading="lazy"><span>{E(n)}</span></li>' if f != "google-workspace"
+                     else f'<li class="lg"><img class="wm" src="{url(cur, "assets/img/tools/" + f + ".svg")}" alt="{E(n)}" loading="lazy"></li>' for f, n in TOOLS)
+    else:
+        tl = "".join(f"<li>{E(n)}</li>" for f, n in TOOLS)
+    tools = f"""<section class="btools" aria-label="{E(T["tools"])}"><div class="wrap">
+<div class="bt-rev">{stars()}<b>{E(T["rev1"])}</b><span>{E(T["rev2"])}</span></div>
+<div class="bt-tools"><span class="bt-l">{E(T["tools"])}</span><ul>{tl}</ul></div></div></section>"""
+    cards = "".join(f"""<a class="bcardp rv d{i % 2}" href="{{svc:{slug}}}"><figure>{bimg(cur, key, alt(key), 800, 1000)}</figure>
+<div><h3>{E(t1)} <span>{E(t2)}</span></h3><p>{E(txt)}</p><span class="more">{E(cta)} {AR}</span></div></a>""" for i, (key, t1, t2, txt, slug, cta) in enumerate(T["probs"]))
+    svc_links = "".join(f'<a href="{{svc:{s["slug"]}}}">{E(n)}</a>' for s, n in zip(SERVICES, svc_names))
+    problems = f"""<section class="sec bprob"><div class="wrap">
+<div class="bsh"><p class="bkick">{E(T["pk"])}</p><h2>{E(T["ph"])}</h2></div>
+<div class="bgrid">{cards}</div>
+<div class="bsvc"><span>{E(T["allsvc"])}</span>{svc_links}</div>
+</div></section>"""
+    pct = '<span>%</span>' if lang == "en" else '<span>&nbsp;%</span>'
+    stat = f"""<section class="bstat"><div class="wrap">
+<figure>{bimg(cur, "cat", alt("cat"), 800, 1000)}</figure>
+<div><p class="bnum">69{pct}</p>
+<p class="bstx">{E(T["stat"])}</p>
+<p class="bsrc">{E(T["src"])}</p>
+<a class="btn btn-d" href="{{page:estimator}}">{E(T["scta"])} {AR}</a></div>
+</div></section>"""
+    prices = "".join(f'<a class="bprice{" pop" if p.get("pop") else ""}" href="{url(cur, "en/pricing/")}"><span>{E(n)}</span><b>{T["money"](p["price"]) if p["price"] else E(T["quote"])}</b><i>{E(T["from_"] if p["price"] else T["custom"])}</i></a>' for p, n in zip(PACKAGES, pkg_names))
+    pricing = f"""<section class="sec"><div class="wrap">
+<div class="bsh"><p class="bkick">{E(T["prk"])}</p><h2>{E(T["prh"])}</h2><p class="lead">{E(T["prl"])}</p></div>
+<div class="bprices">{prices}</div></div></section>"""
+    door = f"""<section class="bdoor"><div class="wrap"><h2>{E(T["dh"])}</h2><p>{E(T["dp"])}</p>
+<div class="cta-row"><a class="btn btn-d" href="{{page:estimator}}">{E(T["dcta"])} {AR}</a><a class="btn btn-o" data-cfg="phone" href="#"><span data-cfg-text></span></a></div></div>
+{bimg(cur, "door", alt("door"), 1800, 1000)}</section>"""
+    body = hero + tools + problems + stat + pricing + door
+    page(cur, T["title"], T["desc"], body, "en/",
+         [ORG, {"@context": "https://schema.org", "@type": "WebSite", "name": "WEB-U", "url": SITE_URL + "/", "inLanguage": {"en": "en", "fr": "fr-CA", "es": "es-MX"}[lang]}],
+         lang=lang, alts=[(l, f"{l}/") for l in HOME_LANGS])
 
 # ---------------------------------------------------------------- SERVICES
 def build_services():
@@ -674,7 +783,7 @@ def write():
     urls = [pg for pg in PAGES if not pg["noindex"]]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for pg in urls:
-        alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{abs_url(pg["path"].replace("en/", l + "/", 1))}"/>' for l in LANGS)
+        alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{abs_url(ap)}"/>' for l, ap in pg["alts"]) if len(pg["alts"]) > 1 else ""
         sm.append(f'<url><loc>{abs_url(pg["path"])}</loc><lastmod>{TODAY}</lastmod>{alts}</url>')
     sm.append("</urlset>")
     open(os.path.join(OUT, "sitemap.xml"), "w").write("\n".join(sm))
