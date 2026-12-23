@@ -337,52 +337,61 @@ PKG_T = {"fr": ["Page d'atterrissage", "Site Démarrage", "Site Affaires", "Site
 HT = {
 "en": dict(
   title="WEB-U | Your business. Our digital world.",
-  desc="WEB-U is a web agency, since 2009, creating websites, e-commerce stores, branding, Google visibility and AI automation. Websites from $499.",
+  desc="Order your website, we deliver it. Websites from $499, delivered in one week. Web agency since 2009.",
   kick="Web agency since 2009", h1='Your business.<br><span class="u">Our</span> digital world.',
-  lead="Your site squeezed onto a phone? We build websites that fit every screen, get found on Google and turn visitors into customers.",
+  lead="Your products, on every screen and on Google. You order, we deliver.",
   cta="Get my free quote", cta2="See prices", rev1="100% recommend", rev2="26 Facebook reviews", tools="The tools we work with",
   pk="What we fix", ph="Sound familiar?", allsvc="All services",
-  probs=[("whale", "Your business grew.", "Your website didn't.", "A site that looks dated costs you trust before anyone calls. We redesign it around the business you are today.", "website-redesign", "Redesign my website"),
-         ("giraffe", "Big business.", "Impossible to find.", "If Google doesn't show you, customers pick the competitor it does show. We set up your Google Business Profile and SEO.", "seo-google-visibility", "Get found on Google"),
-         ("octopus", "What if your website", "answered for you?", "Forms, bookings and AI assistants that reply day and night, so no lead waits until Monday.", "ai-automation", "Automate my replies"),
-         ("ostrich", "Your customers are online.", "Are you?", "No website, no first impression. We build a professional site that works on every screen and brings in requests.", "website-design-development", "Build my website")],
-  stat="of U.S. consumers say a local business needs a website to be credible. And 39% have skipped a business because it had no website.",
-  src="Source: DreamHost survey of 1,201 U.S. adults aged 18 to 64, November 2025.", scta="Look bigger online",
-  prk="Pricing", prh="Clear starting prices.", prl="No surprises: your final price is confirmed in a written proposal after we review your project.",
+  probs=[("whale", "Your business grew.", "Your website didn't.", "Your products deserve better. We redo it.", "website-redesign", "Redesign my website"),
+         ("giraffe", "Big business.", "Impossible to find.", "Customers search Google. We put you there.", "seo-google-visibility", "Get found on Google"),
+         ("octopus", "What if your website", "answered for you?", "Bookings and replies, day and night.", "ai-automation", "Automate my replies"),
+         ("ostrich", "Your customers are online.", "Are you?", "Show what you sell. Get the calls.", "website-design-development", "Build my website")],
+  stat="of U.S. consumers say a local business needs a website to be credible.",
+  src="DreamHost survey, 1,201 U.S. adults, November 2025.", scta="Get my website",
+  hk="How it works", hh="Order your website. Delivered in one week.", hl="No meetings, no fuss.",
+  steps=[("Choose", "Pick your package."), ("Order", "Send your texts and photos."), ("Receive", "Your site is online in one week.")],
+  hnote="One week for the Landing Page and Starter Website, once we have your texts and photos. Bigger sites: timeline in your quote.",
+  prk="Pricing", prh="Clear starting prices.", prl="Final price confirmed in writing. No surprises.",
   from_="starting price", quote="Quote", custom="custom project", money=lambda v: v,
-  dh="Your customers are looking for you.", dp="Tell us about your project. You get a clear plan and a tailored quote, with no obligation.", dcta="Start my project"),
+  dh="Your customers are looking for you.", dp="Order today. Online next week.", dcta="Order my website"),
 "fr": dict(
   title="WEB-U | Votre entreprise. Notre univers numérique.",
-  desc="WEB-U, agence web depuis 2009 : sites web, boutiques en ligne, image de marque, visibilité Google et automatisation par l'IA. Sites à partir de 499 $.",
+  desc="Commandez votre site, on vous le livre. Sites à partir de 499 $, livrés en une semaine. Agence web depuis 2009.",
   kick="Agence web depuis 2009", h1='Votre entreprise.<br><span class="u">Notre</span> univers numérique.',
-  lead="Votre site est à l'étroit sur un cellulaire? On crée des sites qui s'adaptent à tous les écrans, qui sortent sur Google et qui transforment les visiteurs en clients.",
+  lead="Vos produits, sur tous les écrans et sur Google. Vous commandez, on livre.",
   cta="Ma soumission gratuite", cta2="Voir les prix", rev1="Recommandé à 100 %", rev2="26 avis Facebook", tools="Les outils avec lesquels on travaille",
   pk="Ce qu'on règle", ph="Ça vous dit quelque chose?", allsvc="Tous nos services",
-  probs=[("whale", "Votre entreprise a grandi.", "Votre site, non.", "Un site qui a l'air dépassé vous fait perdre la confiance des clients avant même qu'ils appellent. On le refait à l'image de votre entreprise d'aujourd'hui.", "website-redesign", "Refaire mon site"),
-         ("giraffe", "Grande entreprise.", "Introuvable en ligne.", "Si Google ne vous montre pas, vos clients choisissent le concurrent qu'il affiche. On s'occupe de votre fiche Google et de votre référencement.", "seo-google-visibility", "Sortir sur Google"),
-         ("octopus", "Et si votre site", "répondait à votre place?", "Formulaires, prise de rendez-vous et assistants IA qui répondent jour et nuit : plus aucune demande n'attend au lundi.", "ai-automation", "Automatiser mes réponses"),
-         ("ostrich", "Vos clients sont en ligne.", "Et vous?", "Pas de site, pas de première impression. On crée un site professionnel qui fonctionne sur tous les écrans et qui vous amène des demandes.", "website-design-development", "Créer mon site")],
-  stat="des consommateurs américains disent qu'une entreprise locale a besoin d'un site web pour être crédible. Et 39 % ont déjà laissé tomber une entreprise parce qu'elle n'avait pas de site.",
-  src="Source : sondage DreamHost auprès de 1 201 adultes américains de 18 à 64 ans, novembre 2025.", scta="Avoir l'air plus gros en ligne",
-  prk="Prix", prh="Des prix de départ clairs.", prl="Pas de surprise : votre prix final est confirmé dans une soumission écrite, après l'analyse de votre projet.",
+  probs=[("whale", "Votre entreprise a grandi.", "Votre site, non.", "Vos produits méritent mieux. On le refait.", "website-redesign", "Refaire mon site"),
+         ("giraffe", "Grande entreprise.", "Introuvable en ligne.", "Vos clients cherchent sur Google. On vous y met.", "seo-google-visibility", "Sortir sur Google"),
+         ("octopus", "Et si votre site", "répondait à votre place?", "Rendez-vous et réponses, jour et nuit.", "ai-automation", "Automatiser mes réponses"),
+         ("ostrich", "Vos clients sont en ligne.", "Et vous?", "Montrez ce que vous vendez. Recevez les appels.", "website-design-development", "Créer mon site")],
+  stat="des consommateurs américains disent qu'une entreprise locale a besoin d'un site pour être crédible.",
+  src="Sondage DreamHost, 1 201 adultes américains, novembre 2025.", scta="Avoir mon site",
+  hk="Comment ça marche", hh="Commandez votre site. Livré en une semaine.", hl="Pas de fla-fla. Droit au but.",
+  steps=[("Choisissez", "Votre forfait."), ("Commandez", "Envoyez vos textes et vos photos."), ("Recevez", "Votre site en ligne en une semaine.")],
+  hnote="Une semaine pour la page d'atterrissage et le site Démarrage, dès qu'on reçoit vos textes et vos photos. Plus gros sites : délai dans votre soumission.",
+  prk="Prix", prh="Des prix de départ clairs.", prl="Prix final confirmé par écrit. Pas de surprise.",
   from_="prix de départ", quote="Sur mesure", custom="soumission personnalisée", money=lambda v: v.replace("$", "").replace(",", " ") + " $",
-  dh="Vos clients vous cherchent.", dp="Parlez-nous de votre projet. Vous recevez un plan clair et une soumission sur mesure, sans engagement.", dcta="Démarrer mon projet"),
+  dh="Vos clients vous cherchent.", dp="Commandez aujourd'hui. En ligne la semaine prochaine.", dcta="Commander mon site"),
 "es": dict(
   title="WEB-U | Tu negocio. Nuestro mundo digital.",
-  desc="WEB-U, agencia web desde 2009: sitios web, tiendas en línea, identidad de marca, visibilidad en Google y automatización con IA. Sitios desde $499 USD.",
+  desc="Pide tu sitio web y te lo entregamos. Sitios desde $499 USD, listos en una semana. Agencia web desde 2009.",
   kick="Agencia web desde 2009", h1='Tu negocio.<br><span class="u">Nuestro</span> mundo digital.',
-  lead="¿Tu sitio no cabe en el celular? Creamos sitios que se ven bien en cualquier pantalla, aparecen en Google y convierten visitas en clientes.",
+  lead="Tus productos, en cualquier pantalla y en Google. Tú pides, nosotros entregamos.",
   cta="Quiero mi cotización gratis", cta2="Ver precios", rev1="100 % lo recomienda", rev2="26 reseñas en Facebook", tools="Las herramientas con las que trabajamos",
   pk="Lo que resolvemos", ph="¿Te suena?", allsvc="Todos los servicios",
-  probs=[("whale", "Tu negocio creció.", "Tu sitio web, no.", "Un sitio anticuado te hace perder la confianza del cliente antes de que llame. Lo rediseñamos a la medida del negocio que eres hoy.", "website-redesign", "Rediseñar mi sitio"),
-         ("giraffe", "Un gran negocio.", "Imposible de encontrar.", "Si Google no te muestra, tus clientes eligen a la competencia que sí aparece. Configuramos tu perfil de Google y tu SEO.", "seo-google-visibility", "Aparecer en Google"),
-         ("octopus", "¿Y si tu sitio web", "contestara por ti?", "Formularios, reservaciones y asistentes con IA que responden de día y de noche, para que ningún cliente espere hasta el lunes.", "ai-automation", "Automatizar mis respuestas"),
-         ("ostrich", "Tus clientes están en internet.", "¿Y tú?", "Sin sitio web no hay primera impresión. Creamos un sitio profesional que funciona en cualquier pantalla y te trae solicitudes.", "website-design-development", "Crear mi sitio")],
-  stat="de los consumidores en EE. UU. dicen que un negocio local necesita un sitio web para ser creíble. Y el 39 % ha descartado un negocio por no tener sitio web.",
-  src="Fuente: encuesta de DreamHost a 1,201 adultos de EE. UU. de 18 a 64 años, noviembre de 2025.", scta="Verme más grande en internet",
-  prk="Precios", prh="Precios de inicio claros.", prl="Sin sorpresas: tu precio final se confirma en una cotización por escrito, después de revisar tu proyecto.",
+  probs=[("whale", "Tu negocio creció.", "Tu sitio web, no.", "Tus productos merecen más. Lo rehacemos.", "website-redesign", "Rediseñar mi sitio"),
+         ("giraffe", "Un gran negocio.", "Imposible de encontrar.", "Tus clientes buscan en Google. Te ponemos ahí.", "seo-google-visibility", "Aparecer en Google"),
+         ("octopus", "¿Y si tu sitio web", "contestara por ti?", "Reservaciones y respuestas, de día y de noche.", "ai-automation", "Automatizar mis respuestas"),
+         ("ostrich", "Tus clientes están en internet.", "¿Y tú?", "Muestra lo que vendes. Recibe las llamadas.", "website-design-development", "Crear mi sitio")],
+  stat="de los consumidores en EE. UU. dicen que un negocio local necesita un sitio web para ser creíble.",
+  src="Encuesta de DreamHost, 1,201 adultos de EE. UU., noviembre de 2025.", scta="Quiero mi sitio",
+  hk="Cómo funciona", hh="Pide tu sitio web. Listo en una semana.", hl="Sin rodeos. Directo al grano.",
+  steps=[("Elige", "Tu paquete."), ("Pide", "Mándanos tus textos y fotos."), ("Recibe", "Tu sitio en línea en una semana.")],
+  hnote="Una semana para la landing page y el Sitio Inicial, en cuanto recibimos tus textos y fotos. Sitios más grandes: plazo en tu cotización.",
+  prk="Precios", prh="Precios de inicio claros.", prl="Precio final confirmado por escrito. Sin sorpresas.",
   from_="precio desde (USD)", quote="A medida", custom="cotización personalizada", money=lambda v: v,
-  dh="Tus clientes te están buscando.", dp="Cuéntanos de tu proyecto. Recibes un plan claro y una cotización a la medida, sin compromiso.", dcta="Iniciar mi proyecto"),
+  dh="Tus clientes te están buscando.", dp="Pídelo hoy. En línea la próxima semana.", dcta="Pedir mi sitio"),
 }
 
 def build_home():
@@ -435,7 +444,14 @@ def build_home_lang(lang):
     door = f"""<section class="bdoor"><div class="wrap"><h2>{E(T["dh"])}</h2><p>{E(T["dp"])}</p>
 <div class="cta-row"><a class="btn btn-d" href="{{page:estimator}}">{E(T["dcta"])} {AR}</a><a class="btn btn-o" data-cfg="phone" href="#"><span data-cfg-text></span></a></div></div>
 {bimg(cur, "door", alt("door"), 1800, 1000)}</section>"""
-    body = hero + tools + problems + stat + pricing + door
+    steps = "".join(f'<li class="rv d{i}"><span class="bsn">{i + 1}</span><h3>{E(t)}</h3><p>{E(d)}</p></li>' for i, (t, d) in enumerate(T["steps"]))
+    how = f"""<section class="sec bhow"><div class="wrap">
+<div class="bsh"><p class="bkick">{E(T["hk"])}</p><h2>{E(T["hh"])}</h2><p class="lead">{E(T["hl"])}</p></div>
+<ol class="bsteps">{steps}</ol>
+<p class="bnote">{E(T["hnote"])}</p>
+<a class="btn btn-y" href="{url(cur, "en/pricing/")}">{E(T["cta2"])} {AR}</a></div></section>"""
+    pricing = pricing.replace('<div class="bprices">', f'<div class="bprices">', 1)
+    body = hero + tools + problems + stat + how + pricing + door
     page(cur, T["title"], T["desc"], body, "en/",
          [ORG, {"@context": "https://schema.org", "@type": "WebSite", "name": "WEB-U", "url": SITE_URL + "/", "inLanguage": {"en": "en", "fr": "fr-CA", "es": "es-MX"}[lang]}],
          lang=lang, alts=[(l, f"{l}/") for l in HOME_LANGS])
@@ -645,7 +661,7 @@ def build_quote_builder():
 <div class="fgrid" style="margin-top:14px"><div class="fld"><label for="qb-disc">Discount (%)</label><input id="qb-disc" type="number" min="0" max="100" value="0"></div>
 <div class="fld"><label for="qb-dep">Deposit to start (%)</label><input id="qb-dep" type="number" min="0" max="100" value="50"></div></div></details>
 <details class="qb-box"><summary>4. Timeline & terms</summary>
-<div class="fld"><label for="qb-time">Estimated timeline</label><input id="qb-time" placeholder="4 to 6 weeks"></div>
+<div class="fld"><label for="qb-time">Estimated timeline</label><input id="qb-time" placeholder="1 week"></div>
 <div class="fld" style="margin-top:12px"><label for="qb-terms">Terms & notes</label><textarea id="qb-terms" rows="5">Prices exclude applicable taxes unless stated. A deposit is due to schedule the project; the balance is due at launch. Content (text, images) to be provided by the client unless included above. Recurring services are billed monthly and can be cancelled with 30 days notice.</textarea></div></details>
 <div class="cta-row" style="margin-top:18px"><button class="btn btn-y" type="button" id="qb-print">Save as PDF / Print</button><button class="btn btn-o" type="button" id="qb-save">Save draft</button><button class="btn btn-o" type="button" id="qb-new">New proposal</button></div>
 <p class="qb-msg" id="qb-smsg" role="status"></p>

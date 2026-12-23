@@ -14,7 +14,7 @@ SERVICES = [
             ("Easy to update","A content management system so you can edit text, images and pages yourself.")],
   features=["Custom design","Responsive development","Contact forms","Lead generation","SEO foundations","CMS integration","Analytics setup","Multilingual ready"],
   for_whom=["Entrepreneurs","Small businesses","Corporate brands","Service providers","International companies"],
-  faqs=[("How long does a website take?","It depends on the number of pages, the content and the features. A focused site can launch within a few weeks; larger corporate sites take longer. You get a clear timeline before we start."),
+  faqs=[("How long does a website take?","It depends on the number of pages, the content and the features. A Landing Page or Starter Website is delivered in one week once we have your texts and photos. Larger sites get their timeline in your written quote, before we start."),
         ("Can I update the website myself?","Yes. We connect a content management system and show you how to edit pages, text and images without touching code."),
         ("Do you write the content?","We can. We help structure your message and can write or polish your page content, in one or several languages."),
         ("Will my website work on phones?","Every site is designed mobile-first and tested on real screen sizes before launch.")]),
