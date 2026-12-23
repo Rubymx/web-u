@@ -24,6 +24,8 @@ window.WEBU_CONFIG = {
   // Budget ranges offered in the project estimator (shown to the client as choices).
   budgets: {
     en: ["Under 2,500", "2,500 to 5,000", "5,000 to 10,000", "10,000 to 25,000", "25,000 and more", "Not sure yet"],
+    "fr-CA": ["Moins de 2 500", "2 500 à 5 000", "5 000 à 10 000", "10 000 à 25 000", "25 000 et plus", "Je ne sais pas encore"],
+    "es-MX": ["Menos de 2,500", "2,500 a 5,000", "5,000 a 10,000", "10,000 a 25,000", "25,000 o más", "Todavía no sé"],
     currency: "USD"
   },
 

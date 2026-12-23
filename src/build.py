@@ -8,7 +8,9 @@ default    writes clean root-relative URLs (/en/services/) for production hostin
 """
 import os, sys, json, html, shutil, datetime, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import importlib
 from content import SERVICES, INDUSTRIES, PROJECTS, PACKAGES, ADDONS, POSTS, RECURRING, PRICE_FACTORS
+CONTENT_KEYS = ["SERVICES", "INDUSTRIES", "PROJECTS", "PACKAGES", "ADDONS", "POSTS", "RECURRING", "PRICE_FACTORS"]
 
 SRC = os.path.dirname(os.path.abspath(__file__))
 args = sys.argv[1:]
@@ -19,8 +21,9 @@ if "--site-url" in args:
     SITE_URL = args[args.index("--site-url") + 1].rstrip("/")
 from urllib.parse import urlparse
 PREFIX = urlparse(SITE_URL).path.rstrip("/")  # e.g. "/web-u" on GitHub Pages project sites
-LANG = "en"
-LANGS = ["en"]  # add "fr", "es" when translated content files exist
+LANG = "en"          # language being built (set by the main loop)
+LANGS = ["en", "fr", "es"]
+HTML_LANG = {"en": "en", "fr": "fr-CA", "es": "es-MX"}
 TODAY = datetime.date.today().isoformat()
 E = html.escape
 PAGES = []
@@ -44,11 +47,43 @@ I18N = {
  "consent": "I agree that WEB-U may use this information to answer my request, as described in the privacy policy.",
 }
 
+I18N_L = {"en": I18N,
+ "fr": {"required": "Ce champ est obligatoire.", "badEmail": "Entrez une adresse courriel valide.", "badUrl": "Entrez une adresse web valide.",
+  "copy": "Copier le résumé", "copied": "Copié", "sending": "Envoi…", "emailIt": "Envoyer par courriel",
+  "sentOk": "Merci! Votre demande est envoyée. L'équipe WEB-U vous revient rapidement.",
+  "sentFail": "Désolé, le message n'a pas pu partir. Copiez le résumé ci-dessous et envoyez-le-nous autrement.",
+  "notConnected": "L'envoi en ligne n'est pas encore branché. Copiez votre résumé ci-dessous pour le garder.",
+  "notConnectedEmail": "L'envoi en ligne n'est pas encore branché. Copiez votre résumé ou envoyez-le par courriel ci-dessous.",
+  "ctTitle": "Demande sur le site WEB-U", "briefTitle": "Résumé de projet WEB-U",
+  "fName": "Nom", "fEmail": "Courriel", "fPhone": "Téléphone", "fCompany": "Entreprise", "fTopic": "Sujet",
+  "back": "Retour", "next": "Continuer", "getBrief": "Envoyer mon projet", "optional": "facultatif",
+  "pickOne": "Choisissez au moins une option.",
+  "thanks": "Merci {name}, on a bien reçu votre projet.", "yourRef": "Votre numéro de référence :",
+  "consent": "J'accepte que WEB-U utilise ces renseignements pour répondre à ma demande, comme le décrit la politique de confidentialité."},
+ "es": {"required": "Este campo es obligatorio.", "badEmail": "Escribe un correo electrónico válido.", "badUrl": "Escribe una dirección web válida.",
+  "copy": "Copiar resumen", "copied": "Copiado", "sending": "Enviando…", "emailIt": "Enviar por correo",
+  "sentOk": "¡Gracias! Tu solicitud fue enviada. El equipo de WEB-U te contactará pronto.",
+  "sentFail": "Lo sentimos, el mensaje no se pudo enviar. Copia el resumen de abajo y mándanoslo por otro medio.",
+  "notConnected": "El envío en línea todavía no está conectado. Copia tu resumen abajo para guardarlo.",
+  "notConnectedEmail": "El envío en línea todavía no está conectado. Copia tu resumen o mándalo por correo abajo.",
+  "ctTitle": "Consulta desde el sitio de WEB-U", "briefTitle": "Resumen de proyecto WEB-U",
+  "fName": "Nombre", "fEmail": "Correo", "fPhone": "Teléfono", "fCompany": "Empresa", "fTopic": "Asunto",
+  "back": "Atrás", "next": "Continuar", "getBrief": "Enviar mi proyecto", "optional": "opcional",
+  "pickOne": "Elige al menos una opción.",
+  "thanks": "Gracias {name}, recibimos tu proyecto.", "yourRef": "Tu número de referencia:",
+  "consent": "Acepto que WEB-U use esta información para responder a mi solicitud, como se describe en el aviso de privacidad."}}
+
 # ---------------------------------------------------------------- helpers
-def url(cur, target):
+def lp(path):
+    """Page path in the language being built: 'en/services/' -> 'fr/services/'."""
+    return LANG + path[2:] if path.startswith("en/") and LANG != "en" else path
+
+def url(cur, target, keep=False):
     """Link from page path `cur` (e.g. 'en/services/') to `target` (page path, asset path or '#id')."""
     if target.startswith(("http", "mailto:", "tel:", "#")):
         return target
+    if not keep and target != "en/quote-builder/":
+        target = lp(target)
     frag = ""
     if "#" in target:
         target, frag = target.split("#", 1); frag = "#" + frag
@@ -157,7 +192,7 @@ def stars():
     return '<span class="okb" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-8" fill="none" stroke="#202020" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
 
 def logo_html(cur, lang="en"):
-    return f'<a class="logo" href="{url(cur, lang + "/")}" aria-label="WEB-U, agence web, home"><span class="lw">WEB-<span class="u">U</span></span><span class="ls">AGENCE WEB</span></a>'
+    return f'<a class="logo" href="{url(cur, lang + "/", keep=True)}" aria-label="WEB-U, agence web, home"><span class="lw">WEB-<span class="u">U</span></span><span class="ls">AGENCE WEB</span></a>'
 
 def jsonld(obj):
     return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False).replace("</", "<\\/") + "</script>"
@@ -168,7 +203,7 @@ def abs_url(path):
 def crumbs_html(cur, items):
     lis = "".join(f'<li><a href="{url(cur, p)}">{E(n)}</a></li>' if p is not None else f'<li aria-current="page">{E(n)}</li>' for n, p in items)
     schema = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "position": i + 1, "name": n, **({"item": abs_url(p)} if p is not None else {"item": abs_url(cur)})} for i, (n, p) in enumerate(items)]}
+        {"@type": "ListItem", "position": i + 1, "name": n, **({"item": abs_url(lp(p))} if p is not None else {"item": abs_url(cur)})} for i, (n, p) in enumerate(items)]}
     return f'<ol class="crumbs">{lis}</ol>', schema
 
 NAV = [("Home", "en/"), ("Services", "en/services/"), ("Industries", "en/industries/"), ("Our Work", "en/work/"), ("About", "en/about/"), ("Contact", "en/contact/")]
@@ -179,10 +214,9 @@ START_T = {"en": "Start a project", "fr": "Démarrer un projet", "es": "Iniciar 
 HOME_LANGS = ["en", "fr", "es"]
 
 def header(cur, active, lang="en"):
-    home = f"{lang}/"
-    links = "".join(f'<a href="{url(cur, home if p == "en/" else p)}"' + (' aria-current="page"' if active == p else "") + f'>{n}</a>' for n, (_, p) in zip(NAV_T[lang], NAV))
+    links = "".join(f'<a href="{url(cur, p)}"' + (' aria-current="page"' if active == p else "") + f'>{n}</a>' for n, (_, p) in zip(NAV_T[lang], NAV))
     sw = '<div class="lsw" aria-label="Language">' + "".join(
-        f'<a href="{url(cur, l + "/")}" hreflang="{l}"' + (' aria-current="true"' if l == lang else "") + f'>{l.upper()}</a>' for l in HOME_LANGS) + "</div>"
+        f'<a href="{url(cur, (l + cur[2:]) if cur != "en/quote-builder/" else l + "/start-a-project/", keep=True)}" hreflang="{l}"' + (' aria-current="true"' if l == lang else "") + f'>{l.upper()}</a>' for l in HOME_LANGS) + "</div>"
     st = START_T[lang]
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="hdr"><div class="wrap">
@@ -221,9 +255,30 @@ def footer(cur, lang="en"):
 </div></footer>
 <a class="wa" data-cfg="whatsapp" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg></a>'''
 
-def page(path, title, desc, body, active=None, schema=None, og_type="website", noindex=False, lang="en", alts=None):
-    PAGES.append(dict(path=path, title=title, desc=desc, body=body, active=active, schema=schema or [], og_type=og_type, noindex=noindex, lang=lang,
-                      alts=alts or [("en", path)]))
+def page(path, title, desc, body, active=None, schema=None, og_type="website", noindex=False, lang=None, alts=None):
+    if path == "en/quote-builder/" and LANG != "en":
+        return
+    lang = LANG
+    sub = path[2:] if path.startswith("en/") else path[2:]
+    path = lang + sub
+    if alts is None:
+        alts = [(l, l + sub) for l in LANGS] if path[3:] not in ("404/", "quote-builder/") else [(lang, path)]
+    if lang != "en":
+        body, title, desc = tr(body), tr(title), tr(desc)
+        schema = json.loads(tr(json.dumps(schema or [], ensure_ascii=False), json_safe=True))
+    PAGES.append(dict(path=path, title=title, desc=desc, body=body, active=active, schema=schema or [], og_type=og_type, noindex=noindex, lang=lang, alts=alts))
+
+UI = {}   # {"fr": {english: french}, "es": {...}} loaded from ui_fr.py / ui_es.py
+
+def tr(text, json_safe=False):
+    table = UI.get(LANG, {})
+    for en in sorted(table, key=len, reverse=True):
+        if en in text:
+            val = table[en]
+            if json_safe and '"' not in en:
+                val = val.replace('"', "'")
+            text = text.replace(en, val)
+    return text
 
 def render(pg):
     cur = pg["path"]
@@ -233,7 +288,7 @@ def render(pg):
     schemas = "".join(jsonld(s) for s in pg["schema"])
     body = resolve(cur, pg["body"])
     return f'''<!DOCTYPE html>
-<html lang="{ {"en": "en", "fr": "fr-CA", "es": "es-MX"}[pg["lang"]] }">
+<html lang="{HTML_LANG[pg["lang"]]}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -263,7 +318,7 @@ def render(pg):
 {body}
 </main>
 {footer(cur, pg["lang"])}
-<script type="application/json" id="i18n">{json.dumps(I18N, ensure_ascii=False)}</script>
+<script type="application/json" id="i18n">{json.dumps(I18N_L.get(pg["lang"], I18N), ensure_ascii=False)}</script>
 <script src="{url(cur, "assets/js/config.js")}"></script>
 <script src="{url(cur, "assets/js/site.js")}" defer></script>
 </body>
@@ -320,6 +375,10 @@ TOOLS = [("google-icon", "Google Business Profile"), ("google-ads", "Google Ads"
 def bimg(cur, key, alt, w, h, eager=False, cls=""):
     return (f'<img class="{cls}" src="{url(cur, "assets/img/brand/" + key + ".webp")}" alt="{E(alt)}" width="{w}" height="{h}"'
             + (' fetchpriority="high"' if eager else ' loading="lazy"') + ' decoding="async">')
+
+def bside(cur, key):
+    """Surreal brand picture on the right of a page header."""
+    return f'<div class="pbrand">{bimg(cur, key, IMGS[key][LANG], 800, 1000, eager=True)}</div>'
 
 IMGS = {"elephant": {"en": "An elephant squeezed into a yellow phone booth", "fr": "Un éléphant coincé dans une cabine téléphonique jaune", "es": "Un elefante apretado en una cabina telefónica amarilla"},
         "whale": {"en": "A humpback whale squeezed into a small yellow bathtub", "fr": "Une baleine à bosse coincée dans une petite baignoire jaune", "es": "Una ballena jorobada apretada en una pequeña tina amarilla"},
@@ -395,8 +454,7 @@ HT = {
 }
 
 def build_home():
-    for lang in HOME_LANGS:
-        build_home_lang(lang)
+    build_home_lang(LANG)
 
 def build_home_lang(lang):
     cur = f"{lang}/"
@@ -454,15 +512,15 @@ def build_home_lang(lang):
     body = hero + tools + problems + stat + how + pricing + door
     page(cur, T["title"], T["desc"], body, "en/",
          [ORG, {"@context": "https://schema.org", "@type": "WebSite", "name": "WEB-U", "url": SITE_URL + "/", "inLanguage": {"en": "en", "fr": "fr-CA", "es": "es-MX"}[lang]}],
-         lang=lang, alts=[(l, f"{l}/") for l in HOME_LANGS])
+         )
 
 # ---------------------------------------------------------------- SERVICES
 def build_services():
     cur = "en/services/"
     cr, cs = crumbs_html(cur, [("Home", "en/"), ("Services", None)])
     body = f'''<section class="phero"><div class="wrap">{cr}
-<p class="eyebrow">Services</p><h1>Complete digital solutions, <span class="hl">one team.</span></h1>
-<p class="lead">Pick what you need today; we will be there for what comes next.</p></div></section>
+<div class="grid"><div><p class="eyebrow">Services</p><h1>Complete digital solutions, <span class="hl">one team.</span></h1>
+<p class="lead">Pick what you need today; we will be there for what comes next.</p></div>{bside(cur, "octopus")}</div></div></section>
 <section class="sec" style="padding-top:0"><div class="wrap"><div class="sgrid">{"".join(svc_card(s, i) for i, s in enumerate(SERVICES))}</div></div></section>''' + cta_band()
     page(cur, "Digital Services: Websites, E-commerce, SEO & AI",
          "Website design, e-commerce, custom web development, branding, SEO, AI automation, redesign and maintenance: explore WEB-U's complete digital services.",
@@ -489,8 +547,8 @@ def build_industries():
     cur = "en/industries/"
     cr, cs = crumbs_html(cur, [("Home", "en/"), ("Industries", None)])
     inds = "".join(f'<a class="itile rv d{i % 4}" href="{{ind:{d["slug"]}}}">{photo(cur, PHOTOS["ind"][d["slug"]], d["name"])}<span>{E(d["name"])} {AR}</span></a>' for i, d in enumerate(INDUSTRIES))
-    body = f'''<section class="phero"><div class="wrap">{cr}<p class="eyebrow">Industries</p><h1>Solutions for <span class="hl">your industry.</span></h1>
-<p class="lead">Every business has different customers and challenges. Choose yours.</p></div></section>
+    body = f'''<section class="phero"><div class="wrap">{cr}<div class="grid"><div><p class="eyebrow">Industries</p><h1>Solutions for <span class="hl">your industry.</span></h1>
+<p class="lead">Every business has different customers and challenges. Choose yours.</p></div>{bside(cur, "giraffe")}</div></div></section>
 <section class="sec" style="padding-top:0"><div class="wrap"><div class="itiles">{inds}</div></div></section>''' + cta_band()
     page(cur, "Digital Solutions by Industry", "Websites, e-commerce, SEO and automation tailored to small businesses, startups, restaurants, hotels, real estate, retail, professional services and enterprise.", body, "en/industries/", [cs])
     for d in INDUSTRIES:
@@ -513,8 +571,8 @@ def build_work():
     cur = "en/work/"
     cr, cs = crumbs_html(cur, [("Home", "en/"), ("Our Work", None)])
     filt = "".join(f'<button type="button" data-cat="{k}" aria-pressed="{"true" if k == "all" else "false"}">{E(n)}</button>' for k, n in CATS)
-    body = f'''<section class="phero"><div class="wrap">{cr}<p class="eyebrow">Our work</p><h1>What WEB-U <span class="hl">can build.</span></h1>
-<p class="disclaimer"><b>DEMO</b><span>These are concept projects created to demonstrate WEB-U\'s capabilities. The brands are fictional and are not WEB-U clients.</span></p></div></section>
+    body = f'''<section class="phero"><div class="wrap">{cr}<div class="grid"><div><p class="eyebrow">Our work</p><h1>What WEB-U <span class="hl">can build.</span></h1>
+<p class="disclaimer"><b>DEMO</b><span>These are concept projects created to demonstrate WEB-U\'s capabilities. The brands are fictional and are not WEB-U clients.</span></p></div>{bside(cur, "whale")}</div></div></section>
 <section class="sec" style="padding-top:0"><div class="wrap"><div class="filters" data-filters="pg" role="group" aria-label="Filter projects by category">{filt}</div>
 <div class="pgrid three" id="pg">{"".join(proj_card(p, i, cur) for i, p in enumerate(PROJECTS))}</div></div></section>''' + cta_band("Your project could be next.")
     page(cur, "Our Work: Demo Projects", "Explore WEB-U demo projects: corporate websites, e-commerce stores, luxury brands, restaurants, real estate, professional services and custom platforms.", body, "en/work/", [cs])
@@ -538,9 +596,13 @@ def build_work():
              [cs, {"@context": "https://schema.org", "@type": "CreativeWork", "name": f'{p["name"]} (demo project)', "description": p["summary"], "creator": {"@type": "Organization", "name": "WEB-U"}}])
 
 # ---------------------------------------------------------------- PRICING
+def money(v):
+    """'$1,499' in the format of the language being built."""
+    return v.replace("$", "").replace(",", "\u00a0") + "\u00a0$" if LANG == "fr" and v else v
+
 def price_html(p):
     if p["price"]:
-        return f'<div class="price" data-price="{p["key"]}"><small>Starting from</small>{p["price"]}<small>Final price after project review</small></div>'
+        return f'<div class="price" data-price="{p["key"]}"><small>Starting from</small>{money(p["price"])}<small>Final price after project review</small></div>'
     return f'<div class="price" data-price="{p["key"]}"><small>Pricing</small>Custom quote<small>Based on discovery</small></div>'
 
 QUOTE_FLOW = [("Questionnaire", "You describe your project in a few minutes with our project questionnaire."),
@@ -589,7 +651,7 @@ def build_estimator():
             ch("business", "What type of business do you have?", "Business type", "Choose the option closest to your business.",
                [d["name"] for d in INDUSTRIES] + ["Hotel", "Non-profit", "Other"]),
             ch("category", "What kind of project is it?", "Project category", "Pick the closest match. Not sure? We will advise you.",
-               [f'{p["name"]}' + (f' (from {p["price"]})' if p["price"] else " (custom quote)") for p in PACKAGES] + ["Website redesign", "Branding only", "SEO only", "AI & automation only", "Not sure yet"]),
+               [f'{p["name"]}' + (f' (from {money(p["price"])})' if p["price"] else " (custom quote)") for p in PACKAGES] + ["Website redesign", "Branding only", "SEO only", "AI & automation only", "Not sure yet"]),
             ch("requirements", "What does your website need?", "Website requirements", "Select everything that applies.",
                ["Contact & quote forms", "Online booking / appointments", "Blog or news", "Multiple languages", "Member / client area", "Photo or video gallery", "AI chatbot", "Copywriting", "Logo & branding", "Not sure yet"], True, False),
             ch("pages", "How many pages do you expect?", "Number of pages", "A rough idea is enough.",
@@ -682,7 +744,7 @@ def build_about():
             ("Every project needs a clear purpose.", "We start with your goals and measure what matters, so you always know why something is built.")]
     body = f'''<section class="phero"><div class="wrap">{cr}<div class="grid"><div><p class="eyebrow">About WEB-U · Since 2009</p><h1>Built around <span class="hl">your ambition.</span></h1>
 <p class="lead">Since 2009, WEB-U has been creating websites, online stores, brands and automations for businesses of every size: accessible enough for a first project, sophisticated enough for major companies.</p><p class="proof">{stars()} {REVIEWS}</p></div>
-<div class="pframe">{photo(cur, "about", "A team working together around a table", eager=True)}</div></div></div></section>
+{bside(cur, "cat")}</div></div></section>
 <section class="sec warm"><div class="wrap"><div class="shead"><div><p class="eyebrow">Our philosophy</p><h2>What we believe.</h2></div></div>
 <div class="values">{"".join(f'<div class="val rv d{i % 2}"><h3>{E(t)}</h3><p>{E(d)}</p></div>' for i, (t, d) in enumerate(vals))}</div></div></section>
 <section class="sec"><div class="wrap split"><div class="rv"><p class="eyebrow">Our approach</p><p class="big-quote">A long-term partner, not a one-off supplier.</p></div>
@@ -695,8 +757,8 @@ def build_about():
 def build_contact():
     cur = "en/contact/"
     cr, cs = crumbs_html(cur, [("Home", "en/"), ("Contact", None)])
-    body = f'''<section class="phero" style="padding-bottom:40px"><div class="wrap">{cr}<p class="eyebrow">Contact</p><h1>Let's talk about <span class="hl">your project.</span></h1>
-<p class="lead">Request a free consultation, ask a question or tell us about your idea. We reply to every message.</p><p class="proof">{stars()} {REVIEWS}</p></div></section>
+    body = f'''<section class="phero" style="padding-bottom:40px"><div class="wrap">{cr}<div class="grid"><div><p class="eyebrow">Contact</p><h1>Let's talk about <span class="hl">your project.</span></h1>
+<p class="lead">Request a free consultation, ask a question or tell us about your idea. We reply to every message.</p><p class="proof">{stars()} {REVIEWS}</p></div>{bside(cur, "door")}</div></div></section>
 <section class="sec" style="padding-top:0"><div class="wrap cgrid">
 <div class="cways">
 <a class="cway" href="{url(cur, "en/start-a-project/")}"><span class="ic">{icon("spark", 22)}</span><span><small>Fastest way to a quote</small><b>Use the project estimator</b></span></a>
@@ -727,8 +789,8 @@ def build_contact():
 def build_blog():
     cur = "en/blog/"
     cr, cs = crumbs_html(cur, [("Home", "en/"), ("Blog", None)])
-    body = f'''<section class="phero"><div class="wrap">{cr}<p class="eyebrow">Blog</p><h1>Ideas to <span class="hl">grow online.</span></h1>
-<p class="lead">Practical, jargon-free guides on websites, e-commerce, Google visibility, conversion and AI.</p></div></section>
+    body = f'''<section class="phero"><div class="wrap">{cr}<div class="grid"><div><p class="eyebrow">Blog</p><h1>Ideas to <span class="hl">grow online.</span></h1>
+<p class="lead">Practical, jargon-free guides on websites, e-commerce, Google visibility, conversion and AI.</p></div>{bside(cur, "ostrich")}</div></div></section>
 <section class="sec" style="padding-top:0"><div class="wrap"><div class="bposts">{"".join(post_card(p, i, cur) for i, p in enumerate(POSTS))}</div></div></section>''' + cta_band()
     page(cur, "Blog: Websites, E-commerce, SEO & AI Guides", "Practical guides from WEB-U on website costs, e-commerce platforms, Google visibility, website redesign, AI and conversion.", body, "en/blog/", [cs])
     for i, p in enumerate(POSTS):
@@ -743,7 +805,7 @@ def build_blog():
 </article></div></section>
 <section class="sec soft"><div class="wrap"><div class="shead"><div><p class="eyebrow">Keep reading</p><h2>Related articles.</h2></div></div><div class="bposts">{"".join(post_card(r, j, cur) for j, r in enumerate(rel))}</div></div></section>'''
         page(cur, p["title"], p["desc"], body, "en/blog/",
-             [cs, {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["desc"], "inLanguage": "en", "datePublished": TODAY, "dateModified": TODAY,
+             [cs, {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["desc"], "inLanguage": HTML_LANG[LANG], "datePublished": TODAY, "dateModified": TODAY,
                    "author": {"@type": "Organization", "name": "WEB-U"}, "publisher": {"@type": "Organization", "name": "WEB-U", "logo": {"@type": "ImageObject", "url": SITE_URL + "/assets/img/logo.svg"}}, "mainEntityOfPage": abs_url(cur)}], og_type="article")
 
 # ---------------------------------------------------------------- LEGAL
@@ -814,12 +876,20 @@ def resolve_extra():
     global resolve
     old = resolve
     def r2(cur, text):
-        text = text.replace("{page:home}", url(cur, "en/"))
+        text = text.replace("{page:home}", url(cur, "en/"))  # url() maps to the page language
         return old(cur, text)
     resolve = r2
 
 if __name__ == "__main__":
     resolve_extra()
-    build_home(); build_services(); build_industries(); build_work(); build_pricing(); build_estimator()
-    build_about(); build_contact(); build_blog(); build_legal(); build_404(); build_quote_builder()
+    for LANG in LANGS:
+        mod = importlib.import_module("content" if LANG == "en" else "content_" + LANG)
+        globals().update({k: getattr(mod, k) for k in CONTENT_KEYS})
+        if LANG != "en":
+            UI[LANG] = importlib.import_module("ui_" + LANG).UI
+        SVC = {s["slug"]: s for s in SERVICES}
+        IND = {i["slug"]: i for i in INDUSTRIES}
+        CATS = [("all", UI.get(LANG, {}).get("All work", "All work"))] + list(dict.fromkeys((p["cat"], p["catname"]) for p in PROJECTS))
+        build_home(); build_services(); build_industries(); build_work(); build_pricing(); build_estimator()
+        build_about(); build_contact(); build_blog(); build_legal(); build_404(); build_quote_builder()
     write()
