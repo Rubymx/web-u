@@ -11,6 +11,12 @@ L={'fr':dict(url='www.votre-entreprise.com',logo='CHEZ GÉRARD',nav=['Menu','Ré
    'en':dict(url='www.your-business.com',logo='CHEZ GÉRARD',nav=['Menu','Book','Contact'],h=['The best table','in town'],btn='See the menu',cards=['QR menu','Bookings','Delivery']),
    'es':dict(url='www.tu-negocio.com',logo='CHEZ GÉRARD',nav=['Menú','Reservar','Contacto'],h=['La mejor mesa','del barrio'],btn='Ver el menú',cards=['Menú QR','Reservas','A domicilio'])}
 PHONE='514 555-0123'
+# Drawn phone (the ☎ character turns into a red emoji on iPhone).
+PHONE_PATH = "M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+def phone_icon(cx, cy, size):
+    k = size / 24
+    return f'<path d="{PHONE_PATH}" transform="translate({cx-12*k:.1f} {cy-12*k:.1f}) scale({k:.3f})" fill="#1d1d1b"/>'
+
 def t(x,y,txt,fs,fam='Inter,Arial,sans-serif',w=600,c=INK,anchor='start'):
     return f'<text x="{x:.1f}" y="{y:.1f}" font-family="{fam}" font-weight="{w}" font-size="{fs:.1f}" fill="{c}" text-anchor="{anchor}">{txt}</text>'
 def rr(x,y,w,h,r,fill,extra=''): return f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{r:.1f}" fill="{fill}" {extra}/>'
@@ -33,7 +39,7 @@ def page(x,y,w,yend,lang,uid,row=True,bottom=None,two=True,sc=None):
     # header
     hy=y+62*s
     o.append(t(x+P,hy,d['logo'],46*s,'Oswald,Impact,sans-serif',700))
-    o.append(f'<circle cx="{x+w-P-262*s:.1f}" cy="{hy-13*s:.1f}" r="{17*s:.1f}" fill="{Y}"/>'+t(x+w-P-262*s,hy-4*s,'☎',22*s,'Arial',700,INK,'middle'))
+    o.append(f'<circle cx="{x+w-P-262*s:.1f}" cy="{hy-13*s:.1f}" r="{17*s:.1f}" fill="{Y}"/>'+phone_icon(x+w-P-262*s,hy-13*s,18*s))
     o.append(t(x+w-P,hy,PHONE,32*s,w=800,anchor='end'))
     ny=hy+52*s
     nx=x+P

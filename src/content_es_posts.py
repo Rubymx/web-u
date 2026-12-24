@@ -1,6 +1,36 @@
 # Artículos del blog en español (México). Mismos slugs que content.py.
 POSTS = [
- dict(slug="how-much-does-a-professional-website-cost", cat="Sitios web", title="¿Cuánto cuesta un sitio web profesional?",
+ dict(slug="why-your-google-business-profile-matters", cat="SEO", title="Tu perfil de Google es tu escaparate",
+  desc="Antes de ver tu sitio, tus clientes ven tu perfil de negocio en Google: horario, fotos, reseñas, cómo llegar. Por qué importa.",
+  excerpt="Antes de visitar tu sitio, tus clientes ven tu perfil de Google. Por qué es él quien decide a quién llaman.",
+  pal=("#f4cc28","#202020","#ffffff"),
+  body="""<p>Alguien escribe «restaurante cerca de mí» o «dentista en el centro». Antes de ver cualquier sitio web, Google le muestra un mapa, algunos negocios, sus estrellas, su horario y sus fotos. Ese recuadro es el perfil de negocio en Google. Para muchos clientes, <em>ese</em> es tu escaparate.</p>
+<h2>El cliente decide ahí mismo</h2>
+<p>En 2026, el 52 % de los consumidores estadounidenses empezó su última búsqueda de un negocio local en Google (<a href="https://www.brightlocal.com/research/consumer-search-behavior-channels/" target="_blank" rel="noopener">BrightLocal, 2026</a>). Y el 97 % de los consumidores lee reseñas en línea; Google sigue siendo la fuente principal: el 71 % lo usa para leer reseñas (<a href="https://www.brightlocal.com/research/local-consumer-review-survey/" target="_blank" rel="noopener">BrightLocal, encuesta de reseñas 2026</a>).</p>
+<p>Es decir: tu perfil suele ser lo primero que ven de ti, y a veces lo único antes de llamar, reservar o ir.</p>
+<h2>Un perfil vacío manda a tus clientes a otro lado</h2>
+<p>Sin horario, un teléfono viejo, sin fotos, reseñas sin respuesta: el cliente no espera. Toca el siguiente negocio de la lista. Un buen perfil tiene:</p>
+<ul><li>tu horario y tu teléfono, siempre al día;</li><li>fotos reales de tu local y tus productos;</li><li>las categorías correctas, para salir en las búsquedas correctas;</li><li>reseñas que reciben respuesta;</li><li>un enlace a tu sitio, tu menú o tus reservas.</li></ul>
+<h2>Nosotros nos encargamos</h2>
+<p>Creamos y optimizamos tu perfil de Google, lo conectamos con tu sitio y lo mantenemos al día. Tú atiendes tu negocio; nosotros mantenemos limpio tu escaparate.</p>
+<p>Nadie puede prometer con honestidad el primer lugar en Google, y nosotros tampoco. Lo que prometemos: un perfil completo y correcto, que te da todas las oportunidades.</p>
+<p class="cta-row" style="justify-content:flex-start"><a class="btn btn-y" href="{page:estimator}?for=google">Pide el tuyo <span aria-hidden="true">→</span></a></p>"""),
+ dict(slug="a-website-nobody-finds-is-useless", cat="SEO", title="Un sitio que nadie encuentra no sirve de nada",
+  desc="Un sitio bonito no basta. Si Google no lo encuentra, tus clientes tampoco. Por qué importa que te encuentren.",
+  excerpt="Un gran sitio que nadie encuentra es una puerta en medio del desierto. Por qué importa aparecer en Google.",
+  pal=("#f4cc28","#202020","#ffffff"),
+  body="""<p>Un sitio bonito que nadie encuentra es una puerta en medio del desierto. Está ahí. Está abierta. Nadie entra.</p>
+<h2>Tus clientes empiezan en Google</h2>
+<p>En una encuesta de 2026 a 1,227 consumidores estadounidenses, el 52 % empezó su última búsqueda de un negocio local en Google (<a href="https://www.brightlocal.com/research/consumer-search-behavior-channels/" target="_blank" rel="noopener">BrightLocal, 2026</a>). Si tu negocio no aparece ahí, esos clientes llaman a alguien más.</p>
+<h2>Un sitio solo no basta</h2>
+<p>Que te encuentren no pasa por sí solo. Google tiene que entender qué haces, dónde estás y a quién atiendes. Para eso, tu sitio necesita:</p>
+<ul><li>una página clara para cada servicio, con las palabras que tus clientes realmente escriben;</li><li>carga rápida y buen diseño en el celular;</li><li>un perfil de Google completo, con tus horarios y fotos;</li><li>una estructura que Google pueda leer e indexar.</li></ul>
+<p>Sin esto, tu sitio existe, pero solo para quien ya conoce tu dirección.</p>
+<h2>Lo que hacemos</h2>
+<p>Creamos tu sitio y lo preparamos para que lo encuentren: bases de SEO, perfil de Google, un sitio rápido en el celular. Mira nuestro servicio de <a href="{svc:seo-google-visibility}">SEO y visibilidad en Google</a>.</p>
+<p>Nadie puede prometer con honestidad el primer lugar en Google, y nosotros tampoco. Lo que prometemos: un sitio hecho para que lo encuentren.</p>
+<p><a href="{page:estimator}">Iniciar mi proyecto</a>: 5 preguntas, 30 segundos.</p>"""),
+  dict(slug="how-much-does-a-professional-website-cost", cat="Sitios web", title="¿Cuánto cuesta un sitio web profesional?",
   desc="Lo que de verdad cambia el precio de un sitio profesional: páginas, diseño, funciones, contenido y mantenimiento, y cómo calcular tu presupuesto.",
   excerpt="El precio de un sitio varía muchísimo. Esto es lo que de verdad lo mueve, para que planees tu presupuesto con confianza.",
   pal=("#f4cc28","#202020","#ffffff"),

@@ -277,7 +277,37 @@ PRICE_FACTORS = [
 ]
 
 POSTS = [
- dict(slug="how-much-does-a-professional-website-cost", cat="Websites", title="How Much Does a Professional Website Cost?",
+ dict(slug="why-your-google-business-profile-matters", cat="SEO", title="Your Google Business Profile Is Your Storefront",
+  desc="Before they visit your website, customers see your Google Business Profile: hours, photos, reviews, directions. Here is why it matters.",
+  excerpt="Before anyone visits your website, they see your Google Business Profile. Here is why it decides who gets the call.",
+  pal=("#f4cc28","#202020","#ffffff"),
+  body="""<p>Someone types "restaurant near me" or "dentist downtown". Before they ever see a website, Google shows them a map, a few businesses, their stars, hours and photos. That box is the Google Business Profile. For many customers, it <em>is</em> your storefront.</p>
+<h2>Customers decide right there</h2>
+<p>In 2026, 52% of American consumers started their latest search for a local business on Google Search (<a href="https://www.brightlocal.com/research/consumer-search-behavior-channels/" target="_blank" rel="noopener">BrightLocal, 2026</a>). And 97% of consumers read online reviews, with Google still the leading source: 71% use it for reviews (<a href="https://www.brightlocal.com/research/local-consumer-review-survey/" target="_blank" rel="noopener">BrightLocal Local Consumer Review Survey, 2026</a>).</p>
+<p>In other words: your profile is often the first thing people see, and sometimes the only thing they see before they call, book or drive over.</p>
+<h2>An empty profile sends customers elsewhere</h2>
+<p>Missing hours, an old phone number, no photos, reviews nobody answers: the customer doesn't wait. They tap the next business on the list. A good profile has:</p>
+<ul><li>your hours and phone number, always up to date;</li><li>real photos of your place and your products;</li><li>the right categories, so you show up for the right searches;</li><li>reviews that get a reply;</li><li>a link to your website, your menu or your booking page.</li></ul>
+<h2>We take care of it</h2>
+<p>We set up and optimize your Google Business Profile, connect it to your website and keep it up to date. You run your business; we keep your storefront clean.</p>
+<p>Nobody can honestly promise first place on Google, and we won't. What we promise is a complete, accurate profile that gives you every chance.</p>
+<p class="cta-row" style="justify-content:flex-start"><a class="btn btn-y" href="{page:estimator}?for=google">Order yours <span aria-hidden="true">→</span></a></p>"""),
+ dict(slug="a-website-nobody-finds-is-useless", cat="SEO", title="A Website Nobody Finds Is Useless",
+  desc="A beautiful website is not enough. If Google can't find it, your customers can't either. Here is why being found matters.",
+  excerpt="A great site that nobody finds is a door in the middle of the desert. Here is why visibility on Google matters.",
+  pal=("#f4cc28","#202020","#ffffff"),
+  body="""<p>A beautiful website that nobody finds is a door in the middle of the desert. It's there. It's open. Nobody walks through it.</p>
+<h2>Your customers start on Google</h2>
+<p>In a 2026 survey of 1,227 American consumers, 52% started their most recent search for a local business on Google Search (<a href="https://www.brightlocal.com/research/consumer-search-behavior-channels/" target="_blank" rel="noopener">BrightLocal, 2026</a>). If your business doesn't show up there, those customers call someone else.</p>
+<h2>A website alone is not enough</h2>
+<p>Being found doesn't happen by itself. Google has to understand what you do, where you are and who you serve. For that, your site needs:</p>
+<ul><li>a clear page for each service, in the words your customers actually type;</li><li>fast loading and a clean layout on phones;</li><li>a complete Google Business Profile, with your hours and photos;</li><li>a structure Google can read and index properly.</li></ul>
+<p>Miss these and your site exists, but only for the people who already know your address.</p>
+<h2>What we do</h2>
+<p>We build your website and set it up to be found: SEO foundations, Google Business Profile, a fast site on phones. See our <a href="{svc:seo-google-visibility}">SEO and Google visibility</a> service.</p>
+<p>Nobody can honestly promise first place on Google, and we won't. What we promise is a site built to be found.</p>
+<p><a href="{page:estimator}">Start your project</a>: 5 questions, 30 seconds.</p>"""),
+  dict(slug="how-much-does-a-professional-website-cost", cat="Websites", title="How Much Does a Professional Website Cost?",
   desc="What really drives the cost of a professional website: scope, design, features, content and maintenance, and how to plan your budget.",
   excerpt="Website prices vary enormously. Here is what actually drives the cost, so you can plan with confidence.",
   pal=("#f4cc28","#202020","#ffffff"),

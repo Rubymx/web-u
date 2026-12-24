@@ -184,13 +184,16 @@ PHOTOS = {
          "professional-services": "ind-pro", "retail": "ind-retail", "corporate-enterprise": "ind-corp"},
  "work": {"northfield-partners": "pj-corp", "peak-supply-co": "pj-shop", "maison-lumiere": "pj-lux", "casa-verde-trattoria": "pj-resto", "harbor-key-realty": "pj-realty",
           "clarity-law": "pj-law", "atelier-nord": "pj-studio", "bookflow": "pj-booking"},
- "blog": {"how-much-does-a-professional-website-cost": "bl-cost", "why-your-business-needs-a-website": "bl-why", "shopify-vs-woocommerce": "bl-shopify",
+ "blog": {"why-your-google-business-profile-matters": "bl-gbp", "a-website-nobody-finds-is-useless": "bl-found", "how-much-does-a-professional-website-cost": "bl-cost", "why-your-business-needs-a-website": "bl-why", "shopify-vs-woocommerce": "bl-shopify",
           "how-to-start-selling-online": "bl-sell", "how-to-improve-your-google-visibility": "bl-seo", "website-redesign-when-is-it-time": "bl-redesign",
           "how-ai-can-transform-your-business": "bl-ai", "how-to-convert-website-visitors-into-customers": "bl-convert"},
 }
 REVIEWS = "Recommended by 100% of reviewers · 26 Facebook reviews"
 
 def photo(cur, key, alt, eager=False, cls=""):
+    # A photo with text baked in has one file per language (key-fr.webp...).
+    if os.path.exists(os.path.join(SRC, "assets/img/photos", f"{key}-{LANG}.webp")):
+        key = f"{key}-{LANG}"
     return (f'<img class="ph {cls}" src="{url(cur, "assets/img/photos/" + key + ".webp")}" alt="{E(alt)}" width="1000" height="750"'
             + (' fetchpriority="high"' if eager else ' loading="lazy"') + ' decoding="async">')
 
@@ -212,10 +215,10 @@ def crumbs_html(cur, items):
         {"@type": "ListItem", "position": i + 1, "name": n, **({"item": abs_url(lp(p))} if p is not None else {"item": abs_url(cur)})} for i, (n, p) in enumerate(items)]}
     return f'<ol class="crumbs">{lis}</ol>', schema
 
-NAV = [("Home", "en/"), ("Services", "en/services/"), ("Industries", "en/industries/"), ("Our Work", "en/work/"), ("About", "en/about/"), ("Contact", "en/contact/")]
-NAV_T = {"en": ["Home", "Services", "Industries", "Our Work", "About", "Contact"],
-         "fr": ["Accueil", "Services", "Secteurs", "Réalisations", "À propos", "Contact"],
-         "es": ["Inicio", "Servicios", "Industrias", "Proyectos", "Nosotros", "Contacto"]}
+NAV = [("Home", "en/"), ("Services", "en/services/"), ("Industries", "en/industries/"), ("Our Work", "en/work/"), ("About", "en/about/"), ("Blog", "en/blog/"), ("Contact", "en/contact/")]
+NAV_T = {"en": ["Home", "Services", "Industries", "Our Work", "About", "Blog", "Contact"],
+         "fr": ["Accueil", "Services", "Secteurs", "Réalisations", "À propos", "Blogue", "Contact"],
+         "es": ["Inicio", "Servicios", "Industrias", "Proyectos", "Nosotros", "Blog", "Contacto"]}
 START_T = {"en": "Start a project", "fr": "Démarrer un projet", "es": "Iniciar un proyecto"}
 HOME_LANGS = ["en", "fr", "es"]
 
@@ -469,6 +472,16 @@ HT = {
   dh="Tus clientes te están buscando.", dp="Pídelo hoy. En línea la próxima semana.", dcta="Pedir mi sitio"),
 }
 
+SEEN_T = {
+ "en": dict(k="Being found", h='A website nobody finds <span class="hl">is useless.</span>', p="We build your website. And we help Google find it: SEO foundations, Google Business Profile, a fast site on phones.",
+            stat="of American consumers started their latest search for a local business on Google.", src="BrightLocal, 2026, 1,227 consumers surveyed", cta="Get found", more="Read the article"),
+ "fr": dict(k="Être trouvé", h='Un site que personne ne trouve <span class="hl">ne sert à rien.</span>', p="On crée votre site. Et on aide Google à le trouver : bases SEO, fiche Google, site rapide sur cellulaire.",
+            stat="des consommateurs américains ont commencé leur dernière recherche d'un commerce local sur Google.", src="BrightLocal, 2026, 1 227 consommateurs sondés", cta="Je veux être trouvé", more="Lire l'article"),
+ "es": dict(k="Que te encuentren", h='Un sitio que nadie encuentra <span class="hl">no sirve de nada.</span>', p="Creamos tu sitio. Y ayudamos a Google a encontrarlo: bases de SEO, perfil de Google, un sitio rápido en el celular.",
+            stat="de los consumidores estadounidenses empezaron su última búsqueda de un negocio local en Google.", src="BrightLocal, 2026, 1,227 consumidores encuestados", cta="Quiero que me encuentren", more="Leer el artículo"),
+}
+SEEN_SRC = "https://www.brightlocal.com/research/consumer-search-behavior-channels/"
+
 def build_home():
     build_home_lang(LANG)
 
@@ -525,7 +538,13 @@ def build_home_lang(lang):
 <p class="bnote">{E(T["hnote"])}</p>
 <a class="btn btn-y" href="{url(cur, "en/pricing/")}">{E(T["cta2"])} {AR}</a></div></section>"""
     pricing = pricing.replace('<div class="bprices">', f'<div class="bprices">', 1)
-    body = hero + tools + problems + stat + how + pricing + door
+    S = SEEN_T[lang]
+    seen = f"""<section class="sec bseen"><div class="wrap"><div class="bseen-in">
+<div class="bseen-num"><p class="bnum">52{pct}</p><p class="bstx">{E(S["stat"])}</p><p class="bsrc"><a href="{SEEN_SRC}" target="_blank" rel="noopener">{E(S["src"])}</a></p></div>
+<div><p class="bkick">{E(S["k"])}</p><h2>{S["h"]}</h2><p class="lead">{E(S["p"])}</p>
+<div class="cta-row"><a class="btn btn-y" href="{{page:estimator}}">{E(S["cta"])} {AR}</a><a class="btn btn-o" href="{{blog:a-website-nobody-finds-is-useless}}">{E(S["more"])}</a></div></div>
+</div></div></section>"""
+    body = hero + tools + problems + seen + stat + how + pricing + door
     page(cur, T["title"], T["desc"], body, "en/",
          [ORG, {"@context": "https://schema.org", "@type": "WebSite", "name": "WEB-U", "url": SITE_URL + "/", "inLanguage": {"en": "en", "fr": "fr-CA", "es": "es-MX"}[lang]}],
          )

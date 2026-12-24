@@ -779,3 +779,18 @@ h3{font-size:clamp(22px,1.9vw,28px)}
 .mg-multi .mg-opt{padding-top:12px;padding-bottom:12px}
 .bh-img .hero-svg{display:block;width:100%;height:100%}
 @media(max-width:860px){.bh-img .hero-svg{height:auto;aspect-ratio:4/4.2}}
+.bseen-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center;background:#fff8d6;border-radius:28px;padding:clamp(28px,5vw,64px);border:2px solid var(--y)}
+.bseen h2{font-size:clamp(34px,4.6vw,60px);margin:10px 0 16px}
+.bseen .bnum{margin:0}
+.bseen .bsrc a{color:inherit}
+@media(max-width:860px){.bseen-in{grid-template-columns:minmax(0,1fr)}}
+/* Questionnaire: "nothing in place" shortcut */
+.mg-zero{display:flex;gap:16px;align-items:center;width:100%;text-align:left;background:#ffd400;color:#1d1d1b;border:0;border-radius:18px;padding:18px 22px;margin:0 0 26px;cursor:pointer;font:inherit;box-shadow:0 10px 24px rgba(244,204,40,.35);transition:transform .15s,box-shadow .15s}
+.mg-zero:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(244,204,40,.45)}
+.mg-zero b{display:block;font:500 clamp(19px,2.2vw,24px)/1.2 var(--head);letter-spacing:.01em}
+.mg-zero small{display:block;margin-top:6px;font-size:14px;line-height:1.4;opacity:.8}
+.mg-zero-w{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#1d1d1b;color:#ffd400;font-size:24px}
+.mg-zero-on{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;background:#fff8d6;border:2px solid #ffd400;border-radius:14px;padding:12px 16px;margin:0 0 22px}
+.mg-zero-on p{margin:0;font-weight:600}
+.mg-spark{position:fixed;z-index:99;width:12px;height:12px;margin:-6px 0 0 -6px;background:#ffd400;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);pointer-events:none;animation:mgspark .9s ease-out forwards}
+@keyframes mgspark{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.3) rotate(120deg);opacity:0}}

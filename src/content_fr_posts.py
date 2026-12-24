@@ -1,6 +1,36 @@
 # Articles du blogue en français (Québec). Mêmes slugs que content.py.
 POSTS = [
- dict(slug="how-much-does-a-professional-website-cost", cat="Sites web", title="Combien coûte un site web professionnel?",
+ dict(slug="why-your-google-business-profile-matters", cat="SEO", title="Votre fiche Google, c'est votre vitrine",
+  desc="Avant de voir votre site, vos clients voient votre fiche Google : heures, photos, avis, itinéraire. Voici pourquoi elle compte.",
+  excerpt="Avant de visiter votre site, vos clients voient votre fiche Google. Voici pourquoi c'est elle qui décide qui reçoit l'appel.",
+  pal=("#f4cc28","#202020","#ffffff"),
+  body="""<p>Quelqu'un tape « restaurant près de moi » ou « dentiste centre-ville ». Avant même de voir un site web, Google lui montre une carte, quelques commerces, leurs étoiles, leurs heures et leurs photos. Cette boîte-là, c'est la fiche Google. Pour bien des clients, c'est <em>ça</em>, votre vitrine.</p>
+<h2>Le client décide là, tout de suite</h2>
+<p>En 2026, 52 % des consommateurs américains ont commencé leur dernière recherche d'un commerce local sur Google (<a href="https://www.brightlocal.com/research/consumer-search-behavior-channels/" target="_blank" rel="noopener">BrightLocal, 2026</a>). Et 97 % des consommateurs lisent des avis en ligne; Google reste la première source : 71 % l'utilisent pour lire des avis (<a href="https://www.brightlocal.com/research/local-consumer-review-survey/" target="_blank" rel="noopener">BrightLocal, sondage sur les avis 2026</a>).</p>
+<p>Autrement dit : votre fiche est souvent la première chose qu'on voit de vous, et parfois la seule avant d'appeler, de réserver ou de se déplacer.</p>
+<h2>Une fiche vide envoie vos clients ailleurs</h2>
+<p>Heures manquantes, vieux numéro, pas de photos, avis sans réponse : le client n'attend pas. Il touche le commerce suivant dans la liste. Une bonne fiche, c'est :</p>
+<ul><li>vos heures et votre numéro, toujours à jour;</li><li>de vraies photos de votre place et de vos produits;</li><li>les bonnes catégories, pour sortir dans les bonnes recherches;</li><li>des avis qui reçoivent une réponse;</li><li>un lien vers votre site, votre menu ou votre prise de rendez-vous.</li></ul>
+<h2>On s'en occupe</h2>
+<p>On crée et on optimise votre fiche Google, on la relie à votre site et on la garde à jour. Vous gérez votre commerce, on garde votre vitrine propre.</p>
+<p>Personne ne peut honnêtement promettre la première place sur Google, et on ne le fera pas. Ce qu'on promet : une fiche complète et exacte, qui vous donne toutes les chances.</p>
+<p class="cta-row" style="justify-content:flex-start"><a class="btn btn-y" href="{page:estimator}?for=google">Commander la vôtre <span aria-hidden="true">→</span></a></p>"""),
+ dict(slug="a-website-nobody-finds-is-useless", cat="SEO", title="Un site que personne ne trouve ne sert à rien",
+  desc="Un beau site ne suffit pas. Si Google ne le trouve pas, vos clients non plus. Voici pourquoi être trouvé, ça compte.",
+  excerpt="Un beau site que personne ne trouve, c'est une porte au milieu du désert. Voici pourquoi être visible sur Google, ça compte.",
+  pal=("#f4cc28","#202020","#ffffff"),
+  body="""<p>Un beau site que personne ne trouve, c'est une porte au milieu du désert. Elle est là. Elle est ouverte. Personne n'entre.</p>
+<h2>Vos clients commencent sur Google</h2>
+<p>Dans un sondage mené en 2026 auprès de 1 227 consommateurs américains, 52 % ont commencé leur dernière recherche d'un commerce local sur Google (<a href="https://www.brightlocal.com/research/consumer-search-behavior-channels/" target="_blank" rel="noopener">BrightLocal, 2026</a>). Si votre entreprise n'y apparaît pas, ces clients appellent quelqu'un d'autre.</p>
+<h2>Un site seul ne suffit pas</h2>
+<p>Être trouvé, ça n'arrive pas tout seul. Google doit comprendre ce que vous faites, où vous êtes et qui vous servez. Pour ça, votre site a besoin :</p>
+<ul><li>d'une page claire pour chaque service, avec les mots que vos clients tapent vraiment;</li><li>d'un affichage rapide et propre sur cellulaire;</li><li>d'une fiche Google complète, avec vos heures et vos photos;</li><li>d'une structure que Google peut lire et indexer.</li></ul>
+<p>Sans ça, votre site existe, mais seulement pour ceux qui connaissent déjà votre adresse.</p>
+<h2>Ce qu'on fait</h2>
+<p>On crée votre site et on le prépare pour être trouvé : bases SEO, fiche Google, site rapide sur cellulaire. Voyez notre service <a href="{svc:seo-google-visibility}">SEO et visibilité Google</a>.</p>
+<p>Personne ne peut honnêtement promettre la première place sur Google, et on ne le fera pas. Ce qu'on promet : un site bâti pour être trouvé.</p>
+<p><a href="{page:estimator}">Démarrer mon projet</a> : 5 questions, 30 secondes.</p>"""),
+  dict(slug="how-much-does-a-professional-website-cost", cat="Sites web", title="Combien coûte un site web professionnel?",
   desc="Ce qui fait vraiment varier le prix d'un site professionnel : pages, design, fonctions, contenu et entretien, et comment prévoir votre budget.",
   excerpt="Le prix d'un site varie énormément. Voici ce qui le fait vraiment bouger, pour prévoir votre budget en confiance.",
   pal=("#f4cc28","#202020","#ffffff"),
