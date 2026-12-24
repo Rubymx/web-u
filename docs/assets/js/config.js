@@ -18,7 +18,7 @@ window.WEBU_CONFIG = {
   formKey: "f2f1632c-790f-491e-b49e-5af67d029b88",
 
   // Social profiles (full URLs)
-  social: { instagram: "", facebook: "https://www.facebook.com/share/1E9vu5dj6c/", linkedin: "", tiktok: "", youtube: "" },
+  social: { instagram: "https://www.instagram.com/web_u", facebook: "https://www.facebook.com/share/1E9vu5dj6c/", linkedin: "", tiktok: "", youtube: "" },
 
   // Package prices shown on the pricing page. Leave empty to show "Custom quote".
   // Example: starter: "From $X"

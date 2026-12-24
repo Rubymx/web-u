@@ -369,7 +369,7 @@ def process_html(steps=PROCESS):
 
 ORG = {"@context": "https://schema.org", "@type": "Organization", "name": "WEB-U", "url": SITE_URL + "/",
        "logo": SITE_URL + "/assets/img/logo.svg", "slogan": "Your business. Our digital world.",
-       "foundingDate": "2009", "telephone": "+1-514-998-9328", "email": "info@web-u.com", "sameAs": ["https://www.facebook.com/share/1E9vu5dj6c/"],
+       "foundingDate": "2009", "telephone": "+1-514-998-9328", "email": "info@web-u.com", "sameAs": ["https://www.facebook.com/share/1E9vu5dj6c/", "https://www.instagram.com/web_u"],
        "description": "WEB-U is a digital agency creating websites, e-commerce stores, custom web platforms, branding, SEO and AI automation for businesses of every size."}
 
 # ---------------------------------------------------------------- HOME
