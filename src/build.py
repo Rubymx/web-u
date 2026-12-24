@@ -227,12 +227,17 @@ def header(cur, active, lang="en"):
 <button class="burger" aria-label="Menu" aria-controls="menu" aria-expanded="false"><i></i></button>
 </div></header>'''
 
+FL = {"en": ["All services", "All industries", "Our Work", "About", "Pricing", "Blog", "Start a project", "Legal notice", "Privacy policy", "Contact", "web agency"],
+      "fr": ["Tous les services", "Tous les secteurs", "Réalisations", "À propos", "Prix", "Blogue", "Démarrer un projet", "Avis légal", "Politique de confidentialité", "Contact", "agence web"],
+      "es": ["Todos los servicios", "Todas las industrias", "Proyectos", "Nosotros", "Precios", "Blog", "Iniciar un proyecto", "Aviso legal", "Aviso de privacidad", "Contacto", "agencia web"]}
 FT = {"en": ("WEB-U creates websites, online stores, brands and automations that help businesses of every size grow online.", "Contact the team", "Services", "Industries", "Agency", "Legal", "All rights reserved.", "Since 2009 · Your business. Our digital world."),
       "fr": ("WEB-U crée des sites web, des boutiques en ligne, des marques et des automatisations qui aident les entreprises de toutes tailles à grandir en ligne.", "Écrire à l'équipe", "Services", "Secteurs", "Agence", "Légal", "Tous droits réservés.", "Depuis 2009 · Votre entreprise. Notre univers numérique."),
       "es": ("WEB-U crea sitios web, tiendas en línea, marcas y automatizaciones que ayudan a empresas de todos los tamaños a crecer en internet.", "Contactar al equipo", "Servicios", "Industrias", "Agencia", "Legal", "Todos los derechos reservados.", "Desde 2009 · Tu negocio. Nuestro mundo digital.")}
 
 def footer(cur, lang="en"):
     ft = FT[lang]
+    mod = importlib.import_module("content" if lang == "en" else "content_" + lang)
+    SERVICES, INDUSTRIES = mod.SERVICES, mod.INDUSTRIES
     col = lambda title, items: f'<div><h4>{title}</h4><ul>' + "".join(f'<li><a href="{url(cur, p)}">{E(n)}</a></li>' for n, p in items) + "</ul></div>"
     soc = "".join(f'<a data-cfg="social.{k}" href="#" target="_blank" rel="noopener" aria-label="{k.title()}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{v}</svg></a>' for k, v in SOC.items())
     return f'''<footer class="ftr"><div class="wrap">
@@ -245,17 +250,17 @@ def footer(cur, lang="en"):
 <li><a href="{url(cur, "en/contact/")}">{ft[1]}</a></li>
 </ul>
 <div class="soc" style="margin-top:14px">{soc}</div></div>
-{col(ft[2], [(s["name"], f'en/services/{s["slug"]}/') for s in SERVICES[:6]] + [("All services", "en/services/")])}
-{col(ft[3], [(i["name"], f'en/industries/{i["slug"]}/') for i in INDUSTRIES[:6]] + [("All industries", "en/industries/")])}
-{col(ft[4], [("Our Work", "en/work/"), ("About", "en/about/"), ("Pricing", "en/pricing/"), ("Blog", "en/blog/"), ("Start a project", "en/start-a-project/")])}
-{col(ft[5], [("Legal notice", "en/legal-notice/"), ("Privacy policy", "en/privacy-policy/"), ("Contact", "en/contact/")])}
+{col(ft[2], [(s["name"], f'en/services/{s["slug"]}/') for s in SERVICES[:6]] + [(FL[lang][0], "en/services/")])}
+{col(ft[3], [(i["name"], f'en/industries/{i["slug"]}/') for i in INDUSTRIES[:6]] + [(FL[lang][1], "en/industries/")])}
+{col(ft[4], [(FL[lang][2], "en/work/"), (FL[lang][3], "en/about/"), (FL[lang][4], "en/pricing/"), (FL[lang][5], "en/blog/"), (FL[lang][6], "en/start-a-project/")])}
+{col(ft[5], [(FL[lang][7], "en/legal-notice/"), (FL[lang][8], "en/privacy-policy/"), (FL[lang][9], "en/contact/")])}
 </div>
 <div class="giant" aria-hidden="true">WEB-<span class="u">U</span></div>
-<div class="bottom"><span>© <span data-year>{TODAY[:4]}</span> WEB-U, agence web. {ft[6]}</span><span>{ft[7]}</span></div>
+<div class="bottom"><span>© <span data-year>{TODAY[:4]}</span> WEB-U, {FL[lang][10]}. {ft[6]}</span><span>{ft[7]}</span></div>
 </div></footer>
 <a class="wa" data-cfg="whatsapp" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg></a>'''
 
-def page(path, title, desc, body, active=None, schema=None, og_type="website", noindex=False, lang=None, alts=None):
+def page(path, title, desc, body, active=None, schema=None, og_type="website", noindex=False, lang=None, alts=None, raw=None):
     if path == "en/quote-builder/" and LANG != "en":
         return
     lang = LANG
@@ -266,6 +271,8 @@ def page(path, title, desc, body, active=None, schema=None, og_type="website", n
     if lang != "en":
         body, title, desc = tr(body), tr(title), tr(desc)
         schema = json.loads(tr(json.dumps(schema or [], ensure_ascii=False), json_safe=True))
+    if raw:
+        body = body.replace("<!--RAW-->", raw)
     PAGES.append(dict(path=path, title=title, desc=desc, body=body, active=active, schema=schema or [], og_type=og_type, noindex=noindex, lang=lang, alts=alts))
 
 UI = {}   # {"fr": {english: french}, "es": {...}} loaded from ui_fr.py / ui_es.py
@@ -643,55 +650,21 @@ def build_pricing():
 
 # ---------------------------------------------------------------- ESTIMATOR / QUESTIONNAIRE
 def build_estimator():
+    """The 'magic' project form: one question at a time, the visitor's website builds itself live."""
+    from magic_text import MT, COLORS
     cur = "en/start-a-project/"
+    T = MT[LANG]
     cr, cs = crumbs_html(cur, [("Home", "en/"), ("Start a project", None)])
-    ch = lambda key, title, short, hint, opts, multi=False, required=True: {"key": key, "title": title, "short": short, "hint": hint, "kind": "choice", "multi": multi, "required": required, "options": opts}
-    data = {
-        "steps": [
-            ch("business", "What type of business do you have?", "Business type", "Choose the option closest to your business.",
-               [d["name"] for d in INDUSTRIES] + ["Hotel", "Non-profit", "Other"]),
-            ch("category", "What kind of project is it?", "Project category", "Pick the closest match. Not sure? We will advise you.",
-               [f'{p["name"]}' + (f' (from {money(p["price"])})' if p["price"] else " (custom quote)") for p in PACKAGES] + ["Website redesign", "Branding only", "SEO only", "AI & automation only", "Not sure yet"]),
-            ch("requirements", "What does your website need?", "Website requirements", "Select everything that applies.",
-               ["Contact & quote forms", "Online booking / appointments", "Blog or news", "Multiple languages", "Member / client area", "Photo or video gallery", "AI chatbot", "Copywriting", "Logo & branding", "Not sure yet"], True, False),
-            ch("pages", "How many pages do you expect?", "Number of pages", "A rough idea is enough.",
-               ["1 page", "2 to 5 pages", "6 to 10 pages", "11 to 20 pages", "More than 20", "Not sure"]),
-            ch("ecommerce", "Do you need e-commerce features?", "E-commerce", "Select all that apply, or the first option if you do not sell online.",
-               ["No online sales", "Fewer than 20 products", "20 to 200 products", "More than 200 products", "Online payments", "Shipping & delivery", "Inventory management", "Subscriptions", "Multi-currency / international sales"], True, False),
-            ch("integrations", "Which tools should we connect?", "Integrations", "Select the tools you use or want to use.",
-               ["CRM", "Email marketing", "Booking calendar", "Payment provider", "Accounting software", "WhatsApp", "Google Analytics", "Social media", "None / not sure"], True, False),
-            ch("design", "What design style do you prefer?", "Design preferences", "Choose one or more.",
-               ["Minimal & elegant", "Bold & colourful", "Corporate & professional", "Luxury & refined", "Warm & friendly", "I already have brand guidelines", "Not sure, I need advice"], True, False),
-            ch("budget", "What is your approximate budget?", "Budget range", "This helps us recommend the right scope. It stays confidential.", []),
-            ch("timeline", "When would you like to launch?", "Launch date", "An approximate date is fine.",
-               ["As soon as possible", "Within 1 month", "In 1 to 3 months", "In 3 to 6 months", "Flexible / not sure"]),
-            ch("recurring", "Any ongoing services after launch?", "Ongoing services", "Optional monthly services. You can decide later.",
-               [r[1] for r in RECURRING] + ["Not now"], True, False),
-            {"key": "contact", "title": "How can we reach you?", "short": "Contact details", "hint": "We will review your brief and come back to you with next steps.", "kind": "contact"},
-        ],
-        "budgetsFallback": ["To be discussed"],
-        "contactFields": [
-            {"name": "name", "label": "Full name", "type": "text", "auto": "name", "required": True},
-            {"name": "email", "label": "Email", "type": "email", "auto": "email", "required": True},
-            {"name": "phone", "label": "Phone", "type": "tel", "auto": "tel"},
-            {"name": "company", "label": "Company", "type": "text", "auto": "organization"},
-            {"name": "website", "label": "Current website", "type": "url", "auto": "url"},
-            {"name": "country", "label": "Country", "type": "text", "auto": "country-name"},
-            {"name": "references", "label": "Websites you like (links)", "type": "textarea", "full": True},
-            {"name": "message", "label": "Anything else we should know?", "type": "textarea", "full": True},
-        ],
-        "next": ["We review your brief and your goals.", "We may contact you to clarify a few details.", "You receive a personalized proposal by email, with scope, timeline and price."],
-    }
-    steps_li = "".join(f'<li><b>{i + 1}</b><span>{E(s["short"])}</span></li>' for i, s in enumerate(data["steps"]))
-    body = f'''<section class="phero" style="padding-bottom:40px"><div class="wrap">{cr}<p class="eyebrow">Project questionnaire</p><h1>Start your <span class="hl">project.</span></h1>
-<p class="lead">A few quick questions. We turn your answers into a structured brief and prepare a personalized quote. No automatic price: every proposal is reviewed by our team.</p></div></section>
-<section class="sec" style="padding-top:0"><div class="wrap">
-<div class="est" id="estimator"><aside><h3>Your project brief</h3><p>About 4 minutes. Your answers stay in this browser until you send them.</p><ol>{steps_li}</ol></aside>
-<div class="body"><div class="prog"><i></i></div><noscript><p>The questionnaire needs JavaScript. You can also <a href="{url(cur, "en/contact/")}">contact us directly</a>.</p></noscript></div></div>
-<script type="application/json" id="est-data">{json.dumps(data, ensure_ascii=False)}</script>
-<p style="color:var(--mute);font-size:14.5px;margin-top:20px">Prefer to talk first? <a href="{url(cur, "en/contact/")}">Request a free consultation</a><span data-cfg="bookingUrl" style="display:inline"> or <a data-cfg="bookingUrl" href="#" target="_blank" rel="noopener">book a call</a></span>.</p>
-</div></section>'''
-    page(cur, "Start a Project: Free Project Questionnaire", "Describe your project in a few steps: business, project type, pages, e-commerce, integrations, design, budget and launch date. Get a personalized WEB-U proposal.", body, None, [cs])
+    frm = {"en": "from", "fr": "dès", "es": "desde"}[LANG]
+    packs = [{"k": p["key"], "l": T["packs"][p["key"]], "p": money(p["price"]), "pl": f'{frm} {money(p["price"])}'} for p in PACKAGES if p["key"] in T["packs"]]
+    pets = {k: url(cur, f"assets/img/brand/{k}.webp") for k in IMGS}
+    data = {"t": T, "colors": COLORS, "packs": packs, "pets": pets, "privacy": url(cur, "en/privacy-policy/"), "lang": LANG}
+    body = f'''<section class="phero mhero"><div class="wrap">{cr}<p class="eyebrow">{T["kick"]}</p><h1>{T["h1"]}</h1>
+<p class="lead">{E(T["lead"])}</p></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="mg" id="magic"><noscript><p>{E(T["noscript"])} <a href="{url(cur, "en/contact/")}">{E(T["contact"])}</a>.</p></noscript></div></div></section>
+<!--RAW-->'''
+    raw = f'<script type="application/json" id="magic-data">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>\n<script src="{url(cur, "assets/js/magic.js")}" defer></script>'
+    page(cur, T["title"], T["desc"], body, None, [cs], raw=raw)
 
 # ---------------------------------------------------------------- QUOTE BUILDER (internal)
 def build_quote_builder():

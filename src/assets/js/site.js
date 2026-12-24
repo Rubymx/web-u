@@ -134,6 +134,7 @@
   };
   var send = function (payload) {
     if (!C.formEndpoint) return Promise.resolve({ configured: false });
+    if (C.formKey) payload.access_key = C.formKey;
     return fetch(C.formEndpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },

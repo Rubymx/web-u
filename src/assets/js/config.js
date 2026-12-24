@@ -13,6 +13,9 @@ window.WEBU_CONFIG = {
   // Where form submissions are sent (JSON POST).
   // Works with Formspree, Basin, Getform, a Make/Zapier webhook or your own CRM endpoint.
   formEndpoint: "",
+  // Web3Forms: set formEndpoint to "https://api.web3forms.com/submit" and paste the access key
+  // that Web3Forms emails you (free account at web3forms.com, made with info@web-u.com).
+  formKey: "",
 
   // Social profiles (full URLs)
   social: { instagram: "", facebook: "https://www.facebook.com/share/1E9vu5dj6c/", linkedin: "", tiktok: "", youtube: "" },
