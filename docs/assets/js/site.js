@@ -134,6 +134,7 @@
   };
   var send = function (payload) {
     if (!C.formEndpoint) return Promise.resolve({ configured: false });
+    if (C.formKey) payload.access_key = C.formKey;
     return fetch(C.formEndpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
@@ -204,9 +205,9 @@
     var cur = (C.budgets && C.budgets.currency) || "";
     data.steps.forEach(function (st) { if (st.key === "budget") st.options = budgets.map(function (b, i) { return (i < budgets.length - 1 && cur ? b + " " + cur : b); }); });
     var state = { step: 0, answers: {} };
-    try { var saved = JSON.parse(sessionStorage.getItem("webu-est") || "null"); if (saved && saved.answers) state = saved; } catch (e) {}
+    try { var saved = JSON.parse(sessionStorage.getItem("webu-est-" + doc.lang) || "null"); if (saved && saved.answers) state = saved; } catch (e) {}
     var body = $(".body", E), list = $$("ol li", E), bar = $(".prog i", E);
-    var save = function () { try { sessionStorage.setItem("webu-est", JSON.stringify(state)); } catch (e) {} };
+    var save = function () { try { sessionStorage.setItem("webu-est-" + doc.lang, JSON.stringify(state)); } catch (e) {} };
     var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
     var fieldsHtml = function () {
       var a = state.answers.contact || {};
@@ -289,7 +290,7 @@
         answers: state.answers, brief: text };
       send(payload).then(function (r) {
         if (r.ok) {
-          track("generate_lead", { form: "questionnaire" }); try { sessionStorage.removeItem("webu-est"); } catch (e) {}
+          track("generate_lead", { form: "questionnaire" }); try { sessionStorage.removeItem("webu-est-" + doc.lang); } catch (e) {}
           form.hidden = true; out.innerHTML = "";
           var box = document.createElement("div"); box.className = "confirm";
           box.innerHTML = '<span class="ck" aria-hidden="true">✓</span><h3></h3><p class="ref"></p><ol></ol>';

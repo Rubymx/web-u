@@ -12,7 +12,10 @@ window.WEBU_CONFIG = {
 
   // Where form submissions are sent (JSON POST).
   // Works with Formspree, Basin, Getform, a Make/Zapier webhook or your own CRM endpoint.
-  formEndpoint: "",
+  formEndpoint: "https://api.web3forms.com/submit",
+  // Web3Forms: set formEndpoint to "https://api.web3forms.com/submit" and paste the access key
+  // that Web3Forms emails you (free account at web3forms.com, made with info@web-u.com).
+  formKey: "f2f1632c-790f-491e-b49e-5af67d029b88",
 
   // Social profiles (full URLs)
   social: { instagram: "", facebook: "https://www.facebook.com/share/1E9vu5dj6c/", linkedin: "", tiktok: "", youtube: "" },
@@ -24,6 +27,8 @@ window.WEBU_CONFIG = {
   // Budget ranges offered in the project estimator (shown to the client as choices).
   budgets: {
     en: ["Under 2,500", "2,500 to 5,000", "5,000 to 10,000", "10,000 to 25,000", "25,000 and more", "Not sure yet"],
+    "fr-CA": ["Moins de 2 500", "2 500 à 5 000", "5 000 à 10 000", "10 000 à 25 000", "25 000 et plus", "Je ne sais pas encore"],
+    "es-MX": ["Menos de 2,500", "2,500 a 5,000", "5,000 a 10,000", "10,000 a 25,000", "25,000 o más", "Todavía no sé"],
     currency: "USD"
   },
 
