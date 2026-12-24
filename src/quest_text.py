@@ -4,10 +4,12 @@
 QT = {
 "en": dict(
   title="Your website questionnaire", desc="A few details so we can build your website.",
-  kick="Detailed questionnaire", h1="Let's build <span class=\"hl\">your website.</span>", lead="7 quick questions, then your details. No wrong answers: if you don't know, we'll handle it.",
+  kick="Detailed questionnaire", h1="Let's build <span class=\"hl\">your website.</span>", lead="8 quick questions, then your details. No wrong answers: if you don't know, we'll handle it.",
   noscript="This questionnaire needs JavaScript. You can also", contact="write to us",
   back="Back", next="Next", step="Question", of="of", optional="optional",
   steps=[
+    dict(key="features", q="What should your website do?", pet="octopus", say="Pick everything you need. We'll advise you on the rest.", multi=True, exclusive="advise", hint="Several choices possible.",
+         opts=[("booking", "Online appointment booking"), ("menu", "Online menu and QR code"), ("tables", "Table reservations"), ("shop", "Sell online"), ("quote", "Quote requests"), ("gallery", "Photo gallery"), ("langs", "Several languages"), ("advise", "I don't know, advise me")]),
     dict(key="logo", q="Do you have a logo?", pet="cat", say="If you have one, you can send it at the end.",
          opts=[("have", "Yes, I have one"), ("want", "No, I'd like one"), ("none", "No need")]),
     dict(key="photos", q="Do you have photos of your business?", pet="giraffe", say="Products, shop, team, work done…",
@@ -37,10 +39,12 @@ QT = {
 ),
 "fr": dict(
   title="Questionnaire de votre site", desc="Quelques détails pour bâtir votre site web.",
-  kick="Questionnaire détaillé", h1="On bâtit <span class=\"hl\">votre site.</span>", lead="7 questions rapides, puis vos coordonnées. Pas de mauvaise réponse : si vous ne savez pas, on s'en occupe.",
+  kick="Questionnaire détaillé", h1="On bâtit <span class=\"hl\">votre site.</span>", lead="8 questions rapides, puis vos coordonnées. Pas de mauvaise réponse : si vous ne savez pas, on s'en occupe.",
   noscript="Ce questionnaire a besoin de JavaScript. Vous pouvez aussi", contact="nous écrire",
   back="Retour", next="Suivant", step="Question", of="sur", optional="facultatif",
   steps=[
+    dict(key="features", q="Votre site devrait faire quoi?", pet="octopus", say="Choisissez tout ce qu'il vous faut. On vous conseille pour le reste.", multi=True, exclusive="advise", hint="Plusieurs choix possibles.",
+         opts=[("booking", "Prise de rendez-vous en ligne"), ("menu", "Menu en ligne et code QR"), ("tables", "Réservation de table"), ("shop", "Vente en ligne"), ("quote", "Demande de soumission"), ("gallery", "Galerie de photos"), ("langs", "Plusieurs langues"), ("advise", "Je ne sais pas, conseillez-moi")]),
     dict(key="logo", q="Avez-vous un logo?", pet="cat", say="Si vous en avez un, vous pourrez nous l'envoyer à la fin.",
          opts=[("have", "Oui, j'en ai un"), ("want", "Non, j'en voudrais un"), ("none", "Pas besoin")]),
     dict(key="photos", q="Avez-vous des photos de votre entreprise?", pet="giraffe", say="Produits, boutique, équipe, réalisations…",
@@ -70,10 +74,12 @@ QT = {
 ),
 "es": dict(
   title="Cuestionario de tu sitio", desc="Unos detalles para crear tu sitio web.",
-  kick="Cuestionario detallado", h1="Armemos <span class=\"hl\">tu sitio.</span>", lead="7 preguntas rápidas y tus datos. No hay respuestas malas: si no sabes, nosotros nos encargamos.",
+  kick="Cuestionario detallado", h1="Armemos <span class=\"hl\">tu sitio.</span>", lead="8 preguntas rápidas y tus datos. No hay respuestas malas: si no sabes, nosotros nos encargamos.",
   noscript="Este cuestionario necesita JavaScript. También puedes", contact="escribirnos",
   back="Atrás", next="Siguiente", step="Pregunta", of="de", optional="opcional",
   steps=[
+    dict(key="features", q="¿Qué debe hacer tu sitio?", pet="octopus", say="Elige todo lo que necesites. Te asesoramos con lo demás.", multi=True, exclusive="advise", hint="Puedes elegir varias opciones.",
+         opts=[("booking", "Citas en línea"), ("menu", "Menú en línea y código QR"), ("tables", "Reservación de mesas"), ("shop", "Venta en línea"), ("quote", "Solicitud de cotización"), ("gallery", "Galería de fotos"), ("langs", "Varios idiomas"), ("advise", "No sé, asesórenme")]),
     dict(key="logo", q="¿Tienes logotipo?", pet="cat", say="Si tienes uno, nos lo puedes mandar al final.",
          opts=[("have", "Sí, tengo uno"), ("want", "No, me gustaría uno"), ("none", "No lo necesito")]),
     dict(key="photos", q="¿Tienes fotos de tu negocio?", pet="giraffe", say="Productos, local, equipo, trabajos…",

@@ -75,6 +75,29 @@
       st.fields.forEach(function (f) { box.appendChild(input(f[0], f[1] + " (" + T.optional + ")", f[2])); });
       card.appendChild(box);
       nextBtn(nav);
+    } else if (st.multi) {
+      var mg = el("div", "mg-opts mg-multi"); mg.setAttribute("role", "group"); mg.setAttribute("aria-label", st.q);
+      if (!Array.isArray(S.a[st.key])) S.a[st.key] = [];
+      var sel = S.a[st.key];
+      if (st.hint) card.appendChild(el("p", "mg-hint", esc(st.hint)));
+      st.opts.forEach(function (o) {
+        var b = el("button", "mg-opt" + (sel.indexOf(o[0]) >= 0 ? " on" : ""), '<i class="mg-box" aria-hidden="true"></i>' + esc(o[1]));
+        b.type = "button"; b.setAttribute("aria-pressed", sel.indexOf(o[0]) >= 0 ? "true" : "false"); b.dataset.k = o[0];
+        b.addEventListener("click", function () {
+          var i = sel.indexOf(o[0]);
+          if (i >= 0) sel.splice(i, 1);
+          else {
+            if (o[0] === st.exclusive) sel.length = 0;
+            else { var j = sel.indexOf(st.exclusive); if (j >= 0) sel.splice(j, 1); }
+            sel.push(o[0]);
+          }
+          save();
+          mg.querySelectorAll(".mg-opt").forEach(function (x) { var on = sel.indexOf(x.dataset.k) >= 0; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on ? "true" : "false"); });
+        });
+        mg.appendChild(b);
+      });
+      card.appendChild(mg);
+      nextBtn(nav);
     } else {
       var g = el("div", "mg-opts"); g.setAttribute("role", "radiogroup"); g.setAttribute("aria-label", st.q);
       var showExtra = function (o) {
@@ -117,6 +140,10 @@
     var lines = [fill(F.subject, { name: S.f.biz || "" }), ""];
     STEPS.forEach(function (st) {
       if (st.fields) { st.fields.forEach(function (f) { lines.push(f[1] + ": " + (S.f[f[0]] || "-")); }); return; }
+      if (st.multi) {
+        var picked = st.opts.filter(function (x) { return (S.a[st.key] || []).indexOf(x[0]) >= 0; }).map(function (x) { return x[1]; });
+        lines.push(st.q + " " + (picked.length ? picked.join(", ") : "-")); return;
+      }
       var o = st.opts.filter(function (x) { return x[0] === S.a[st.key]; })[0];
       lines.push(st.q + " " + (o ? o[1] : "-") + (o && o[2] && S.f[o[2]] ? " (" + S.f[o[2]] + ")" : ""));
     });
@@ -159,7 +186,7 @@
       var text = summary(), subject = fill(F.subject, { name: S.f.biz });
       var out = form.querySelector("[data-out]"), btn = form.querySelector("[type=submit]");
       var payload = { subject: subject, from_name: S.f.biz, email: mail, business: S.f.biz, message: text, language: D.lang, botcheck: "" };
-      Object.keys(S.a).forEach(function (k) { payload[k] = S.a[k]; });
+      Object.keys(S.a).forEach(function (k) { payload[k] = Array.isArray(S.a[k]) ? S.a[k].join(", ") : S.a[k]; });
       ["domain_name", "facebook_url", "biz_phone", "biz_email", "files"].forEach(function (k) { if (S.f[k]) payload[k] = S.f[k]; });
       if (C.formKey) payload.access_key = C.formKey;
       var done = function (ok, configured) {
