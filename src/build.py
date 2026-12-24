@@ -659,7 +659,7 @@ def build_estimator():
     data = {"t": T, "pets": pets, "privacy": url(cur, "en/privacy-policy/"), "lang": LANG}
     body = f'''<section class="phero mhero"><div class="wrap">{cr}<p class="eyebrow">{T["kick"]}</p><h1>{T["h1"]}</h1>
 <p class="lead">{E(T["lead"])}</p></div></section>
-<section class="sec" style="padding-top:0"><div class="wrap"><div class="mg" id="magic"><noscript><p>{E(T["noscript"])} <a href="{url(cur, "en/contact/")}">{E(T["contact"])}</a>.</p></noscript></div></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap">{(f'<p class="mg-preview"><b>APERÇU</b> <a href="{url(cur, "en/questionnaire/")}">Questionnaire détaillé envoyé par courriel →</a></p>' if PREVIEW else "")}<div class="mg" id="magic"><noscript><p>{E(T["noscript"])} <a href="{url(cur, "en/contact/")}">{E(T["contact"])}</a>.</p></noscript></div></div></section>
 <!--RAW-->'''
     raw = f'<script type="application/json" id="magic-data">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>\n<script src="{url(cur, "assets/js/magic.js")}" defer></script>'
     page(cur, T["title"], T["desc"], body, None, [cs], raw=raw)
