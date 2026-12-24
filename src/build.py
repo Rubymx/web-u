@@ -9,6 +9,7 @@ default    writes clean root-relative URLs (/en/services/) for production hostin
 import os, sys, json, html, shutil, datetime, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import importlib
+import hero_overlay
 from content import SERVICES, INDUSTRIES, PROJECTS, PACKAGES, ADDONS, POSTS, RECURRING, PRICE_FACTORS
 CONTENT_KEYS = ["SERVICES", "INDUSTRIES", "PROJECTS", "PACKAGES", "ADDONS", "POSTS", "RECURRING", "PRICE_FACTORS"]
 
@@ -102,6 +103,11 @@ def resolve(cur, text):
 
 AR = '<span class="ar" aria-hidden="true">→</span>'
 
+ICONS_EXTRA = {
+ "qr": '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h1M20 14h1"/>',
+ "img": '<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',
+ "globe": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+}
 ICONS = {
  "web": '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M7 21h10M12 18v3"/>',
  "cart": '<path d="M3 4h2l2.4 11h10.2L20 8H7"/><circle cx="10" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/>',
@@ -387,7 +393,8 @@ def bside(cur, key):
     """Surreal brand picture on the right of a page header."""
     return f'<div class="pbrand">{bimg(cur, key, IMGS[key][LANG], 800, 1000, eager=True)}</div>'
 
-IMGS = {"elephant": {"en": "An elephant squeezed into a yellow phone booth", "fr": "Un éléphant coincé dans une cabine téléphonique jaune", "es": "Un elefante apretado en una cabina telefónica amarilla"},
+IMGS = {"giraffe-builder": {"en": "A giraffe in a yellow hard hat holding up a restaurant website", "fr": "Une girafe en casque jaune qui tient le site web d'un restaurant", "es": "Una jirafa con casco amarillo que sostiene el sitio web de un restaurante"},
+        "elephant": {"en": "An elephant squeezed into a yellow phone booth", "fr": "Un éléphant coincé dans une cabine téléphonique jaune", "es": "Un elefante apretado en una cabina telefónica amarilla"},
         "whale": {"en": "A humpback whale squeezed into a small yellow bathtub", "fr": "Une baleine à bosse coincée dans une petite baignoire jaune", "es": "Una ballena jorobada apretada en una pequeña tina amarilla"},
         "giraffe": {"en": "A giraffe trying to hide behind a small yellow screen", "fr": "Une girafe qui essaie de se cacher derrière un petit paravent jaune", "es": "Una jirafa que intenta esconderse detrás de un pequeño biombo amarillo"},
         "octopus": {"en": "An octopus answering many yellow phones at once", "fr": "Une pieuvre qui répond à plusieurs téléphones jaunes à la fois", "es": "Un pulpo que contesta varios teléfonos amarillos a la vez"},
@@ -476,7 +483,7 @@ def build_home_lang(lang):
 <p class="lead">{E(T["lead"])}</p>
 <div class="cta-row"><a class="btn btn-y" href="{{page:estimator}}">{E(T["cta"])} {AR}</a><a class="btn btn-o" href="{url(cur, "en/pricing/")}">{E(T["cta2"])}</a></div>
 </div>
-<figure class="bh-img">{bimg(cur, "elephant", alt("elephant"), 1000, 1250, eager=True)}</figure>
+<figure class="bh-img">{hero_overlay.hero_svg(LANG, url(cur, "assets/img/brand/giraffe-builder.webp"), url(cur, "assets/img/brand/gerard-photo.webp"), E(alt("giraffe-builder")))}</figure>
 </div></section>"""
     if TOOL_LOGOS:
         tl = "".join(f'<li class="lg"><img src="{url(cur, "assets/img/tools/" + f + ".svg")}" alt="" loading="lazy"><span>{E(n)}</span></li>' if f != "google-workspace"
@@ -656,7 +663,9 @@ def build_estimator():
     T = MT[LANG]
     cr, cs = crumbs_html(cur, [("Home", "en/"), ("Start a project", None)])
     pets = {k: url(cur, f"assets/img/brand/{k}.webp") for k in IMGS}
-    data = {"t": T, "pets": pets, "privacy": url(cur, "en/privacy-policy/"), "lang": LANG}
+    used = {n for st in (T.get("steps") if isinstance(T.get("steps"), list) else []) if isinstance(st, dict) for n in st.get("icons", {}).values()}
+    data = {"t": T, "pets": pets, "privacy": url(cur, "en/privacy-policy/"), "lang": LANG,
+            "icons": {n: f'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS.get(n) or ICONS_EXTRA[n]}</svg>' for n in used}}
     body = f'''<section class="phero mhero"><div class="wrap">{cr}<p class="eyebrow">{T["kick"]}</p><h1>{T["h1"]}</h1>
 <p class="lead">{E(T["lead"])}</p></div></section>
 <section class="sec" style="padding-top:0"><div class="wrap">{(f'<p class="mg-preview"><b>APERÇU</b> <a href="{url(cur, "en/questionnaire/")}">Questionnaire détaillé envoyé par courriel →</a></p>' if PREVIEW else "")}<div class="mg" id="magic"><noscript><p>{E(T["noscript"])} <a href="{url(cur, "en/contact/")}">{E(T["contact"])}</a>.</p></noscript></div></div></section>
@@ -670,7 +679,9 @@ def build_questionnaire():
     cur = "en/questionnaire/"
     T = QT[LANG]
     pets = {k: url(cur, f"assets/img/brand/{k}.webp") for k in IMGS}
-    data = {"t": T, "pets": pets, "privacy": url(cur, "en/privacy-policy/"), "lang": LANG}
+    used = {n for st in (T.get("steps") if isinstance(T.get("steps"), list) else []) if isinstance(st, dict) for n in st.get("icons", {}).values()}
+    data = {"t": T, "pets": pets, "privacy": url(cur, "en/privacy-policy/"), "lang": LANG,
+            "icons": {n: f'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS.get(n) or ICONS_EXTRA[n]}</svg>' for n in used}}
     body = f'''<section class="phero mhero"><div class="wrap"><p class="eyebrow">{T["kick"]}</p><h1>{T["h1"]}</h1>
 <p class="lead">{E(T["lead"])}</p></div></section>
 <section class="sec" style="padding-top:0"><div class="wrap"><div class="mg" id="quest"><noscript><p>{E(T["noscript"])} <a href="{url(cur, "en/contact/")}">{E(T["contact"])}</a>.</p></noscript></div></div></section>

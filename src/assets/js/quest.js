@@ -81,7 +81,8 @@
       var sel = S.a[st.key];
       if (st.hint) card.appendChild(el("p", "mg-hint", esc(st.hint)));
       st.opts.forEach(function (o) {
-        var b = el("button", "mg-opt" + (sel.indexOf(o[0]) >= 0 ? " on" : ""), '<i class="mg-box" aria-hidden="true"></i>' + esc(o[1]));
+        var ic = st.icons && D.icons && D.icons[st.icons[o[0]]] ? '<span class="mg-ic">' + D.icons[st.icons[o[0]]] + "</span>" : "";
+        var b = el("button", "mg-opt" + (sel.indexOf(o[0]) >= 0 ? " on" : ""), '<i class="mg-box" aria-hidden="true"></i>' + ic + "<span>" + esc(o[1]) + "</span>");
         b.type = "button"; b.setAttribute("aria-pressed", sel.indexOf(o[0]) >= 0 ? "true" : "false"); b.dataset.k = o[0];
         b.addEventListener("click", function () {
           var i = sel.indexOf(o[0]);
