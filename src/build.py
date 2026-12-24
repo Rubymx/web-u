@@ -651,14 +651,12 @@ def build_pricing():
 # ---------------------------------------------------------------- ESTIMATOR / QUESTIONNAIRE
 def build_estimator():
     """The 'magic' project form: one question at a time, the visitor's website builds itself live."""
-    from magic_text import MT, COLORS
+    from magic_text import MT
     cur = "en/start-a-project/"
     T = MT[LANG]
     cr, cs = crumbs_html(cur, [("Home", "en/"), ("Start a project", None)])
-    frm = {"en": "from", "fr": "dès", "es": "desde"}[LANG]
-    packs = [{"k": p["key"], "l": T["packs"][p["key"]], "p": money(p["price"]), "pl": f'{frm} {money(p["price"])}'} for p in PACKAGES if p["key"] in T["packs"]]
     pets = {k: url(cur, f"assets/img/brand/{k}.webp") for k in IMGS}
-    data = {"t": T, "colors": COLORS, "packs": packs, "pets": pets, "privacy": url(cur, "en/privacy-policy/"), "lang": LANG}
+    data = {"t": T, "pets": pets, "privacy": url(cur, "en/privacy-policy/"), "lang": LANG}
     body = f'''<section class="phero mhero"><div class="wrap">{cr}<p class="eyebrow">{T["kick"]}</p><h1>{T["h1"]}</h1>
 <p class="lead">{E(T["lead"])}</p></div></section>
 <section class="sec" style="padding-top:0"><div class="wrap"><div class="mg" id="magic"><noscript><p>{E(T["noscript"])} <a href="{url(cur, "en/contact/")}">{E(T["contact"])}</a>.</p></noscript></div></div></section>
