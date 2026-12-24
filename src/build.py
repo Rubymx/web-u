@@ -294,6 +294,8 @@ def tr(text, json_safe=False):
     return text
 
 def render(pg):
+    global LANG
+    LANG = pg["lang"]  # header/footer links must point to the page's own language
     cur = pg["path"]
     full_title = pg["title"] if "WEB-U" in pg["title"] else f'{pg["title"]} | WEB-U'
     alt = "".join(f'<link rel="alternate" hreflang="{l}" href="{abs_url(ap)}">' for l, ap in pg["alts"])
@@ -341,7 +343,7 @@ def render(pg):
 def cta_band(title="Ready to grow online?", text="Tell us about your project. You will get a clear plan and a tailored quote, with no obligation."):
     return f'''<section class="sec"><div class="wrap"><div class="ctab rv">
 <div><h2>{title}</h2><p>{text}</p></div>
-<div class="cta-row"><a class="btn btn-d" href="{{page:estimator}}">Start your project {AR}</a><a class="btn btn-o" href="{{page:contact}}">Contact us</a></div>
+<div class="cta-row"><a class="btn btn-d" href="{{page:estimator}}">Start your project {AR}</a></div>
 </div></div></section>'''
 
 def proj_card(p, i=0, cur="en/"):
