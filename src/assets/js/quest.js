@@ -1,0 +1,194 @@
+/* WEB-U detailed questionnaire: one question at a time, sent to clients who want to go ahead. */
+(function () {
+  "use strict";
+  var root = document.getElementById("quest");
+  var dataEl = document.getElementById("quest-data");
+  if (!root || !dataEl) return;
+  var D = JSON.parse(dataEl.textContent);
+  var T = D.t, F = T.final, STEPS = T.steps;
+  var C = window.WEBU_CONFIG || {};
+  var KEY = "webu-quest-" + D.lang;
+  var params = new URLSearchParams(location.search);
+
+  var S = { step: 0, a: {}, f: {} };
+  try { var saved = JSON.parse(sessionStorage.getItem(KEY) || "null"); if (saved && typeof saved.step === "number") S = saved; } catch (e) {}
+  if (params.get("n") && !S.f.biz) S.f.biz = params.get("n").slice(0, 80);
+  if (params.get("e") && !S.f.email) S.f.email = params.get("e").slice(0, 120);
+  var save = function () { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+  var el = function (tag, cls, html) { var n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var fill = function (s, o) { return String(s).replace(/\{(\w+)\}/g, function (_, k) { return o[k] != null ? o[k] : ""; }); };
+  var emailOk = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); };
+  var total = STEPS.length + 1;
+
+  root.innerHTML = "";
+  var card = el("div", "mg-q");
+  root.appendChild(card);
+
+  var go = function (n) {
+    S.step = n; save(); render();
+    var top = root.getBoundingClientRect().top + window.scrollY - 100;
+    if (window.scrollY > top) window.scrollTo({ top: top, behavior: "smooth" });
+  };
+  var header = function (say, pet, q) {
+    var head = el("div", "mg-head");
+    head.innerHTML = '<span class="mg-count">' + esc(T.step) + " " + (S.step + 1) + " " + esc(T.of) + " " + total +
+      '</span><div class="mg-prog"><i style="width:' + Math.round((S.step + 1) / total * 100) + '%"></i></div>';
+    card.appendChild(head);
+    if (say) { var p = el("div", "mg-pet"); p.innerHTML = '<img src="' + D.pets[pet] + '" alt="" width="64" height="80"><p>' + esc(say) + "</p>"; card.appendChild(p); }
+    var h = el("h2", "mg-title", esc(q)); h.tabIndex = -1; card.appendChild(h);
+    return h;
+  };
+  var input = function (name, label, type, ph) {
+    var l = el("label", "mg-field");
+    l.innerHTML = "<span>" + esc(label) + "</span>";
+    var i = el("input"); i.name = name; i.type = type || "text"; if (ph) i.placeholder = ph; i.value = S.f[name] || "";
+    if (type === "email") i.autocomplete = "email"; if (type === "tel") i.autocomplete = "tel";
+    i.addEventListener("input", function () { S.f[name] = i.value; save(); });
+    l.appendChild(i);
+    return l;
+  };
+  var backBtn = function (nav) {
+    if (S.step === 0) return;
+    var bb = el("button", "mg-back", '<span aria-hidden="true">←</span> ' + esc(T.back)); bb.type = "button";
+    bb.addEventListener("click", function () { go(S.step - 1); });
+    nav.insertBefore(bb, nav.firstChild);
+  };
+  var nextBtn = function (nav, onClick) {
+    var b = el("button", "btn btn-y mg-next", esc(T.next) + ' <span aria-hidden="true">→</span>'); b.type = "button";
+    b.addEventListener("click", onClick || function () { go(S.step + 1); });
+    nav.appendChild(b);
+    return b;
+  };
+
+  var render = function () {
+    card.innerHTML = "";
+    if (S.step >= STEPS.length) { renderFinal(); return; }
+    var st = STEPS[S.step];
+    var h = header(st.say, st.pet, st.q);
+    var nav = el("div", "mg-nav");
+    var extra = el("div", "mg-extra");
+
+    if (st.fields) {
+      var box = el("div", "mg-fields");
+      st.fields.forEach(function (f) { box.appendChild(input(f[0], f[1] + " (" + T.optional + ")", f[2])); });
+      card.appendChild(box);
+      nextBtn(nav);
+    } else {
+      var g = el("div", "mg-opts"); g.setAttribute("role", "radiogroup"); g.setAttribute("aria-label", st.q);
+      var showExtra = function (o) {
+        extra.innerHTML = "";
+        var field = o && o[2], note = o && st.notes && st.notes[o[0]];
+        if (note) extra.appendChild(el("p", "mg-note", esc(note)));
+        if (field) {
+          var l = input(field, T.fieldlabels[field] + " (" + T.optional + ")", field.indexOf("url") >= 0 ? "url" : "text", T.ph[field]);
+          extra.appendChild(l);
+          setTimeout(function () { l.querySelector("input").focus({ preventScroll: true }); }, 30);
+        }
+        nav.querySelectorAll(".mg-next").forEach(function (n) { n.remove(); });
+        if (field || note) nextBtn(nav);
+      };
+      st.opts.forEach(function (o) {
+        var on = S.a[st.key] === o[0];
+        var b = el("button", "mg-opt" + (on ? " on" : ""), esc(o[1]));
+        b.type = "button"; b.setAttribute("role", "radio"); b.setAttribute("aria-checked", on ? "true" : "false");
+        b.addEventListener("click", function () {
+          S.a[st.key] = o[0]; save();
+          g.querySelectorAll(".mg-opt").forEach(function (x) { x.classList.remove("on"); x.setAttribute("aria-checked", "false"); });
+          b.classList.add("on"); b.setAttribute("aria-checked", "true");
+          if (o[2] || (st.notes && st.notes[o[0]])) showExtra(o);
+          else { extra.innerHTML = ""; setTimeout(function () { go(S.step + 1); }, 220); }
+        });
+        g.appendChild(b);
+      });
+      card.appendChild(g);
+      card.appendChild(extra);
+      var cur = st.opts.filter(function (o) { return o[0] === S.a[st.key]; })[0];
+      if (cur && (cur[2] || (st.notes && st.notes[cur[0]]))) showExtra(cur);
+      else if (cur) nextBtn(nav);
+    }
+    backBtn(nav);
+    card.appendChild(nav);
+    if (S.step > 0) h.focus({ preventScroll: true });
+  };
+
+  var summary = function () {
+    var lines = [fill(F.subject, { name: S.f.biz || "" }), ""];
+    STEPS.forEach(function (st) {
+      if (st.fields) { st.fields.forEach(function (f) { lines.push(f[1] + ": " + (S.f[f[0]] || "-")); }); return; }
+      var o = st.opts.filter(function (x) { return x[0] === S.a[st.key]; })[0];
+      lines.push(st.q + " " + (o ? o[1] : "-") + (o && o[2] && S.f[o[2]] ? " (" + S.f[o[2]] + ")" : ""));
+    });
+    lines.push("", F.biz + ": " + (S.f.biz || "-"), F.email + ": " + (S.f.email || "-"));
+    if (S.f.files) lines.push(F.files + ": " + S.f.files);
+    if (S.f.msg) lines.push("", F.msg, S.f.msg);
+    lines.push("", D.lang.toUpperCase() + " · " + location.href.split("?")[0]);
+    return lines.join("\n");
+  };
+
+  var renderFinal = function () {
+    header(F.say, "door", F.q);
+    var form = el("form", "mg-form"); form.noValidate = true;
+    var add = function (n) { form.appendChild(n); return n; };
+    var biz = add(input("biz", F.biz, "text")); biz.classList.add("full");
+    var em = add(input("email", F.email, "email")); em.classList.add("full");
+    var fl = add(input("files", F.files + " (" + T.optional + ")", "url")); fl.classList.add("full");
+    var ml = el("label", "mg-field full"); ml.innerHTML = "<span>" + esc(F.msg + " (" + T.optional + ")") + "</span>";
+    var ta = el("textarea"); ta.name = "msg"; ta.rows = 3; ta.value = S.f.msg || ""; ta.addEventListener("input", function () { S.f.msg = ta.value; save(); });
+    ml.appendChild(ta); add(ml);
+    form.insertAdjacentHTML("beforeend",
+      '<input type="text" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+      '<label class="chk full"><input type="checkbox" name="consent" required> <span>' + esc(F.consent) + ' <a href="' + D.privacy + '">' + esc(F.privacy) + "</a>.</span></label>" +
+      '<div class="full mg-sendrow"><button class="btn btn-y" type="submit">' + esc(F.send) + ' <span aria-hidden="true">→</span></button></div>' +
+      '<div class="full" data-out aria-live="polite"></div>');
+    card.appendChild(form);
+    var nav = el("div", "mg-nav"); backBtn(nav); card.appendChild(nav);
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      form.querySelectorAll(".err").forEach(function (n) { n.remove(); });
+      var bad = null;
+      var err = function (f, m) { (f.type === "checkbox" ? f.closest("label") : f.parentNode).appendChild(el("small", "err", esc(m))); if (!bad) bad = f; };
+      if (!(S.f.biz || "").trim()) err(form.biz, F.req);
+      var mail = (S.f.email || "").trim();
+      if (!mail) err(form.email, F.req); else if (!emailOk(mail)) err(form.email, F.bad);
+      if (!form.consent.checked) err(form.consent, F.agree);
+      if (bad) { bad.focus(); return; }
+      if (form.botcheck.value) return;
+      var text = summary(), subject = fill(F.subject, { name: S.f.biz });
+      var out = form.querySelector("[data-out]"), btn = form.querySelector("[type=submit]");
+      var payload = { subject: subject, from_name: S.f.biz, email: mail, business: S.f.biz, message: text, language: D.lang, botcheck: "" };
+      Object.keys(S.a).forEach(function (k) { payload[k] = S.a[k]; });
+      ["domain_name", "facebook_url", "biz_phone", "biz_email", "files"].forEach(function (k) { if (S.f[k]) payload[k] = S.f[k]; });
+      if (C.formKey) payload.access_key = C.formKey;
+      var done = function (ok, configured) {
+        btn.disabled = false; btn.innerHTML = esc(F.send) + ' <span aria-hidden="true">→</span>';
+        out.innerHTML = "";
+        if (ok) {
+          out.appendChild(el("p", "note ok", esc(fill(F.ok, { name: S.f.biz, email: mail }))));
+          form.querySelectorAll("input,textarea,button").forEach(function (n) { n.disabled = true; });
+          try { sessionStorage.removeItem(KEY); } catch (e2) {}
+          return;
+        }
+        out.appendChild(el("p", "note " + (configured ? "bad" : "info"), esc(configured ? F.fail : F.off)));
+        var row = el("div", "cta-row");
+        if (C.email) {
+          var a = el("a", "btn btn-y btn-sm", esc(F.mail));
+          a.href = "mailto:" + C.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text);
+          row.appendChild(a);
+        }
+        var cp = el("button", "btn btn-d btn-sm", esc(F.copy)); cp.type = "button";
+        cp.addEventListener("click", function () { var k = function () { cp.textContent = F.copied; }; if (navigator.clipboard) navigator.clipboard.writeText(text).then(k, k); else k(); });
+        row.appendChild(cp); out.appendChild(row);
+      };
+      if (!C.formEndpoint) { done(false, false); return; }
+      btn.disabled = true; btn.textContent = F.sending;
+      fetch(C.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(payload) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return r.ok && j.success !== false; }); })
+        .then(function (ok) { done(ok, true); }, function () { done(false, true); });
+    });
+  };
+
+  render();
+})();

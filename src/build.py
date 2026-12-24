@@ -664,6 +664,20 @@ def build_estimator():
     raw = f'<script type="application/json" id="magic-data">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>\n<script src="{url(cur, "assets/js/magic.js")}" defer></script>'
     page(cur, T["title"], T["desc"], body, None, [cs], raw=raw)
 
+def build_questionnaire():
+    """Detailed questionnaire sent by email to clients who want to go ahead (not in the menu, not indexed)."""
+    from quest_text import QT
+    cur = "en/questionnaire/"
+    T = QT[LANG]
+    pets = {k: url(cur, f"assets/img/brand/{k}.webp") for k in IMGS}
+    data = {"t": T, "pets": pets, "privacy": url(cur, "en/privacy-policy/"), "lang": LANG}
+    body = f'''<section class="phero mhero"><div class="wrap"><p class="eyebrow">{T["kick"]}</p><h1>{T["h1"]}</h1>
+<p class="lead">{E(T["lead"])}</p></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="mg" id="quest"><noscript><p>{E(T["noscript"])} <a href="{url(cur, "en/contact/")}">{E(T["contact"])}</a>.</p></noscript></div></div></section>
+<!--RAW-->'''
+    raw = f'<script type="application/json" id="quest-data">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>\n<script src="{url(cur, "assets/js/quest.js")}" defer></script>'
+    page(cur, T["title"], T["desc"], body, None, [], noindex=True, raw=raw)
+
 # ---------------------------------------------------------------- QUOTE BUILDER (internal)
 def build_quote_builder():
     cur = "en/quote-builder/"
@@ -861,6 +875,6 @@ if __name__ == "__main__":
         SVC = {s["slug"]: s for s in SERVICES}
         IND = {i["slug"]: i for i in INDUSTRIES}
         CATS = [("all", UI.get(LANG, {}).get("All work", "All work"))] + list(dict.fromkeys((p["cat"], p["catname"]) for p in PROJECTS))
-        build_home(); build_services(); build_industries(); build_work(); build_pricing(); build_estimator()
+        build_home(); build_services(); build_industries(); build_work(); build_pricing(); build_estimator(); build_questionnaire()
         build_about(); build_contact(); build_blog(); build_legal(); build_404(); build_quote_builder()
     write()
