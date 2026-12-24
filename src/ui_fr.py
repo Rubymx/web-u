@@ -67,7 +67,7 @@ UI = {
 "Pricing & packages": "Prix et forfaits", "Transparent starting prices. ": "Des prix de départ clairs. ", "Tailored quotes.": "Des soumissions sur mesure.",
 "Every package shows where it starts. Your final price is confirmed in a personalized proposal once we have reviewed your project, never before.": "Chaque forfait affiche son prix de départ. Votre prix final est confirmé dans une soumission personnalisée après l'analyse de votre projet, jamais avant.",
 "Start the project questionnaire": "Remplir le questionnaire",
-"Prices in USD, before applicable taxes. Starting prices apply to a standard scope with your content provided.": "Prix en dollars américains (USD), avant taxes. Les prix de départ s'appliquent à un projet standard, avec votre contenu fourni.",
+"Prices in USD, before applicable taxes. Starting prices apply to a standard scope. Website copywriting is included.": "Prix en dollars américains (USD), avant taxes. Les prix de départ s'appliquent à un projet standard. La rédaction des textes est incluse.",
 "What affects the price": "Ce qui influence le prix", "What shapes your final quote.": "Ce qui détermine votre soumission.",
 "Two projects in the same package can differ a lot. These are the factors we look at.": "Deux projets du même forfait peuvent être très différents. Voici ce qu'on regarde.",
 "Recurring services": "Services mensuels", "Keep growing after launch.": "Continuez de grandir après la mise en ligne.",

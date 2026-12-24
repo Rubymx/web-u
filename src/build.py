@@ -415,8 +415,8 @@ HT = {
   stat="of U.S. consumers say a local business needs a website to be credible.",
   src="DreamHost survey, 1,201 U.S. adults, November 2025.", scta="Get my website",
   hk="How it works", hh="Order your website. Delivered in one week.", hl="No meetings, no fuss.",
-  steps=[("Choose", "Pick your package."), ("Order", "Send your texts and photos."), ("Receive", "Your site is online in one week.")],
-  hnote="One week for the Landing Page and Starter Website, once we have your texts and photos. Bigger sites: timeline in your quote.",
+  steps=[("Choose", "Pick your package."), ("Order", "Answer a few questions. We write your texts."), ("Receive", "Your site is online in one week.")],
+  hnote="One week for the Landing Page and Starter Website, once we have your answers and photos. Bigger sites: timeline in your quote.",
   prk="Pricing", prh="Clear starting prices.", prl="Final price confirmed in writing. No surprises.",
   from_="starting price", quote="Quote", custom="custom project", money=lambda v: v,
   dh="Your customers are looking for you.", dp="Order today. Online next week.", dcta="Order my website"),
@@ -434,8 +434,8 @@ HT = {
   stat="des consommateurs américains disent qu'une entreprise locale a besoin d'un site pour être crédible.",
   src="Sondage DreamHost, 1 201 adultes américains, novembre 2025.", scta="Avoir mon site",
   hk="Comment ça marche", hh="Commandez votre site. Livré en une semaine.", hl="Pas de fla-fla. Droit au but.",
-  steps=[("Choisissez", "Votre forfait."), ("Commandez", "Envoyez vos textes et vos photos."), ("Recevez", "Votre site en ligne en une semaine.")],
-  hnote="Une semaine pour la page d'atterrissage et le site Démarrage, dès qu'on reçoit vos textes et vos photos. Plus gros sites : délai dans votre soumission.",
+  steps=[("Choisissez", "Votre forfait."), ("Commandez", "Répondez à quelques questions. On écrit vos textes."), ("Recevez", "Votre site en ligne en une semaine.")],
+  hnote="Une semaine pour la page d'atterrissage et le site Démarrage, dès qu'on reçoit vos réponses et vos photos. Plus gros sites : délai dans votre soumission.",
   prk="Prix", prh="Des prix de départ clairs.", prl="Prix final confirmé par écrit. Pas de surprise.",
   from_="prix de départ", quote="Sur mesure", custom="soumission personnalisée", money=lambda v: v.replace("$", "").replace(",", " ") + " $",
   dh="Vos clients vous cherchent.", dp="Commandez aujourd'hui. En ligne la semaine prochaine.", dcta="Commander mon site"),
@@ -453,8 +453,8 @@ HT = {
   stat="de los consumidores en EE. UU. dicen que un negocio local necesita un sitio web para ser creíble.",
   src="Encuesta de DreamHost, 1,201 adultos de EE. UU., noviembre de 2025.", scta="Quiero mi sitio",
   hk="Cómo funciona", hh="Pide tu sitio web. Listo en una semana.", hl="Sin rodeos. Directo al grano.",
-  steps=[("Elige", "Tu paquete."), ("Pide", "Mándanos tus textos y fotos."), ("Recibe", "Tu sitio en línea en una semana.")],
-  hnote="Una semana para la landing page y el Sitio Inicial, en cuanto recibimos tus textos y fotos. Sitios más grandes: plazo en tu cotización.",
+  steps=[("Elige", "Tu paquete."), ("Pide", "Responde unas preguntas. Nosotros escribimos tus textos."), ("Recibe", "Tu sitio en línea en una semana.")],
+  hnote="Una semana para la landing page y el Sitio Inicial, en cuanto recibimos tus respuestas y fotos. Sitios más grandes: plazo en tu cotización.",
   prk="Precios", prh="Precios de inicio claros.", prl="Precio final confirmado por escrito. Sin sorpresas.",
   from_="precio desde (USD)", quote="A medida", custom="cotización personalizada", money=lambda v: v,
   dh="Tus clientes te están buscando.", dp="Pídelo hoy. En línea la próxima semana.", dcta="Pedir mi sitio"),
@@ -636,7 +636,7 @@ def build_pricing():
 <p class="lead">Every package shows where it starts. Your final price is confirmed in a personalized proposal once we have reviewed your project, never before.</p>
 <div class="cta-row"><a class="btn btn-y" href="{{page:estimator}}">Start the project questionnaire {AR}</a></div></div></section>
 <section class="sec" style="padding-top:0"><div class="wrap"><div class="prgrid">{plans}</div>
-<p style="color:var(--mute);font-size:14.5px;margin-top:18px">Prices in USD, before applicable taxes. Starting prices apply to a standard scope with your content provided.</p></div></section>
+<p style="color:var(--mute);font-size:14.5px;margin-top:18px">Prices in USD, before applicable taxes. Starting prices apply to a standard scope. Website copywriting is included.</p></div></section>
 <section class="sec warm"><div class="wrap"><div class="shead"><div class="rv"><p class="eyebrow">What affects the price</p><h2>What shapes your final quote.</h2></div><p class="lead rv d1">Two projects in the same package can differ a lot. These are the factors we look at.</p></div>
 <div class="bgrid">{factors}</div></div></section>
 <section class="sec"><div class="wrap"><div class="shead"><div class="rv"><p class="eyebrow">Recurring services</p><h2>Keep growing after launch.</h2></div><p class="lead rv d1">Optional monthly services to keep your website secure, visible and up to date.</p></div>

@@ -21,7 +21,7 @@ SERVICES = _merge(EN.SERVICES, {
             ("Facile à modifier","Un gestionnaire de contenu pour changer textes, images et pages vous-même.")],
   features=["Design sur mesure","Adapté à tous les écrans","Formulaires de contact","Génération de demandes","Bases SEO","Gestionnaire de contenu","Statistiques","Prêt pour plusieurs langues"],
   for_whom=["Entrepreneurs","PME","Marques corporatives","Fournisseurs de services","Entreprises internationales"],
-  faqs=[("Combien de temps pour faire un site?","Ça dépend du nombre de pages, du contenu et des fonctions. Une page d'atterrissage ou un site Démarrage est livré en une semaine, dès qu'on reçoit vos textes et vos photos. Pour les plus gros sites, le délai est écrit dans votre soumission, avant de commencer."),
+  faqs=[("Combien de temps pour faire un site?","Ça dépend du nombre de pages, du contenu et des fonctions. Une page d'atterrissage ou un site Démarrage est livré en une semaine, dès qu'on reçoit vos réponses et vos photos. Pour les plus gros sites, le délai est écrit dans votre soumission, avant de commencer."),
         ("Est-ce que je peux modifier le site moi-même?","Oui. On installe un gestionnaire de contenu et on vous montre comment modifier pages, textes et images sans toucher au code."),
         ("Est-ce que vous écrivez les textes?","Oui, si vous voulez. On structure votre message et on peut rédiger ou améliorer vos textes, dans une ou plusieurs langues."),
         ("Est-ce que mon site va marcher sur un cellulaire?","Chaque site est pensé d'abord pour le cellulaire et testé sur de vrais formats d'écran avant la mise en ligne.")]),
@@ -225,7 +225,7 @@ PACKAGES = _merge(EN.PACKAGES, {
   inc=["Analyse et planification technique","Plateforme ou portail sur mesure","Intégration à vos systèmes","Architecture multilingue","Gestion de projet dédiée"]),
 }, key="key")
 
-ADDONS = ["Logo et image de marque","Rédaction","Traduction","Langues supplémentaires","Pages supplémentaires","Agent conversationnel IA","Intégration CRM","Réservation en ligne","Direction photo","Campagne SEO avancée"]
+ADDONS = ["Logo et image de marque","Traduction","Langues supplémentaires","Pages supplémentaires","Agent conversationnel IA","Intégration CRM","Réservation en ligne","Direction photo","Campagne SEO avancée"]
 RECURRING = [
  ("shield","Entretien du site","Mises à jour, sauvegardes, surveillance de sécurité et corrections pour garder votre site en santé."),
  ("web","Hébergement","Hébergement rapide et sécuritaire, avec certificat SSL et surveillance de disponibilité."),
@@ -239,7 +239,7 @@ PRICE_FACTORS = [
  ("Niveau de design","Un gabarit raffiné, un design sur mesure ou une expérience entièrement sur mesure avec animations avancées."),
  ("Fonctions et intégrations","Réservation, paiement, espace membre, CRM ou autres outils à brancher."),
  ("Ampleur de la boutique","Nombre de produits, variantes, modes de paiement, règles de livraison et marchés."),
- ("Contenu","Vous fournissez textes et images, ou vous avez besoin de rédaction, de traduction et de direction photo."),
+ ("Contenu","On écrit vos textes gratuitement. La traduction et la direction photo sont en extra."),
  ("Langues","Chaque langue ajoutée demande traduction, configuration et travail SEO."),
  ("Délai","Un lancement urgent peut demander des ressources supplémentaires."),
 ]

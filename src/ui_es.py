@@ -67,7 +67,7 @@ UI = {
 "Pricing & packages": "Precios y paquetes", "Transparent starting prices. ": "Precios claros desde el inicio. ", "Tailored quotes.": "Cotizaciones a la medida.",
 "Every package shows where it starts. Your final price is confirmed in a personalized proposal once we have reviewed your project, never before.": "Cada paquete muestra su precio desde. Tu precio final se confirma en una cotización personalizada después de revisar tu proyecto, nunca antes.",
 "Start the project questionnaire": "Llenar el cuestionario",
-"Prices in USD, before applicable taxes. Starting prices apply to a standard scope with your content provided.": "Precios en dólares estadounidenses (USD), antes de impuestos. Los precios desde aplican a un proyecto estándar, con tu contenido listo.",
+"Prices in USD, before applicable taxes. Starting prices apply to a standard scope. Website copywriting is included.": "Precios en dólares estadounidenses (USD), antes de impuestos. Los precios desde aplican a un proyecto estándar. La redacción de los textos está incluida.",
 "What affects the price": "Qué influye en el precio", "What shapes your final quote.": "Qué define tu cotización.",
 "Two projects in the same package can differ a lot. These are the factors we look at.": "Dos proyectos del mismo paquete pueden ser muy distintos. Esto es lo que revisamos.",
 "Recurring services": "Servicios mensuales", "Keep growing after launch.": "Sigue creciendo después del lanzamiento.",

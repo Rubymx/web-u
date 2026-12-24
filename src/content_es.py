@@ -21,7 +21,7 @@ SERVICES = _merge(EN.SERVICES, {
             ("Fácil de actualizar","Un administrador de contenido para cambiar textos, imágenes y páginas tú mismo.")],
   features=["Diseño a la medida","Adaptado a cualquier pantalla","Formularios de contacto","Captura de clientes","Bases de SEO","Administrador de contenido","Estadísticas","Listo para varios idiomas"],
   for_whom=["Emprendedores","Pymes","Marcas corporativas","Proveedores de servicios","Empresas internacionales"],
-  faqs=[("¿Cuánto tarda un sitio web?","Depende del número de páginas, del contenido y de las funciones. Una landing page o un Sitio Inicial se entrega en una semana, en cuanto recibimos tus textos y fotos. Para sitios más grandes, el plazo va por escrito en tu cotización, antes de empezar."),
+  faqs=[("¿Cuánto tarda un sitio web?","Depende del número de páginas, del contenido y de las funciones. Una landing page o un Sitio Inicial se entrega en una semana, en cuanto recibimos tus respuestas y fotos. Para sitios más grandes, el plazo va por escrito en tu cotización, antes de empezar."),
         ("¿Puedo actualizar el sitio yo mismo?","Sí. Instalamos un administrador de contenido y te enseñamos a cambiar páginas, textos e imágenes sin tocar código."),
         ("¿Ustedes escriben los textos?","Sí, si quieres. Ordenamos tu mensaje y podemos escribir o pulir tus textos, en uno o varios idiomas."),
         ("¿Mi sitio va a funcionar en celular?","Cada sitio se diseña primero para celular y se prueba en pantallas reales antes de publicarlo.")]),
@@ -225,7 +225,7 @@ PACKAGES = _merge(EN.PACKAGES, {
   inc=["Análisis y planeación técnica","Plataforma o portal a la medida","Integración con tus sistemas","Arquitectura multilingüe","Gestión de proyecto dedicada"]),
 }, key="key")
 
-ADDONS = ["Logotipo e identidad","Redacción","Traducción","Idiomas adicionales","Páginas adicionales","Chatbot con IA","Integración con CRM","Reservaciones en línea","Dirección de fotografía","Campaña de SEO avanzada"]
+ADDONS = ["Logotipo e identidad","Traducción","Idiomas adicionales","Páginas adicionales","Chatbot con IA","Integración con CRM","Reservaciones en línea","Dirección de fotografía","Campaña de SEO avanzada"]
 RECURRING = [
  ("shield","Mantenimiento del sitio","Actualizaciones, respaldos, monitoreo de seguridad y correcciones para que tu sitio esté sano."),
  ("web","Hospedaje","Hospedaje rápido y seguro, con certificado SSL y monitoreo de disponibilidad."),
@@ -239,7 +239,7 @@ PRICE_FACTORS = [
  ("Nivel de diseño","Una plantilla cuidada, un diseño a la medida o una experiencia totalmente a la medida con animaciones avanzadas."),
  ("Funciones e integraciones","Reservaciones, pagos, áreas de miembros, CRM u otras herramientas por conectar."),
  ("Tamaño de la tienda","Número de productos, variantes, formas de pago, reglas de envío y mercados."),
- ("Contenido","Si tú das los textos e imágenes, o necesitas redacción, traducción y dirección de fotografía."),
+ ("Contenido","Escribimos tus textos gratis. La traducción y la dirección de fotografía son aparte."),
  ("Idiomas","Cada idioma adicional suma traducción, configuración y trabajo de SEO."),
  ("Plazo","Un lanzamiento urgente puede requerir recursos adicionales."),
 ]

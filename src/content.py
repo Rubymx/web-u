@@ -14,7 +14,7 @@ SERVICES = [
             ("Easy to update","A content management system so you can edit text, images and pages yourself.")],
   features=["Custom design","Responsive development","Contact forms","Lead generation","SEO foundations","CMS integration","Analytics setup","Multilingual ready"],
   for_whom=["Entrepreneurs","Small businesses","Corporate brands","Service providers","International companies"],
-  faqs=[("How long does a website take?","It depends on the number of pages, the content and the features. A Landing Page or Starter Website is delivered in one week once we have your texts and photos. Larger sites get their timeline in your written quote, before we start."),
+  faqs=[("How long does a website take?","It depends on the number of pages, the content and the features. A Landing Page or Starter Website is delivered in one week once we have your answers and photos. Larger sites get their timeline in your written quote, before we start."),
         ("Can I update the website myself?","Yes. We connect a content management system and show you how to edit pages, text and images without touching code."),
         ("Do you write the content?","We can. We help structure your message and can write or polish your page content, in one or several languages."),
         ("Will my website work on phones?","Every site is designed mobile-first and tested on real screen sizes before launch.")]),
@@ -257,7 +257,7 @@ PACKAGES = [
  dict(key="enterprise", name="Enterprise", price="", forw="For complex corporate projects and custom digital platforms.",
   inc=["Discovery and technical planning","Custom platform or portal","Integrations with existing systems","Multilingual architecture","Dedicated project management"]),
 ]
-ADDONS = ["Branding & logo","Copywriting","Translation","Extra languages","Extra pages","AI chatbot","CRM integration","Online booking","Photography direction","Advanced SEO campaign"]
+ADDONS = ["Branding & logo","Translation","Extra languages","Extra pages","AI chatbot","CRM integration","Online booking","Photography direction","Advanced SEO campaign"]
 RECURRING = [
  ("shield","Website maintenance","Updates, backups, security monitoring and fixes so your site stays healthy."),
  ("web","Hosting","Fast, secure hosting with SSL certificate and uptime monitoring."),
@@ -271,7 +271,7 @@ PRICE_FACTORS = [
  ("Design level","A refined template, a custom design or a fully custom experience with advanced animations."),
  ("Features and integrations","Booking, payments, member areas, CRM or other tools you need to connect."),
  ("E-commerce scope","Number of products, variants, payment methods, shipping rules and markets."),
- ("Content","Whether you provide text and images, or need copywriting, translation and photography direction."),
+ ("Content","We write your texts for free. Translation and photography direction are extra."),
  ("Languages","Each additional language adds translation, setup and SEO work."),
  ("Timeline","Urgent launches may require extra resources."),
 ]
