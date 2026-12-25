@@ -184,7 +184,7 @@ PHOTOS = {
          "professional-services": "ind-pro", "retail": "ind-retail", "corporate-enterprise": "ind-corp"},
  "work": {"northfield-partners": "pj-corp", "peak-supply-co": "pj-shop", "maison-lumiere": "pj-lux", "casa-verde-trattoria": "pj-resto", "harbor-key-realty": "pj-realty",
           "clarity-law": "pj-law", "atelier-nord": "pj-studio", "bookflow": "pj-booking"},
- "blog": {"why-your-google-business-profile-matters": "bl-gbp", "a-website-nobody-finds-is-useless": "bl-found", "how-much-does-a-professional-website-cost": "bl-cost", "why-your-business-needs-a-website": "bl-why", "shopify-vs-woocommerce": "bl-shopify",
+ "blog": {"do-social-media-bring-customers": "bl-social", "visibility-takes-consistency": "bl-consist", "why-my-website-is-not-on-google": "bl-hidden", "facebook-page-is-not-a-website": "bl-facebook", "restaurant-online-menu-qr-code": "bl-qr", "what-is-a-domain-name": "bl-domain", "email-with-your-domain-name": "bl-email", "why-your-google-business-profile-matters": "bl-gbp", "a-website-nobody-finds-is-useless": "bl-found", "how-much-does-a-professional-website-cost": "bl-cost", "why-your-business-needs-a-website": "bl-why", "shopify-vs-woocommerce": "bl-shopify",
           "how-to-start-selling-online": "bl-sell", "how-to-improve-your-google-visibility": "bl-seo", "website-redesign-when-is-it-time": "bl-redesign",
           "how-ai-can-transform-your-business": "bl-ai", "how-to-convert-website-visitors-into-customers": "bl-convert"},
 }
@@ -381,9 +381,9 @@ def process_html(steps=PROCESS):
     return f'<div class="steps" style="--n:{len(steps)}">' + "".join(
         f'<div class="step rv d{i % 4}"><span class="dot">{i + 1}</span><h3>{E(t)}</h3><p>{E(d)}</p></div>' for i, (t, d) in enumerate(steps)) + "</div>"
 
-ORG = {"@context": "https://schema.org", "@type": "Organization", "name": "WEB-U", "url": SITE_URL + "/",
-       "logo": SITE_URL + "/assets/img/logo.svg", "slogan": "Your business. Our digital world.",
-       "foundingDate": "2009", "telephone": "+1-514-998-9328", "email": "info@web-u.com", "sameAs": ["https://www.facebook.com/share/1E9vu5dj6c/", "https://www.instagram.com/web_u", "https://www.linkedin.com/company/webtonentreprise.com/"],
+ORG = {"@context": "https://schema.org", "@type": "Organization", "name": "WEB-U", "alternateName": ["WEB-U agence web", "WEB-U web agency", "web-u.com"], "url": SITE_URL + "/",
+       "logo": SITE_URL + "/assets/img/logo-web-u.png", "slogan": "Your business. Our digital world.",
+       "foundingDate": "2009", "telephone": "+1-514-998-9328", "email": "info@web-u.com", "sameAs": ["https://www.facebook.com/agencewebu", "https://www.instagram.com/web_u", "https://www.linkedin.com/company/webtonentreprise.com/"],
        "description": "WEB-U is a digital agency creating websites, e-commerce stores, custom web platforms, branding, SEO and AI automation for businesses of every size."}
 
 # ---------------------------------------------------------------- HOME
@@ -417,8 +417,8 @@ PKG_T = {"fr": ["Page d'atterrissage", "Site Démarrage", "Site Affaires", "Site
 
 HT = {
 "en": dict(
-  title="WEB-U | Your business. Our digital world.",
-  desc="Order your website, we deliver it. Websites from $499, delivered in one week. Web agency since 2009.",
+  title="WEB-U, web agency | Websites that get found on Google",
+  desc="WEB-U, web agency since 2009: websites, Google Business Profile and SEO, so customers find you. Websites from $499. Free quote in 30 seconds.",
   kick="Web agency since 2009", h1='Your business.<br><span class="u">Our</span> digital world.',
   lead="A beautiful website is good. A website people find on Google is better. We do both.",
   cta="Get my free quote", cta2="See prices", rev1="100% recommend", rev2="26 Facebook reviews", tools="The tools we work with",
@@ -436,8 +436,8 @@ HT = {
   from_="starting price", quote="Quote", custom="custom project", money=lambda v: v,
   dh="Your customers are looking for you.", dp="Order today. Online next week.", dcta="Order my website"),
 "fr": dict(
-  title="WEB-U | Votre entreprise. Notre univers numérique.",
-  desc="Commandez votre site, on vous le livre. Sites à partir de 499 $, livrés en une semaine. Agence web depuis 2009.",
+  title="WEB-U, agence web | Des sites qu'on trouve sur Google",
+  desc="WEB-U, agence web depuis 2009 : sites web, fiche Google et référencement, pour que vos clients vous trouvent. Sites à partir de 499 $. Soumission en 30 secondes.",
   kick="Agence web depuis 2009", h1='Votre entreprise.<br><span class="u">Notre</span> univers numérique.',
   lead="Un beau site, c'est bien. Un site qu'on trouve sur Google, c'est mieux. On s'occupe des deux.",
   cta="Ma soumission gratuite", cta2="Voir les prix", rev1="Recommandé à 100 %", rev2="26 avis Facebook", tools="Les outils avec lesquels on travaille",
@@ -455,8 +455,8 @@ HT = {
   from_="prix de départ", quote="Sur mesure", custom="soumission personnalisée", money=lambda v: v.replace("$", "").replace(",", " ") + " $",
   dh="Vos clients vous cherchent.", dp="Commandez aujourd'hui. En ligne la semaine prochaine.", dcta="Commander mon site"),
 "es": dict(
-  title="WEB-U | Tu negocio. Nuestro mundo digital.",
-  desc="Pide tu sitio web y te lo entregamos. Sitios desde $499 USD, listos en una semana. Agencia web desde 2009.",
+  title="WEB-U, agencia web | Sitios que se encuentran en Google",
+  desc="WEB-U, agencia web desde 2009: sitios web, perfil de Google y SEO, para que tus clientes te encuentren. Sitios desde $499 USD. Cotización en 30 segundos.",
   kick="Agencia web desde 2009", h1='Tu negocio.<br><span class="u">Nuestro</span> mundo digital.',
   lead="Un sitio bonito está bien. Un sitio que encuentran en Google, mejor. Nosotros hacemos las dos cosas.",
   cta="Quiero mi cotización gratis", cta2="Ver precios", rev1="100 % lo recomienda", rev2="26 reseñas en Facebook", tools="Las herramientas con las que trabajamos",
@@ -478,13 +478,13 @@ HT = {
 SEEN_T = {
  "en": dict(k="Being found", h='A website nobody finds <span class="hl">is useless.</span>', p="We build your website. And we help Google find it: SEO foundations, Google Business Profile, a fast site on phones.",
             stat="of American consumers started their latest search for a local business on Google.", src="BrightLocal, 2026, 1,227 consumers surveyed", cta="Get found", more="Read the article",
-            pts=["Google Business Profile set up and complete", "SEO foundations on every page", "A fast site on phones"], note="No one can honestly promise first place on Google. We build your site to be found."),
+            pts=["Google Business Profile set up and complete", "SEO foundations on every page", "A fast site on phones"], next="A website is the start. Active social media and an up-to-date Google profile do the rest.", note="No one can honestly promise first place on Google. We build your site to be found."),
  "fr": dict(k="Être trouvé", h='Un site que personne ne trouve <span class="hl">ne sert à rien.</span>', p="On crée votre site. Et on aide Google à le trouver : bases SEO, fiche Google, site rapide sur cellulaire.",
             stat="des consommateurs américains ont commencé leur dernière recherche d'un commerce local sur Google.", src="BrightLocal, 2026, 1 227 consommateurs sondés", cta="Je veux être trouvé", more="Lire l'article",
-            pts=["Fiche Google créée et complète", "Bases SEO sur chaque page", "Un site rapide sur cellulaire"], note="Personne ne peut honnêtement promettre la première place sur Google. On bâtit votre site pour être trouvé."),
+            pts=["Fiche Google créée et complète", "Bases SEO sur chaque page", "Un site rapide sur cellulaire"], next="Un site, c'est le début. Des réseaux sociaux actifs et une fiche Google à jour font le reste.", note="Personne ne peut honnêtement promettre la première place sur Google. On bâtit votre site pour être trouvé."),
  "es": dict(k="Que te encuentren", h='Un sitio que nadie encuentra <span class="hl">no sirve de nada.</span>', p="Creamos tu sitio. Y ayudamos a Google a encontrarlo: bases de SEO, perfil de Google, un sitio rápido en el celular.",
             stat="de los consumidores estadounidenses empezaron su última búsqueda de un negocio local en Google.", src="BrightLocal, 2026, 1,227 consumidores encuestados", cta="Quiero que me encuentren", more="Leer el artículo",
-            pts=["Perfil de Google creado y completo", "Bases de SEO en cada página", "Un sitio rápido en el celular"], note="Nadie puede prometer con honestidad el primer lugar en Google. Hacemos tu sitio para que lo encuentren."),
+            pts=["Perfil de Google creado y completo", "Bases de SEO en cada página", "Un sitio rápido en el celular"], next="Un sitio es el comienzo. Redes sociales activas y un perfil de Google al día hacen el resto.", note="Nadie puede prometer con honestidad el primer lugar en Google. Hacemos tu sitio para que lo encuentren."),
 }
 SEEN_SRC = "https://www.brightlocal.com/research/consumer-search-behavior-channels/"
 
@@ -551,12 +551,13 @@ def build_home_lang(lang):
 <div><p class="bkick">{E(S["k"])}</p><h2>{S["h"]}</h2><p class="lead">{E(S["p"])}</p>
 <p class="bseen-stat"><b>52{pct}</b><span>{E(S["stat"])} <a href="{SEEN_SRC}" target="_blank" rel="noopener">{E(S["src"])}</a></span></p>
 <ul class="bseen-pts">{"".join(f"<li>{chk}{E(x)}</li>" for x in S["pts"])}</ul>
+<p class="bseen-next"><a href="{{blog:visibility-takes-consistency}}">{E(S["next"])} {AR}</a></p>
 <div class="cta-row"><a class="btn btn-y" href="{{page:estimator}}">{E(S["cta"])} {AR}</a><a class="btn btn-o" href="{{blog:a-website-nobody-finds-is-useless}}">{E(S["more"])}</a></div>
 <p class="bseen-note">{E(S["note"])}</p></div>
 </div></div></section>"""
     body = hero + tools + seen + problems + stat + how + pricing + door
     page(cur, T["title"], T["desc"], body, "en/",
-         [ORG, {"@context": "https://schema.org", "@type": "WebSite", "name": "WEB-U", "url": SITE_URL + "/", "inLanguage": {"en": "en", "fr": "fr-CA", "es": "es-MX"}[lang]}],
+         [ORG, {"@context": "https://schema.org", "@type": "WebSite", "name": "WEB-U", "alternateName": ["WEB-U agence web", "web-u.com"], "url": SITE_URL + "/", "inLanguage": {"en": "en", "fr": "fr-CA", "es": "es-MX"}[lang]}],
          )
 
 # ---------------------------------------------------------------- SERVICES
@@ -866,8 +867,17 @@ def build_404():
     body = f'''<section class="phero" style="min-height:60vh;display:grid;place-items:center;text-align:center"><div class="wrap">
 <p class="eyebrow" style="justify-content:center">Error 404</p><h1>This page took a <span class="hl">wrong turn.</span></h1>
 <p class="lead" style="margin:22px auto 32px">The page you are looking for does not exist or has moved.</p>
-<div class="cta-row" style="justify-content:center"><a class="btn btn-y" href="{{page:home}}">Back to home</a><a class="btn btn-o" href="{{page:contact}}">Contact us</a></div></div></section>'''
-    page("en/404/", "Page not found", "The page you are looking for does not exist.", body, None, noindex=True)
+<div class="cta-row" style="justify-content:center"><a class="btn btn-y" href="{{page:home}}">Back to home</a><a class="btn btn-o" href="{{page:contact}}">Contact us</a></div></div></section>\n<!--RAW-->'''
+    raw = """<script>(function(){var p=location.pathname;if(/^\\/(en|fr|es|assets)\\//.test(p))return;
+var t=/^\\/es-mx/.test(p)?"/es/":/^\\/(post|blog)\\b/.test(p)?"/fr/blog/":/^\\/(contact|soumission)/.test(p)?"/fr/start-a-project/":"/fr/";location.replace(t);})();</script>"""
+    page("en/404/", "Page not found", "The page you are looking for does not exist.", body, None, noindex=True, raw=raw)
+
+# Addresses of the old site (Wix) that search engines still show: send them to the new pages.
+OLD_URLS = {
+    "contact": "fr/contact/", "soumission": "fr/start-a-project/", "es-mx": "es/", "es-mx/contact": "es/contact/",
+    "blog": "fr/blog/", "post/comment-lier-votre-instagram-professionnel-avec-facebook": "fr/blog/",
+    "blog/top-5-les-pires-sites-web-du-monde-selon-web-u": "fr/blog/",
+}
 
 # ---------------------------------------------------------------- WRITE
 def write():
@@ -885,6 +895,11 @@ def write():
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
         target = "en/index.html" if PREVIEW else PREFIX + "/en/"
         f.write(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>WEB-U</title><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="claude:search" content="WEB-U digital agency website: websites, e-commerce, branding, SEO and AI automation. Bright white and yellow design with services, industries, demo portfolio, pricing packages, project estimator and blog."><link rel="canonical" href="{SITE_URL}/en/"><link rel="alternate" hreflang="x-default" href="{SITE_URL}/en/"><meta http-equiv="refresh" content="0; url={target}"><script>location.replace("{target}")</script></head><body><a href="{target}">WEB-U, English</a></body></html>')
+    for old, new in OLD_URLS.items():
+        d = os.path.join(OUT, old); os.makedirs(d, exist_ok=True)
+        target = (url(old + "/", new) if PREVIEW else PREFIX + "/" + new)
+        with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+            f.write(f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>WEB-U</title><link rel="canonical" href="{SITE_URL}/{new}"><meta http-equiv="refresh" content="0; url={target}"><script>location.replace("{target}")</script></head><body><a href="{target}">WEB-U</a></body></html>')
     urls = [pg for pg in PAGES if not pg["noindex"]]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for pg in urls:
