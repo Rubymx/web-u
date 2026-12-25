@@ -5,7 +5,7 @@
   var dataEl = document.getElementById("quest-data");
   if (!root || !dataEl) return;
   var D = JSON.parse(dataEl.textContent);
-  var T = D.t, F = T.final, STEPS = T.steps;
+  var T = D.t, F = T.final, Z = T.zero, ALL = T.steps, STEPS = ALL;
   var C = window.WEBU_CONFIG || {};
   var KEY = "webu-quest-" + D.lang;
   var params = new URLSearchParams(location.search);
@@ -21,6 +21,25 @@
   var fill = function (s, o) { return String(s).replace(/\{(\w+)\}/g, function (_, k) { return o[k] != null ? o[k] : ""; }); };
   var emailOk = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); };
   var total = STEPS.length + 1;
+  // "Nothing in place" shortcut: skip the questions about what the client already has.
+  var setZero = function (on) {
+    S.zero = !!on;
+    STEPS = S.zero ? ALL.filter(function (st) { return !st.skip0; }) : ALL;
+    total = STEPS.length + 1;
+  };
+  setZero(S.zero);
+  var sparkle = function (from) {
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var r = from.getBoundingClientRect();
+    for (var i = 0; i < 16; i++) {
+      var p = el("i", "mg-spark"), a = Math.random() * Math.PI * 2, d = 60 + Math.random() * 110;
+      p.style.left = (r.left + r.width * (0.2 + Math.random() * 0.6)) + "px"; p.style.top = (r.top + r.height / 2) + "px";
+      p.style.setProperty("--dx", Math.cos(a) * d + "px"); p.style.setProperty("--dy", Math.sin(a) * d + "px");
+      p.style.animationDelay = (Math.random() * 120) + "ms";
+      document.body.appendChild(p);
+      setTimeout(function (n) { n.remove(); }.bind(null, p), 1000);
+    }
+  };
 
   root.innerHTML = "";
   var card = el("div", "mg-q");
@@ -66,6 +85,19 @@
     card.innerHTML = "";
     if (S.step >= STEPS.length) { renderFinal(); return; }
     var st = STEPS[S.step];
+    if (Z && S.step === 0) {
+      if (!S.zero) {
+        var zb = el("button", "mg-zero", '<span class="mg-zero-w" aria-hidden="true">✦</span><span><b>' + esc(Z.btn) + "</b><small>" + esc(Z.small) + "</small></span>");
+        zb.type = "button";
+        zb.addEventListener("click", function () { sparkle(zb); setZero(true); save(); render(); });
+        card.appendChild(zb);
+      } else {
+        var zo = el("div", "mg-zero-on", "<p>✦ " + esc(Z.on) + "</p>");
+        var ub = el("button", "mg-back", esc(Z.undo)); ub.type = "button";
+        ub.addEventListener("click", function () { setZero(false); save(); render(); });
+        zo.appendChild(ub); card.appendChild(zo);
+      }
+    }
     var h = header(st.say, st.pet, st.q);
     var nav = el("div", "mg-nav");
     var extra = el("div", "mg-extra");
@@ -138,7 +170,8 @@
   };
 
   var summary = function () {
-    var lines = [fill(F.subject, { name: S.f.biz || "" }), ""];
+    var lines = [subj(), ""];
+    if (S.zero) lines.push(Z.tag, "");
     STEPS.forEach(function (st) {
       if (st.fields) { st.fields.forEach(function (f) { lines.push(f[1] + ": " + (S.f[f[0]] || "-")); }); return; }
       if (st.multi) {
@@ -154,6 +187,8 @@
     lines.push("", D.lang.toUpperCase() + " · " + location.href.split("?")[0]);
     return lines.join("\n");
   };
+
+  var subj = function () { return fill(F.subject, { name: S.f.biz || "" }) + (S.zero ? " · " + Z.tag : ""); };
 
   var renderFinal = function () {
     header(F.say, "door", F.q);
@@ -184,11 +219,13 @@
       if (!form.consent.checked) err(form.consent, F.agree);
       if (bad) { bad.focus(); return; }
       if (form.botcheck.value) return;
-      var text = summary(), subject = fill(F.subject, { name: S.f.biz });
+      var text = summary(), subject = subj();
       var out = form.querySelector("[data-out]"), btn = form.querySelector("[type=submit]");
       var payload = { subject: subject, from_name: S.f.biz, email: mail, business: S.f.biz, message: text, language: D.lang, botcheck: "" };
-      Object.keys(S.a).forEach(function (k) { payload[k] = Array.isArray(S.a[k]) ? S.a[k].join(", ") : S.a[k]; });
-      ["domain_name", "facebook_url", "biz_phone", "biz_email", "files"].forEach(function (k) { if (S.f[k]) payload[k] = S.f[k]; });
+      if (S.zero) payload.start = Z.tag;
+      var live = STEPS.map(function (st) { return st.key; });
+      Object.keys(S.a).filter(function (k) { return live.indexOf(k) >= 0; }).forEach(function (k) { payload[k] = Array.isArray(S.a[k]) ? S.a[k].join(", ") : S.a[k]; });
+      ["domain_name", "facebook_url", "gbp_url", "biz_phone", "biz_email", "files"].forEach(function (k) { if (S.f[k]) payload[k] = S.f[k]; });
       if (C.formKey) payload.access_key = C.formKey;
       var done = function (ok, configured) {
         btn.disabled = false; btn.innerHTML = esc(F.send) + ' <span aria-hidden="true">→</span>';

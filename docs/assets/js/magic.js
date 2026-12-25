@@ -77,9 +77,12 @@
     if (S.step > 0 && key !== "email") h.focus({ preventScroll: true });
   };
 
+  // ?for=google comes from a "Order yours" button (blog): tell Ruby what the visitor wants.
+  var WANT = { google: { fr: "Fiche Google", en: "Google Business Profile", es: "Perfil de negocio en Google" } };
+  var want = (WANT[new URLSearchParams(location.search).get("for")] || {})[D.lang] || "";
   var label = function (key) { var Q = T.steps[key]; return S[key] ? Q.opts[S[key]] : "-"; };
   var summary = function (c) {
-    return [fill(T.subject, { name: biz() }), "",
+    return [fill(T.subject, { name: biz() }) + (want ? " · " + want : ""), "",
       T.steps.name.q + " " + biz(),
       T.steps.google.q + " " + label("google"),
       T.steps.social.q + " " + label("social"),
@@ -108,10 +111,11 @@
       if (!form.consent.checked) err(form.consent, T.agree);
       if (bad) { bad.focus(); return; }
       if (form.botcheck.value) return;
-      var text = summary(c), subject = fill(T.subject, { name: biz() });
+      var text = summary(c), subject = fill(T.subject, { name: biz() }) + (want ? " · " + want : "");
       var out = form.querySelector("[data-out]"), btn = form.querySelector("[type=submit]");
       var payload = { subject: subject, from_name: biz(), name: c.first, email: c.email, business: biz(),
         google: label("google"), social: label("social"), need: label("need"), message: text, language: D.lang, botcheck: "" };
+      if (want) payload.interest = want;
       if (C.formKey) payload.access_key = C.formKey;
       var done = function (ok, configured) {
         btn.disabled = false; btn.innerHTML = esc(T.send) + ' <span aria-hidden="true">→</span>';
