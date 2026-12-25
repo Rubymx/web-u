@@ -190,6 +190,9 @@ PHOTOS = {
 }
 REVIEWS = "Recommended by 100% of reviewers · 26 Facebook reviews"
 
+def strip_tags(h):
+    return re.sub(r"<[^>]+>", "", h)
+
 def photo(cur, key, alt, eager=False, cls=""):
     # A photo with text baked in has one file per language (key-fr.webp...).
     if os.path.exists(os.path.join(SRC, "assets/img/photos", f"{key}-{LANG}.webp")):
@@ -417,7 +420,7 @@ HT = {
   title="WEB-U | Your business. Our digital world.",
   desc="Order your website, we deliver it. Websites from $499, delivered in one week. Web agency since 2009.",
   kick="Web agency since 2009", h1='Your business.<br><span class="u">Our</span> digital world.',
-  lead="Your products, on every screen and on Google. You order, we deliver.",
+  lead="A beautiful website is good. A website people find on Google is better. We do both.",
   cta="Get my free quote", cta2="See prices", rev1="100% recommend", rev2="26 Facebook reviews", tools="The tools we work with",
   pk="What we fix", ph="Sound familiar?", allsvc="All services",
   probs=[("whale", "Your business grew.", "Your website didn't.", "Your products deserve better. We redo it.", "website-redesign", "Redesign my website"),
@@ -436,7 +439,7 @@ HT = {
   title="WEB-U | Votre entreprise. Notre univers numérique.",
   desc="Commandez votre site, on vous le livre. Sites à partir de 499 $, livrés en une semaine. Agence web depuis 2009.",
   kick="Agence web depuis 2009", h1='Votre entreprise.<br><span class="u">Notre</span> univers numérique.',
-  lead="Vos produits, sur tous les écrans et sur Google. Vous commandez, on livre.",
+  lead="Un beau site, c'est bien. Un site qu'on trouve sur Google, c'est mieux. On s'occupe des deux.",
   cta="Ma soumission gratuite", cta2="Voir les prix", rev1="Recommandé à 100 %", rev2="26 avis Facebook", tools="Les outils avec lesquels on travaille",
   pk="Ce qu'on règle", ph="Ça vous dit quelque chose?", allsvc="Tous nos services",
   probs=[("whale", "Votre entreprise a grandi.", "Votre site, non.", "Vos produits méritent mieux. On le refait.", "website-redesign", "Refaire mon site"),
@@ -455,7 +458,7 @@ HT = {
   title="WEB-U | Tu negocio. Nuestro mundo digital.",
   desc="Pide tu sitio web y te lo entregamos. Sitios desde $499 USD, listos en una semana. Agencia web desde 2009.",
   kick="Agencia web desde 2009", h1='Tu negocio.<br><span class="u">Nuestro</span> mundo digital.',
-  lead="Tus productos, en cualquier pantalla y en Google. Tú pides, nosotros entregamos.",
+  lead="Un sitio bonito está bien. Un sitio que encuentran en Google, mejor. Nosotros hacemos las dos cosas.",
   cta="Quiero mi cotización gratis", cta2="Ver precios", rev1="100 % lo recomienda", rev2="26 reseñas en Facebook", tools="Las herramientas con las que trabajamos",
   pk="Lo que resolvemos", ph="¿Te suena?", allsvc="Todos los servicios",
   probs=[("whale", "Tu negocio creció.", "Tu sitio web, no.", "Tus productos merecen más. Lo rehacemos.", "website-redesign", "Rediseñar mi sitio"),
@@ -474,11 +477,14 @@ HT = {
 
 SEEN_T = {
  "en": dict(k="Being found", h='A website nobody finds <span class="hl">is useless.</span>', p="We build your website. And we help Google find it: SEO foundations, Google Business Profile, a fast site on phones.",
-            stat="of American consumers started their latest search for a local business on Google.", src="BrightLocal, 2026, 1,227 consumers surveyed", cta="Get found", more="Read the article"),
+            stat="of American consumers started their latest search for a local business on Google.", src="BrightLocal, 2026, 1,227 consumers surveyed", cta="Get found", more="Read the article",
+            pts=["Google Business Profile set up and complete", "SEO foundations on every page", "A fast site on phones"], note="No one can honestly promise first place on Google. We build your site to be found."),
  "fr": dict(k="Être trouvé", h='Un site que personne ne trouve <span class="hl">ne sert à rien.</span>', p="On crée votre site. Et on aide Google à le trouver : bases SEO, fiche Google, site rapide sur cellulaire.",
-            stat="des consommateurs américains ont commencé leur dernière recherche d'un commerce local sur Google.", src="BrightLocal, 2026, 1 227 consommateurs sondés", cta="Je veux être trouvé", more="Lire l'article"),
+            stat="des consommateurs américains ont commencé leur dernière recherche d'un commerce local sur Google.", src="BrightLocal, 2026, 1 227 consommateurs sondés", cta="Je veux être trouvé", more="Lire l'article",
+            pts=["Fiche Google créée et complète", "Bases SEO sur chaque page", "Un site rapide sur cellulaire"], note="Personne ne peut honnêtement promettre la première place sur Google. On bâtit votre site pour être trouvé."),
  "es": dict(k="Que te encuentren", h='Un sitio que nadie encuentra <span class="hl">no sirve de nada.</span>', p="Creamos tu sitio. Y ayudamos a Google a encontrarlo: bases de SEO, perfil de Google, un sitio rápido en el celular.",
-            stat="de los consumidores estadounidenses empezaron su última búsqueda de un negocio local en Google.", src="BrightLocal, 2026, 1,227 consumidores encuestados", cta="Quiero que me encuentren", more="Leer el artículo"),
+            stat="de los consumidores estadounidenses empezaron su última búsqueda de un negocio local en Google.", src="BrightLocal, 2026, 1,227 consumidores encuestados", cta="Quiero que me encuentren", more="Leer el artículo",
+            pts=["Perfil de Google creado y completo", "Bases de SEO en cada página", "Un sitio rápido en el celular"], note="Nadie puede prometer con honestidad el primer lugar en Google. Hacemos tu sitio para que lo encuentren."),
 }
 SEEN_SRC = "https://www.brightlocal.com/research/consumer-search-behavior-channels/"
 
@@ -539,12 +545,16 @@ def build_home_lang(lang):
 <a class="btn btn-y" href="{url(cur, "en/pricing/")}">{E(T["cta2"])} {AR}</a></div></section>"""
     pricing = pricing.replace('<div class="bprices">', f'<div class="bprices">', 1)
     S = SEEN_T[lang]
-    seen = f"""<section class="sec bseen"><div class="wrap"><div class="bseen-in">
-<div class="bseen-num"><p class="bnum">52{pct}</p><p class="bstx">{E(S["stat"])}</p><p class="bsrc"><a href="{SEEN_SRC}" target="_blank" rel="noopener">{E(S["src"])}</a></p></div>
+    chk = '<svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3 3 7-8" fill="none" stroke="#202020" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    seen = f"""<section class="sec bseen" id="visible"><div class="wrap"><div class="bseen-in">
+<a class="bseen-img" href="{{blog:a-website-nobody-finds-is-useless}}">{photo(cur, "bl-found", strip_tags(S["h"]))}</a>
 <div><p class="bkick">{E(S["k"])}</p><h2>{S["h"]}</h2><p class="lead">{E(S["p"])}</p>
-<div class="cta-row"><a class="btn btn-y" href="{{page:estimator}}">{E(S["cta"])} {AR}</a><a class="btn btn-o" href="{{blog:a-website-nobody-finds-is-useless}}">{E(S["more"])}</a></div></div>
+<p class="bseen-stat"><b>52{pct}</b><span>{E(S["stat"])} <a href="{SEEN_SRC}" target="_blank" rel="noopener">{E(S["src"])}</a></span></p>
+<ul class="bseen-pts">{"".join(f"<li>{chk}{E(x)}</li>" for x in S["pts"])}</ul>
+<div class="cta-row"><a class="btn btn-y" href="{{page:estimator}}">{E(S["cta"])} {AR}</a><a class="btn btn-o" href="{{blog:a-website-nobody-finds-is-useless}}">{E(S["more"])}</a></div>
+<p class="bseen-note">{E(S["note"])}</p></div>
 </div></div></section>"""
-    body = hero + tools + problems + seen + stat + how + pricing + door
+    body = hero + tools + seen + problems + stat + how + pricing + door
     page(cur, T["title"], T["desc"], body, "en/",
          [ORG, {"@context": "https://schema.org", "@type": "WebSite", "name": "WEB-U", "url": SITE_URL + "/", "inLanguage": {"en": "en", "fr": "fr-CA", "es": "es-MX"}[lang]}],
          )
